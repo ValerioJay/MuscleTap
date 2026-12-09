@@ -18,5 +18,7 @@ npm run build   # build PWA in dist/
 - `src/data/muscoli.js` – muscoli (gruppi principali) con sinonimi
 - `src/data/esercizi.js` – esercizi di stretching e allenamento
 - `src/data/prescrizioni.js` – serie, ripetizioni, % 1RM e recupero per obiettivo
+- `src/data/sagoma.js` – sagoma SVG fronte/retro: una zona (path) per muscolo
+- `src/components/Sagoma.jsx` – sagoma cliccabile; zone non nel DB disattivate
 - `src/lib/ricerca.js` – ricerca per nome e sinonimi
 - `src/lib/massimale.js` – stima del massimale (Epley) e carico in kg
