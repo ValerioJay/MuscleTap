@@ -1,4 +1,33 @@
-// Prescrizioni per obiettivo (valori indicativi da linee guida comuni, da rivedere).
+// Valori indicativi da linee guida comuni, da rivedere.
+
+// Tipi di esercizio mostrati nella schermata del muscolo, in ordine di seduta.
+export const tipi = [
+  {
+    id: 'riscaldamento',
+    nome: 'Riscaldamento',
+    descrizione: 'Attiva il muscolo prima di allenarlo.',
+    dose: '5-10 min in totale, intensità leggera',
+  },
+  {
+    id: 'stretching-dinamico',
+    nome: 'Stretching dinamico',
+    descrizione: 'Allungamento in movimento, adatto prima dell’allenamento.',
+    dose: '1-2 serie da 10-15 ripetizioni per lato',
+  },
+  {
+    id: 'stretching-statico',
+    nome: 'Stretching statico',
+    descrizione: 'Allungamento mantenuto da fermo, adatto a fine allenamento.',
+    dose: '2-3 tenute da 20-30 s per lato, senza molleggiare',
+  },
+  {
+    id: 'allenamento',
+    nome: 'Allenamento',
+    descrizione: 'Esercizi con carico per forza o resistenza.',
+  },
+]
+
+// Obiettivi dell'allenamento.
 // percentuale1RM: [min, max] in % del massimale; recuperoSec: [min, max] in secondi.
 export const prescrizioni = {
   forza: {
@@ -16,4 +45,9 @@ export const prescrizioni = {
     percentuale1RM: [50, 65],
     recuperoSec: [30, 90],
   },
+}
+
+export function formattaRecupero([min, max]) {
+  const f = (s) => (s >= 60 && s % 60 === 0 ? `${s / 60} min` : `${s} s`)
+  return min >= 60 ? `${min / 60}-${f(max)}` : `${min}-${f(max)}`
 }

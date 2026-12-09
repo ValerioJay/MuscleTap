@@ -1,42 +1,24 @@
-import { useMemo, useState } from 'react'
-import { muscoli } from './data/muscoli.js'
-import { cercaMuscoli } from './lib/ricerca.js'
+import { useState } from 'react'
+import ListaMuscoli from './components/ListaMuscoli.jsx'
+import SchedaMuscolo from './components/SchedaMuscolo.jsx'
 import './App.css'
 
 export default function App() {
   const [query, setQuery] = useState('')
-  const risultati = useMemo(() => cercaMuscoli(query, muscoli), [query])
+  const [muscolo, setMuscolo] = useState(null)
+
+  const scegli = (m) => {
+    setMuscolo(m)
+    window.scrollTo(0, 0)
+  }
 
   return (
     <main className="app">
       <h1>MuscleBignami</h1>
-      <label className="ricerca">
-        <span>Cerca un muscolo</span>
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="es. dietro braccio, coscia, bicipite…"
-          autoFocus
-        />
-      </label>
-
-      {risultati.length === 0 ? (
-        <p className="vuoto">Nessun muscolo trovato per “{query}”.</p>
+      {muscolo ? (
+        <SchedaMuscolo key={muscolo.id} muscolo={muscolo} onIndietro={() => setMuscolo(null)} />
       ) : (
-        <ul className="lista">
-          {risultati.map(({ muscolo, corrispondenza }) => (
-            <li key={muscolo.id}>
-              <button type="button">
-                <strong>{muscolo.nome}</strong>
-                <span className="zona">{muscolo.zona}</span>
-                {corrispondenza && (
-                  <small className="match">trovato con “{corrispondenza}”</small>
-                )}
-              </button>
-            </li>
-          ))}
-        </ul>
+        <ListaMuscoli query={query} onQuery={setQuery} onScegli={scegli} />
       )}
     </main>
   )
