@@ -1,7 +1,12 @@
-import { useState } from 'react'
+import { useEffect } from 'react'
+import { IconaCerca, IconaCorpo, IconaIndietro, IconaStella } from './components/Icone.jsx'
 import ListaMuscoli from './components/ListaMuscoli.jsx'
+import Preferiti from './components/Preferiti.jsx'
 import Sagoma from './components/Sagoma.jsx'
 import SchedaMuscolo from './components/SchedaMuscolo.jsx'
+import { perId } from './data/muscoli.js'
+import { segnaVisto, useArchivio } from './lib/archivio.js'
+import { indietro, useRotta, vai } from './lib/rotta.js'
 import './App.css'
 
 function Logo() {
@@ -19,25 +24,58 @@ function Logo() {
   )
 }
 
-export default function App() {
-  const [query, setQuery] = useState('')
-  const [muscolo, setMuscolo] = useState(null)
-  const [modo, setModo] = useState('sagoma')
-  const [vista, setVista] = useState('fronte')
+const VOCI = [
+  { pagina: 'corpo', percorso: '', nome: 'Corpo', Icona: IconaCorpo },
+  { pagina: 'cerca', percorso: 'cerca', nome: 'Cerca', Icona: IconaCerca },
+  { pagina: 'preferiti', percorso: 'preferiti', nome: 'Preferiti', Icona: IconaStella },
+]
 
-  const vai = (m) => {
-    setMuscolo(m)
-    window.scrollTo(0, 0)
-  }
+function Corpo() {
+  const { recenti } = useArchivio()
+  const visti = recenti.map((id) => perId[id]).filter(Boolean)
+  return (
+    <>
+      <h1 className="titolo">Quale muscolo vuoi allenare?</h1>
+      {visti.length > 0 && (
+        <section className="recenti">
+          <h2 className="etichetta">Visti di recente</h2>
+          <ul className="chip-riga">
+            {visti.map((m) => (
+              <li key={m.id}>
+                <button type="button" className="chip" onClick={() => vai(`muscolo/${m.id}`)}>
+                  {m.nome}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <Sagoma />
+    </>
+  )
+}
+
+export default function App() {
+  const rotta = useRotta()
+  const muscolo = rotta.pagina === 'muscolo' ? perId[rotta.id] : null
+
+  useEffect(() => {
+    if (muscolo) segnaVisto(muscolo.id)
+  }, [muscolo])
+
+  const titolo = muscolo ? muscolo.nome : null
 
   return (
     <>
       <header className="testata">
         <div className="testata-dentro">
           {muscolo ? (
-            <button type="button" className="indietro" onClick={() => vai(null)}>
-              <span aria-hidden="true">‹</span> Muscoli
-            </button>
+            <>
+              <button type="button" className="indietro" onClick={indietro} aria-label="Indietro">
+                <IconaIndietro />
+              </button>
+              <span className="testata-titolo">{titolo}</span>
+            </>
           ) : (
             <span className="marchio">
               <Logo /> MuscleBignami
@@ -47,27 +85,31 @@ export default function App() {
       </header>
 
       <main className="app">
-        {muscolo ? (
-          <SchedaMuscolo key={muscolo.id} muscolo={muscolo} />
-        ) : (
-          <>
-            <h1 className="titolo">Quale muscolo vuoi allenare?</h1>
-            <div className="schede" role="group" aria-label="Scegli il muscolo da">
-              <button type="button" aria-pressed={modo === 'sagoma'} onClick={() => setModo('sagoma')}>
-                Sagoma
-              </button>
-              <button type="button" aria-pressed={modo === 'lista'} onClick={() => setModo('lista')}>
-                Cerca
-              </button>
-            </div>
-            {modo === 'sagoma' ? (
-              <Sagoma vista={vista} onVista={setVista} onScegli={vai} />
-            ) : (
-              <ListaMuscoli query={query} onQuery={setQuery} onScegli={vai} />
-            )}
-          </>
+        {rotta.pagina === 'muscolo' && !muscolo && (
+          <p className="vuoto">Muscolo non trovato.</p>
         )}
+        {muscolo && <SchedaMuscolo key={muscolo.id} muscolo={muscolo} tipo={rotta.tipo} />}
+        {rotta.pagina === 'corpo' && <Corpo />}
+        {rotta.pagina === 'cerca' && <ListaMuscoli />}
+        {rotta.pagina === 'preferiti' && <Preferiti />}
       </main>
+
+      <nav className="barra" aria-label="Sezioni">
+        {VOCI.map(({ pagina, percorso, nome, Icona }) => {
+          const attiva = rotta.pagina === pagina
+          return (
+            <button
+              key={pagina}
+              type="button"
+              aria-current={attiva ? 'page' : undefined}
+              onClick={() => vai(percorso)}
+            >
+              <Icona />
+              <span>{nome}</span>
+            </button>
+          )
+        })}
+      </nav>
     </>
   )
 }

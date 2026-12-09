@@ -1,41 +1,79 @@
 button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 button:focus-visible, input:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+svg { flex: none; }
+
+/* Colore per tipo di esercizio */
+.tipo-riscaldamento { --tc: var(--t-riscaldamento); }
+.tipo-stretching-dinamico { --tc: var(--t-stretching-dinamico); }
+.tipo-allenamento { --tc: var(--t-allenamento); }
+.tipo-stretching-statico { --tc: var(--t-stretching-statico); }
 
 /* Testata */
 .testata {
   position: sticky; top: 0; z-index: 10;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
   backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px);
   border-bottom: 1px solid var(--line);
   padding-top: env(safe-area-inset-top);
 }
-.testata-dentro { max-width: 34rem; margin: 0 auto; padding: 0 1rem; height: 56px; display: flex; align-items: center; }
-.marchio { display: flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.1rem; letter-spacing: -.01em; }
+.testata-dentro { max-width: 34rem; margin: 0 auto; padding: 0 .75rem; height: 56px; display: flex; align-items: center; gap: .25rem; }
+.marchio { display: flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.1rem; letter-spacing: -.01em; padding-left: .25rem; }
 .logo { width: 30px; height: 30px; color: var(--accent); }
 .indietro {
-  display: flex; align-items: center; gap: .3rem; background: none; border: 0; padding: 0 .25rem 0 0;
-  min-height: 44px; color: var(--accent-text); font-weight: 600; font-size: 1.05rem;
+  width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: none; color: var(--accent-text);
 }
-.indietro span { font-size: 1.8rem; line-height: 1; margin-top: -3px; }
+.indietro svg { width: 26px; height: 26px; }
+.indietro:active { background: var(--accent-soft); }
+.testata-titolo { font-weight: 700; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.app { max-width: 34rem; margin: 0 auto; padding: 1.25rem 1rem calc(3rem + env(safe-area-inset-bottom)); }
+.app {
+  max-width: 34rem; margin: 0 auto;
+  padding: 1.1rem 1rem calc(var(--barra-h) + 2rem + env(safe-area-inset-bottom));
+}
 .titolo { font-size: 1.55rem; line-height: 1.2; letter-spacing: -.02em; margin: .25rem 0 1rem; }
+.etichetta { font-size: .78rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 1.25rem 0 .5rem; }
+.sotto { color: var(--muted); margin: -.4rem 0 .75rem; font-size: .92rem; }
 
-/* Schede Sagoma / Cerca */
-.schede { display: flex; gap: 1.25rem; margin: 0 0 1rem; border-bottom: 1px solid var(--line); }
-.schede button {
-  background: none; border: 0; padding: .5rem .1rem; min-height: 44px; font-weight: 600; color: var(--muted);
-  border-bottom: 3px solid transparent; margin-bottom: -1px;
+/* Barra in basso */
+.barra {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: flex; justify-content: center;
+  background: color-mix(in srgb, var(--card) 97%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
 }
-.schede button[aria-pressed='true'] { color: var(--text); border-bottom-color: var(--accent); }
+.barra button {
+  flex: 1; max-width: 11rem; height: var(--barra-h); border: 0; background: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem;
+  color: var(--muted); font-size: .75rem; font-weight: 600;
+}
+.barra svg { width: 24px; height: 24px; padding: 0; }
+.barra button[aria-current='page'] { color: var(--accent-text); }
+.barra button[aria-current='page'] svg { background: var(--accent-soft); border-radius: 999px; width: 56px; padding: 2px 16px; box-sizing: content-box; height: 22px; }
 
-/* Controllo a segmenti (Fronte/Retro, Forza/Resistenza) */
+/* Controllo a segmenti */
 .segmenti { display: flex; gap: .25rem; padding: .25rem; background: var(--body); border-radius: 12px; }
 .segmenti button {
   flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: transparent; font-weight: 600; color: var(--muted);
   transition: background .15s, color .15s;
 }
 .segmenti button[aria-pressed='true'] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px #0000002a; }
+
+/* Chip */
+.chip-riga, .chip-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip-lista { justify-content: center; }
+.chip {
+  border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: .5rem .95rem;
+  min-height: 40px; font-weight: 600; font-size: .92rem;
+}
+.chip:hover, .chip:active { border-color: var(--accent); color: var(--accent-text); }
+.recenti .etichetta { margin-top: 0; }
+.recenti { margin-bottom: 1rem; }
+.recenti .chip-riga { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1rem; padding: 0 1rem .1rem; }
+.recenti .chip { white-space: nowrap; }
 
 /* Sagoma */
 .sagoma { display: flex; flex-direction: column; gap: .85rem; }
@@ -44,90 +82,129 @@ button:focus-visible, input:focus-visible { outline: 3px solid color-mix(in srgb
   padding: 1rem .5rem; display: flex; justify-content: center;
   background-image: radial-gradient(circle at 50% 35%, var(--accent-soft), transparent 70%);
 }
-.sagoma-svg { width: 100%; max-width: 20rem; height: min(58vh, 520px); touch-action: manipulation; }
+.sagoma-svg { width: 100%; max-width: 20rem; height: min(56vh, 520px); touch-action: manipulation; }
 .contorno { pointer-events: none; }
 .contorno path { fill: var(--body); }
 .zona-svg path:not(.tocco) { stroke: var(--card); stroke-width: 1.2; stroke-linejoin: round; transition: fill .15s; }
 .zona-svg path.tocco { fill: transparent; stroke: transparent; stroke-width: 8; pointer-events: all; }
 .zona-svg.attiva { cursor: pointer; }
 .zona-svg.attiva path:not(.tocco) { fill: var(--accent); }
-.zona-svg.attiva:hover path:not(.tocco), .zona-svg.attiva:active path:not(.tocco) { fill: var(--accent-strong); }
+.zona-svg.attiva:hover path:not(.tocco), .zona-svg.attiva:active path:not(.tocco) { fill: var(--t-riscaldamento); }
 .zona-svg.spenta path:not(.tocco) { fill: var(--zone-off); }
 .zona-svg:focus { outline: none; }
 .zona-svg:focus-visible path:not(.tocco) { stroke: var(--text); stroke-width: 2; }
 .aiuto-sagoma { margin: 0; color: var(--muted); text-align: center; font-size: .95rem; min-height: 1.4em; }
-.chip-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
-.chip {
-  border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: .5rem .95rem;
-  min-height: 40px; font-weight: 600; font-size: .92rem;
-}
-.chip:hover, .chip:active { border-color: var(--accent); color: var(--accent-text); }
 
-/* Ricerca */
-.ricerca { display: flex; flex-direction: column; gap: .4rem; font-weight: 600; }
+/* Ricerca e liste */
 .ricerca input {
-  font: inherit; font-size: 16px; font-weight: 400; padding: .8rem 1rem; color: var(--text);
-  background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+  width: 100%; font: inherit; font-size: 16px; padding: .85rem 1rem .85rem 2.75rem; color: var(--text);
+  background: var(--card) no-repeat .9rem 50% / 20px; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a93a6' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
 }
-.lista { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem; }
+.lista { list-style: none; padding: 0; margin: .75rem 0 0; display: grid; gap: .5rem; }
 .voce {
-  width: 100%; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: .15rem .5rem;
-  padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+  width: 100%; text-align: left; display: flex; align-items: center; gap: .5rem;
+  padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card); min-height: 56px;
 }
+.voce svg { width: 20px; height: 20px; color: var(--muted); }
 .voce:hover, .voce:active { border-color: var(--accent); }
-.zona {
-  font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 600;
-  color: var(--accent-text); background: var(--accent-soft); border-radius: 999px; padding: .15rem .55rem; align-self: center;
+.voce-testo { flex: 1; display: flex; flex-direction: column; }
+.voce-testo small { color: var(--muted); }
+.vuoto { color: var(--muted); margin: 1.5rem 0; text-align: center; }
+.riga-preferito { display: flex; gap: .5rem; align-items: center; }
+.vuoto-grande { text-align: center; padding: 2rem 1rem; color: var(--muted); }
+.vuoto-icona { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); }
+.vuoto-icona svg { width: 30px; height: 30px; }
+
+.bottone {
+  border: 0; border-radius: 14px; background: var(--accent); color: #fff; font-weight: 700;
+  min-height: 48px; padding: .75rem 1.25rem;
 }
-.match { grid-column: 1 / -1; color: var(--muted); }
-.vuoto { color: var(--muted); margin: 1rem 0; text-align: center; }
+.bottone:active { filter: brightness(.92); }
+
+/* Stellina preferiti */
+.stella {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  border: 0; background: none; color: var(--muted);
+}
+.stella svg { width: 22px; height: 22px; }
+.stella.attiva { color: #f5a524; }
+.stella:active { background: var(--body); }
 
 /* Scheda muscolo */
 .eroe {
-  display: grid; grid-template-columns: 84px 1fr; gap: 1rem; align-items: center;
+  position: relative; display: grid; grid-template-columns: 76px 1fr; gap: 1rem; align-items: start;
   background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem;
   background-image: linear-gradient(120deg, var(--accent-soft), transparent 65%);
 }
-.sagoma-mini { width: 84px; height: 140px; }
+.sagoma-mini { width: 76px; height: 128px; }
 .zona-svg.evidenziata path { fill: var(--accent); }
 .zona-svg.sfondo path { fill: var(--zone-off); opacity: .55; }
 .zona-svg.evidenziata path, .zona-svg.sfondo path { stroke: var(--card); stroke-width: 1.2; }
-.eroe h1 { margin: .1rem 0 .3rem; font-size: 1.75rem; line-height: 1.1; letter-spacing: -.02em; }
+.eroe-testo { padding-right: 2rem; }
+.eroe h1 { margin: .15rem 0 .35rem; font-size: 1.6rem; line-height: 1.15; letter-spacing: -.02em; }
 .eroe-zona { margin: 0; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--accent-text); }
-.eroe-sinonimi { margin: 0; color: var(--muted); font-size: .9rem; }
+.eroe-padre {
+  border: 0; background: var(--accent-soft); color: var(--accent-text); border-radius: 999px;
+  font-size: .8rem; font-weight: 700; padding: .3rem .7rem; min-height: 32px;
+}
+.eroe-descrizione { margin: 0; color: var(--muted); font-size: .93rem; }
+.eroe-stella { position: absolute; top: .4rem; right: .4rem; }
 
-.domanda { font-size: 1.1rem; margin: 1.5rem 0 .75rem; }
+.domanda { font-size: 1.15rem; margin: 1.5rem 0 .6rem; }
 .scelte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
 .scelta {
   text-align: left; display: flex; flex-direction: column; gap: .2rem;
-  padding: .9rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card);
-  transition: border-color .15s, background .15s;
+  padding: .85rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+  border-top: 4px solid var(--tc); transition: background .15s, box-shadow .15s;
 }
-.scelta .icona { font-size: 1.4rem; line-height: 1; margin-bottom: .3rem; }
+.scelta-testa { display: flex; justify-content: space-between; align-items: center; margin-bottom: .3rem; }
+.scelta .icona { font-size: 1.4rem; line-height: 1; }
+.passo {
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 800;
+  color: var(--tc); background: color-mix(in srgb, var(--tc) 14%, transparent);
+}
 .scelta small { color: var(--muted); line-height: 1.3; }
-.scelta[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.scelta[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--tc) 10%, var(--card)); box-shadow: inset 0 0 0 2px var(--tc); border-color: var(--tc);
+}
+.scelta[aria-pressed='true'] .passo { background: var(--tc); color: #fff; }
 
-.sezione { margin-top: 1.25rem; scroll-margin-top: 72px; }
+.sezione { margin-top: 1.5rem; scroll-margin-top: 68px; }
+.sezione-titolo { font-size: 1.2rem; margin: 0 0 .75rem; padding-left: .7rem; border-left: 4px solid var(--tc); }
 .dose {
   font-weight: 600; margin: 0 0 .75rem; padding: .7rem .9rem; border-radius: 12px;
-  background: var(--accent-soft); color: var(--accent-text);
+  background: color-mix(in srgb, var(--tc) 12%, var(--card)); color: var(--text);
 }
+.nota { font-size: .88rem; color: var(--muted); margin: 0 0 .75rem; }
 .prescrizione { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .75rem 0; }
 .prescrizione div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .65rem .8rem; }
 .prescrizione dt { font-size: .8rem; color: var(--muted); }
 .prescrizione dd { margin: 0; font-size: 1.2rem; font-weight: 700; white-space: nowrap; }
 
-.esercizi { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
-.esercizi li { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--line); padding: 1rem; }
-.esercizio-testa { display: flex; align-items: center; gap: .6rem; margin-bottom: .4rem; }
+.esercizi { list-style: none; padding: 0; margin: 0; display: grid; gap: .65rem; }
+.esercizio {
+  background: var(--card); border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--line);
+  border-left: 4px solid var(--tc); padding: .85rem 1rem 1rem;
+}
+.esercizio-testa { display: flex; align-items: center; gap: .6rem; margin: 0 -.5rem .3rem 0; }
 .numero {
   flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--accent); color: #fff; font-size: .8rem; font-weight: 700;
+  background: var(--tc); color: #fff; font-size: .8rem; font-weight: 700;
 }
-.esercizi h3 { font-size: 1.02rem; margin: 0; }
-.esercizi p { margin: 0 0 .6rem; }
+.esercizio h3 { flex: 1; font-size: 1.02rem; margin: 0; }
+.esercizio p { margin: 0 0 .6rem; }
 .pillola { display: inline-block; font-size: .8rem; color: var(--muted); background: var(--body); border-radius: 999px; padding: .2rem .65rem; }
+.lavora-anche { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .55rem; }
+.lavora-anche small { color: var(--muted); }
+.link-muscolo {
+  border: 0; background: var(--accent-soft); color: var(--accent-text); border-radius: 999px;
+  font-size: .8rem; font-weight: 600; padding: .25rem .65rem; min-height: 30px;
+}
+.avanti { width: 100%; margin-top: 1rem; }
+.fine { text-align: center; font-weight: 700; margin: 1.25rem 0 0; }
 
+/* Calcolo carico */
 .calcolo { margin-top: .85rem; padding-top: .85rem; border-top: 1px dashed var(--line); }
 .calcolo-titolo { font-weight: 600; margin: 0 0 .5rem; }
 .campi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }

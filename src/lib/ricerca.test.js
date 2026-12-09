@@ -9,8 +9,9 @@ describe('cercaMuscoli', () => {
     expect(ids('')).toHaveLength(muscoli.length)
   })
   it('trova per nome, anche parziale e senza maiuscole', () => {
-    expect(ids('Tricip')).toEqual(['tricipite'])
-    expect(ids('QUADRICIPITE')).toEqual(['quadricipite'])
+    expect(ids('Tricip')[0]).toBe('tricipite')
+    expect(ids('Tricip')).toContain('tricipite-capo-lungo')
+    expect(ids('QUADRICIPITE')[0]).toBe('quadricipite')
   })
   it('trova per sinonimo', () => {
     expect(ids('dietro braccio')).toEqual(['tricipite'])
@@ -26,7 +27,7 @@ describe('cercaMuscoli', () => {
     expect(ids('gomito dietro')).toEqual(['tricipite'])
   })
   it('"braccio" trova i muscoli del braccio', () => {
-    expect(ids('braccio').sort()).toEqual(['avambraccio', 'bicipite', 'tricipite'])
+    expect(ids('braccio')).toEqual(expect.arrayContaining(['avambraccio', 'bicipite', 'tricipite']))
   })
   it('restituisce il sinonimo corrispondente', () => {
     expect(cercaMuscoli('retro braccio', muscoli)[0].corrispondenza).toBe('retro braccio')
@@ -35,8 +36,10 @@ describe('cercaMuscoli', () => {
     expect(ids('orecchio')).toEqual([])
   })
   it('trova i nuovi gruppi', () => {
-    expect(ids('polpaccio')).toEqual(['polpacci'])
-    expect(ids('petto')).toEqual(['pettorale'])
+    expect(ids('polpaccio')[0]).toBe('polpacci')
+    expect(ids('psoas')).toEqual(['flessori-anca'])
+    expect(ids('goccia')).toEqual(['vasto-mediale'])
+    expect(ids('petto')[0]).toBe('pettorale')
   })
 })
 

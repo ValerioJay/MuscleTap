@@ -32,12 +32,14 @@ const AVAMBRACCIO = 'M45,170 L40,214 Q45,222 50,214 L57,172 Q51,165 45,170 Z'
 
 export const zone = [
   // Fronte
+  zona('collo', 'Collo', 'fronte', 'M92,52 Q95,58 100,64 L100,67 Q93,66 90,63 Z'),
   zona('deltoide', 'Deltoide', 'fronte', DELTOIDE),
   zona('pettorale', 'Pettorale', 'fronte', 'M99,78 L74,78 Q64,84 66,98 Q72,114 99,112 Z'),
   zona('bicipite', 'Bicipite', 'fronte', BRACCIO_SUP),
   zona('avambraccio', 'Avambraccio', 'fronte', AVAMBRACCIO),
   zona('addominali', 'Addominali', 'fronte', 'M87,118 L113,118 L113,196 Q100,204 87,196 Z', false),
   zona('obliqui', 'Obliqui', 'fronte', 'M74,120 L84,122 L84,196 L76,200 L72,160 Z'),
+  zona('flessori-anca', 'Flessori dell’anca', 'fronte', 'M77,206 L86,204 L93,244 Q84,242 74,244 Z'),
   zona('quadricipite', 'Quadricipite', 'fronte', 'M70,250 Q67,286 76,318 Q84,324 92,316 L91,256 Q80,246 70,250 Z'),
   zona('adduttori', 'Adduttori', 'fronte', 'M93,256 L99,254 L99,290 Q96,300 93,296 Z'),
   zona('tibiale', 'Tibiale anteriore', 'fronte', 'M76,338 Q74,365 78,392 L85,392 Q85,362 83,338 Z'),

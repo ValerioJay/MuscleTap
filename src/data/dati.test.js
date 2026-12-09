@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { muscoli } from './muscoli.js'
-import { esercizi, eserciziPer } from './esercizi.js'
+import { esercizi, eserciziPer, eserciziSpecifici } from './esercizi.js'
 import { formattaRecupero, prescrizioni, tipi } from './prescrizioni.js'
 
 describe('database', () => {
@@ -24,8 +24,18 @@ describe('database', () => {
 })
 
 describe('database completo', () => {
-  it('ogni muscolo ha almeno due esercizi di allenamento', () => {
-    for (const m of muscoli) expect(eserciziPer(m.id, 'allenamento').length, m.id).toBeGreaterThanOrEqual(2)
+  it('ogni sotto-muscolo ha un gruppo padre esistente', () => {
+    for (const m of muscoli.filter((x) => x.gruppoPadre)) {
+      expect(muscoli.find((g) => g.id === m.gruppoPadre && !g.gruppoPadre), m.id).toBeTruthy()
+    }
+  })
+  it('ogni sotto-muscolo ha almeno un esercizio di allenamento suo', () => {
+    for (const m of muscoli.filter((x) => x.gruppoPadre)) {
+      expect(eserciziSpecifici(m.id, 'allenamento').length, m.id).toBeGreaterThan(0)
+    }
+  })
+  it('ogni gruppo ha almeno tre esercizi di allenamento', () => {
+    for (const m of muscoli.filter((x) => !x.gruppoPadre)) expect(eserciziPer(m.id, 'allenamento').length, m.id).toBeGreaterThanOrEqual(3)
   })
   it('id degli esercizi unici', () => {
     expect(new Set(esercizi.map((e) => e.id)).size).toBe(esercizi.length)

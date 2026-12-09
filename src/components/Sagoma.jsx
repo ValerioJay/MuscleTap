@@ -1,8 +1,10 @@
 import { useState } from 'react'
-import { muscoli } from '../data/muscoli.js'
+import { perId } from '../data/muscoli.js'
 import { contorno, SPECCHIO, VIEWBOX, zonePer } from '../data/sagoma.js'
+import { vai } from '../lib/rotta.js'
 
-const perId = Object.fromEntries(muscoli.map((m) => [m.id, m]))
+// la vista scelta resta quando si torna indietro
+let vistaSalvata = 'fronte'
 
 function Forma({ zona, className }) {
   return (
@@ -53,11 +55,12 @@ function Zona({ zona, muscolo, onTocco }) {
 
 // Sagoma piccola e non interattiva con un muscolo evidenziato.
 export function SagomaMini({ muscolo }) {
+  const gruppo = muscolo.gruppoPadre ?? muscolo.id
   return (
     <svg viewBox={VIEWBOX} className="sagoma-mini" aria-hidden="true">
       <Contorno />
       {zonePer(muscolo.zona).map((z) => (
-        <g key={z.id} className={z.muscoloId === muscolo.id ? 'zona-svg evidenziata' : 'zona-svg sfondo'}>
+        <g key={z.id} className={z.muscoloId === gruppo ? 'zona-svg evidenziata' : 'zona-svg sfondo'}>
           <Forma zona={z} />
         </g>
       ))}
@@ -65,8 +68,10 @@ export function SagomaMini({ muscolo }) {
   )
 }
 
-export default function Sagoma({ vista, onVista, onScegli }) {
+export default function Sagoma() {
+  const [vista, setVista] = useState(vistaSalvata)
   const [avviso, setAvviso] = useState('')
+  const onScegli = (m) => vai(`muscolo/${m.id}`)
   const zone = zonePer(vista)
 
   const onTocco = (zona, muscolo) => {
@@ -75,7 +80,8 @@ export default function Sagoma({ vista, onVista, onScegli }) {
   }
 
   const cambiaVista = (v) => {
-    onVista(v)
+    vistaSalvata = v
+    setVista(v)
     setAvviso('')
   }
 

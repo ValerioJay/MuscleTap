@@ -7,8 +7,11 @@ describe('sagoma', () => {
     for (const m of muscoli) {
       const z = zone.find((z) => z.id === m.idZonaSagoma && z.vista === m.zona)
       expect(z, m.id).toBeTruthy()
-      expect(z.muscoloId).toBe(m.id)
+      expect(z.muscoloId).toBe(m.gruppoPadre ?? m.id)
     }
+  })
+  it('ogni zona della sagoma ha un gruppo nel DB', () => {
+    for (const z of zone) expect(muscoli.find((m) => m.id === z.muscoloId && !m.gruppoPadre), z.id).toBeTruthy()
   })
   it('nessuna zona doppia nella stessa vista', () => {
     const chiavi = zone.map((z) => `${z.vista}/${z.id}`)
