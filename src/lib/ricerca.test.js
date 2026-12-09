@@ -16,20 +16,27 @@ describe('cercaMuscoli', () => {
     expect(ids('dietro braccio')).toEqual(['tricipite'])
     expect(ids('retro braccio')).toEqual(['tricipite'])
     expect(ids('sopra il gomito dietro')).toEqual(['tricipite'])
-    expect(ids('coscia')).toEqual(['quadricipite'])
+    expect(ids('coscia')[0]).toBe('quadricipite')
+    expect(ids('dietro coscia')[0]).toBe('femorali')
+    expect(ids('schiena bassa')).toEqual(['lombari'])
+    expect(ids('sedere')).toEqual(['glutei'])
   })
   it('trova con parole in ordine diverso', () => {
     expect(ids('braccio dietro')).toEqual(['tricipite'])
     expect(ids('gomito dietro')).toEqual(['tricipite'])
   })
-  it('"braccio" trova sia bicipite sia tricipite', () => {
-    expect(ids('braccio').sort()).toEqual(['bicipite', 'tricipite'])
+  it('"braccio" trova i muscoli del braccio', () => {
+    expect(ids('braccio').sort()).toEqual(['avambraccio', 'bicipite', 'tricipite'])
   })
   it('restituisce il sinonimo corrispondente', () => {
     expect(cercaMuscoli('retro braccio', muscoli)[0].corrispondenza).toBe('retro braccio')
   })
   it('nessun risultato per testo sconosciuto', () => {
-    expect(ids('polpaccio')).toEqual([])
+    expect(ids('orecchio')).toEqual([])
+  })
+  it('trova i nuovi gruppi', () => {
+    expect(ids('polpaccio')).toEqual(['polpacci'])
+    expect(ids('petto')).toEqual(['pettorale'])
   })
 })
 

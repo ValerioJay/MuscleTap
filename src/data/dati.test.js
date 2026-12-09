@@ -22,3 +22,12 @@ describe('database', () => {
     expect(formattaRecupero(prescrizioni.resistenza.recuperoSec)).toBe('30-90 s')
   })
 })
+
+describe('database completo', () => {
+  it('ogni muscolo ha almeno due esercizi di allenamento', () => {
+    for (const m of muscoli) expect(eserciziPer(m.id, 'allenamento').length, m.id).toBeGreaterThanOrEqual(2)
+  })
+  it('id degli esercizi unici', () => {
+    expect(new Set(esercizi.map((e) => e.id)).size).toBe(esercizi.length)
+  })
+})
