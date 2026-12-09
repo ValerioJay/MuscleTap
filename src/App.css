@@ -71,3 +71,28 @@ button:focus-visible, input:focus-visible { outline: 3px solid #2f6fed55; outlin
 .risultato strong { font-size: 1.15rem; white-space: nowrap; }
 .avviso { grid-column: 1 / -1; margin: 0; font-size: .85rem; color: #8a5a00; }
 .aiuto { margin: .5rem 0 0; font-size: .85rem; color: #5b6472; }
+
+.modi { display: flex; gap: 1rem; margin: 0 0 1rem; border-bottom: 1px solid #e1e4e8; }
+.modi button {
+  background: none; border: 0; padding: .5rem .1rem; min-height: 44px; font-weight: 600; color: #5b6472;
+  border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.modi button[aria-pressed='true'] { color: #1d2330; border-bottom-color: #2f6fed; }
+
+.sagoma { display: flex; flex-direction: column; align-items: center; gap: .75rem; }
+.sagoma .obiettivi { width: 100%; }
+.sagoma-svg {
+  width: 100%; max-width: 22rem; max-height: 68vh; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.contorno path { fill: #e3e6eb; }
+.zona-svg path:not(.tocco) { stroke: #fff; stroke-width: 1; stroke-linejoin: round; transition: fill .15s; }
+.zona-svg.attiva { cursor: pointer; }
+.zona-svg.attiva path { fill: #2f6fed; }
+.zona-svg.attiva:hover path, .zona-svg.attiva:active path { fill: #1d4fc4; }
+.zona-svg.spenta path { fill: #c4c9d2; }
+.zona-svg:focus { outline: none; }
+.zona-svg:focus-visible path { stroke: #1d2330; stroke-width: 2; }
+.aiuto-sagoma { margin: 0; color: #5b6472; text-align: center; min-height: 1.4em; }
+.contorno { pointer-events: none; }
+.zona-svg path.tocco { fill: transparent; stroke: transparent; stroke-width: 8; pointer-events: all; }
