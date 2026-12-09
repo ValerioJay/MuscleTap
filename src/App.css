@@ -1,0 +1,21 @@
+.app { max-width: 32rem; margin: 0 auto; padding: 1.5rem 1rem; }
+h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+.ricerca { display: flex; flex-direction: column; gap: .4rem; font-weight: 600; }
+.ricerca input {
+  font: inherit; font-weight: 400; padding: .75rem .9rem;
+  border: 1px solid #c9ced6; border-radius: .6rem;
+}
+.lista { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem; }
+.lista button {
+  width: 100%; text-align: left; font: inherit; cursor: pointer;
+  display: grid; grid-template-columns: 1fr auto; gap: .2rem .5rem;
+  padding: .8rem .9rem; border: 1px solid #e1e4e8; border-radius: .6rem;
+  background: #fff; color: inherit;
+}
+.lista button:hover { border-color: #2f6fed; }
+.zona {
+  font-size: .75rem; text-transform: uppercase; letter-spacing: .04em;
+  color: #5b6472; align-self: center;
+}
+.match { grid-column: 1 / -1; color: #5b6472; }
+.vuoto { color: #5b6472; margin-top: 1rem; }
