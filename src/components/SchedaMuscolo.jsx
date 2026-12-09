@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { eserciziPer } from '../data/esercizi.js'
+import CalcoloCarico from './CalcoloCarico.jsx'
 import { formattaRecupero, prescrizioni, tipi } from '../data/prescrizioni.js'
 
 const intervallo = ([a, b], piu = false) => `${a}-${b}${piu ? '+' : ''}`
@@ -15,7 +16,7 @@ function Prescrizione({ p }) {
   )
 }
 
-function ListaEsercizi({ elenco }) {
+function ListaEsercizi({ elenco, prescrizione }) {
   return (
     <ul className="esercizi">
       {elenco.map((e) => (
@@ -23,6 +24,7 @@ function ListaEsercizi({ elenco }) {
           <h3>{e.nome}</h3>
           <p>{e.istruzioni}</p>
           <small>Attrezzatura: {e.attrezzatura}</small>
+          {prescrizione && <CalcoloCarico idEsercizio={e.id} prescrizione={prescrizione} />}
         </li>
       ))}
     </ul>
@@ -79,7 +81,10 @@ export default function SchedaMuscolo({ muscolo, onIndietro }) {
             ))}
           </div>
           <Prescrizione p={prescrizioni[obiettivo]} />
-          <ListaEsercizi elenco={eserciziPer(muscolo.id, 'allenamento')} />
+          <ListaEsercizi
+            elenco={eserciziPer(muscolo.id, 'allenamento')}
+            prescrizione={prescrizioni[obiettivo]}
+          />
         </section>
       )}
     </>

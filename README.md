@@ -19,3 +19,4 @@ npm run build   # build PWA in dist/
 - `src/data/esercizi.js` – esercizi di stretching e allenamento
 - `src/data/prescrizioni.js` – serie, ripetizioni, % 1RM e recupero per obiettivo
 - `src/lib/ricerca.js` – ricerca per nome e sinonimi
+- `src/lib/massimale.js` – stima del massimale (Epley) e carico in kg
