@@ -1,0 +1,18 @@
+// Icone semplici disegnate in SVG (niente librerie esterne).
+const base = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
+
+export const IconaCorpo = () => (
+  <svg {...base}><circle cx="12" cy="4.5" r="2.5" /><path d="M6 9h12M12 9v6m0 0-3 6m3-6 3 6M8 9l-1 6m9-6 1 6" /></svg>
+)
+export const IconaCerca = () => (
+  <svg {...base}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+)
+export const IconaStella = ({ piena }) => (
+  <svg {...base} fill={piena ? 'currentColor' : 'none'}><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" /></svg>
+)
+export const IconaIndietro = () => (
+  <svg {...base}><path d="m15 5-7 7 7 7" /></svg>
+)
+export const IconaFreccia = () => (
+  <svg {...base}><path d="m9 5 7 7-7 7" /></svg>
+)

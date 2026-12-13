@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { muscoli } from './muscoli.js'
-import { esercizi, eserciziPer } from './esercizi.js'
+import { anatomia } from './anatomia.js'
+import { categoriaAttrezzo, esercizi, eserciziPer, eserciziSpecifici } from './esercizi.js'
 import { formattaRecupero, prescrizioni, tipi } from './prescrizioni.js'
 
 describe('database', () => {
@@ -20,5 +21,45 @@ describe('database', () => {
   it('formatta il recupero', () => {
     expect(formattaRecupero(prescrizioni.forza.recuperoSec)).toBe('2-5 min')
     expect(formattaRecupero(prescrizioni.resistenza.recuperoSec)).toBe('30-90 s')
+  })
+})
+
+describe('database completo', () => {
+  it('ogni sotto-muscolo ha un gruppo padre esistente', () => {
+    for (const m of muscoli.filter((x) => x.gruppoPadre)) {
+      expect(muscoli.find((g) => g.id === m.gruppoPadre && !g.gruppoPadre), m.id).toBeTruthy()
+    }
+  })
+  it('ogni sotto-muscolo ha almeno un esercizio di allenamento suo', () => {
+    for (const m of muscoli.filter((x) => x.gruppoPadre)) {
+      expect(eserciziSpecifici(m.id, 'allenamento').length, m.id).toBeGreaterThan(0)
+    }
+  })
+  it('ogni gruppo ha almeno tre esercizi di allenamento', () => {
+    for (const m of muscoli.filter((x) => !x.gruppoPadre)) expect(eserciziPer(m.id, 'allenamento').length, m.id).toBeGreaterThanOrEqual(3)
+  })
+  it('id degli esercizi unici', () => {
+    expect(new Set(esercizi.map((e) => e.id)).size).toBe(esercizi.length)
+  })
+})
+
+describe('esercizi importati', () => {
+  it('ogni esercizio ha nome e istruzioni in italiano', () => {
+    for (const e of esercizi) {
+      expect(e.nome.length, e.id).toBeGreaterThan(3)
+      expect(e.istruzioni.length, e.id).toBeGreaterThan(20)
+    }
+  })
+  it('mette prima gli esercizi in cui il muscolo è il principale', () => {
+    const [primo] = eserciziSpecifici('deltoide', 'allenamento')
+    expect(primo.muscoli[0].startsWith('deltoide')).toBe(true)
+  })
+  it('classifica l’attrezzatura', () => {
+    expect(categoriaAttrezzo({ attrezzatura: 'corpo libero' })).toBe('casa')
+    expect(categoriaAttrezzo({ attrezzatura: 'manubri, panca' })).toBe('manubri')
+    expect(categoriaAttrezzo({ attrezzatura: 'bilanciere o manubri' })).toBe('palestra')
+  })
+  it('ogni muscolo ha la scheda anatomica', () => {
+    for (const m of muscoli) expect(anatomia[m.id], m.id).toBeTruthy()
   })
 })

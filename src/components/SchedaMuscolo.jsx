@@ -1,9 +1,22 @@
 import { useState } from 'react'
-import { eserciziPer } from '../data/esercizi.js'
-import CalcoloCarico from './CalcoloCarico.jsx'
+import { anatomia, FONTE_ANATOMIA } from '../data/anatomia.js'
+import { ATTREZZATURE, categoriaAttrezzo, eserciziPer, eserciziSpecifici } from '../data/esercizi.js'
+import { perId, sottoMuscoli } from '../data/muscoli.js'
 import { formattaRecupero, prescrizioni, tipi } from '../data/prescrizioni.js'
+import { alternaMuscolo, useArchivio } from '../lib/archivio.js'
+import { vai } from '../lib/rotta.js'
+import Esercizio from './Esercizio.jsx'
+import { IconaStella } from './Icone.jsx'
+import { SagomaMini } from './Sagoma.jsx'
 
 const intervallo = ([a, b], piu = false) => `${a}-${b}${piu ? '+' : ''}`
+
+const ICONE = {
+  riscaldamento: '🔥',
+  'stretching-dinamico': '🔄',
+  allenamento: '🏋️',
+  'stretching-statico': '🧘',
+}
 
 function Prescrizione({ p }) {
   return (
@@ -16,77 +29,195 @@ function Prescrizione({ p }) {
   )
 }
 
-function ListaEsercizi({ elenco, prescrizione }) {
+let obiettivoSalvato = 'forza'
+let attrezzoSalvato = 'tutti'
+const PRIMI = 6
+
+function Anatomia({ muscolo }) {
+  const a = anatomia[muscolo.id]
+  if (!a) return null
   return (
-    <ul className="esercizi">
-      {elenco.map((e) => (
-        <li key={e.id}>
-          <h3>{e.nome}</h3>
-          <p>{e.istruzioni}</p>
-          <small>Attrezzatura: {e.attrezzatura}</small>
-          {prescrizione && <CalcoloCarico idEsercizio={e.id} prescrizione={prescrizione} />}
-        </li>
-      ))}
-    </ul>
+    <details className="anatomia">
+      <summary>Anatomia: dove si attacca e cosa fa</summary>
+      <dl>
+        <div><dt>Azione</dt><dd>{a.azione}</dd></div>
+        <div><dt>Origine</dt><dd>{a.origine}</dd></div>
+        <div><dt>Inserzione</dt><dd>{a.inserzione}</dd></div>
+      </dl>
+      <p className="fonte">
+        Fonte: <a href={FONTE_ANATOMIA.url} target="_blank" rel="noreferrer">{FONTE_ANATOMIA.testo}</a>
+      </p>
+    </details>
   )
 }
 
-export default function SchedaMuscolo({ muscolo, onIndietro }) {
-  const [tipo, setTipo] = useState(null)
-  const [obiettivo, setObiettivo] = useState('forza')
+function ListaEsercizi({ elenco, prescrizione, daNascondere }) {
+  const [attrezzo, setAttrezzo] = useState(attrezzoSalvato)
+  const [tutti, setTutti] = useState(false)
+  const conta = Object.fromEntries(ATTREZZATURE.map((a) => [a.id, a.id === 'tutti' ? elenco.length : elenco.filter((e) => categoriaAttrezzo(e) === a.id).length]))
+  const filtrati = attrezzo === 'tutti' ? elenco : elenco.filter((e) => categoriaAttrezzo(e) === attrezzo)
+  const visibili = tutti ? filtrati : filtrati.slice(0, PRIMI)
+  const scegli = (id) => {
+    attrezzoSalvato = id
+    setAttrezzo(id)
+    setTutti(false)
+  }
+  return (
+    <>
+      {elenco.length > PRIMI && (
+        <div className="filtri" role="group" aria-label="Attrezzatura">
+          {ATTREZZATURE.filter((a) => conta[a.id] > 0).map((a) => (
+            <button key={a.id} type="button" className="filtro" aria-pressed={attrezzo === a.id} onClick={() => scegli(a.id)}>
+              {a.nome} <span>{conta[a.id]}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {filtrati.length === 0 && <p className="nota">Nessun esercizio con questa attrezzatura: prova “Tutti”.</p>}
+      <ul className="esercizi">
+        {visibili.map((e, i) => (
+          <Esercizio key={e.id} esercizio={e} numero={i + 1} prescrizione={prescrizione} daNascondere={daNascondere} />
+        ))}
+      </ul>
+      {!tutti && filtrati.length > PRIMI && (
+        <button type="button" className="bottone secondario" onClick={() => setTutti(true)}>
+          Mostra altri {filtrati.length - PRIMI} esercizi
+        </button>
+      )}
+    </>
+  )
+}
+
+export default function SchedaMuscolo({ muscolo, tipo }) {
+  const [obiettivo, setObiettivo] = useState(obiettivoSalvato)
+  const { muscoli: preferiti } = useArchivio()
+  const preferito = preferiti.includes(muscolo.id)
+  const padre = muscolo.gruppoPadre && perId[muscolo.gruppoPadre]
+  const parti = padre ? sottoMuscoli(padre.id).filter((m) => m.id !== muscolo.id) : sottoMuscoli(muscolo.id)
   const t = tipi.find((x) => x.id === tipo)
+  const elenco = t ? eserciziPer(muscolo.id, t.id) : []
+  const diGruppo = t && padre && eserciziSpecifici(muscolo.id, t.id).length === 0
+  const prescrizione = t?.id === 'allenamento' ? prescrizioni[obiettivo] : null
+
+  const scegliTipo = (id) => {
+    // cambiare tipo non riempie la cronologia: "indietro" torna alla pagina prima
+    vai(`muscolo/${muscolo.id}/${id}`, { sostituisci: true })
+    requestAnimationFrame(() =>
+      document.getElementById('esercizi')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+    )
+  }
+  const scegliObiettivo = (id) => {
+    obiettivoSalvato = id
+    setObiettivo(id)
+  }
 
   return (
     <>
-      <button type="button" className="indietro" onClick={onIndietro}>
-        ← Tutti i muscoli
-      </button>
-      <h2>{muscolo.nome}</h2>
-      <p className="sotto">Cosa vuoi fare?</p>
+      <section className="eroe">
+        <SagomaMini muscolo={muscolo} />
+        <div className="eroe-testo">
+          {padre ? (
+            <button type="button" className="eroe-padre" onClick={() => vai(`muscolo/${padre.id}`)}>
+              Parte di: {padre.nome} ›
+            </button>
+          ) : (
+            <p className="eroe-zona">{muscolo.zona === 'fronte' ? 'Davanti' : 'Dietro'}</p>
+          )}
+          <h1>{muscolo.nome}</h1>
+          <p className="eroe-descrizione">{muscolo.descrizione}</p>
+        </div>
+        <button
+          type="button"
+          className={preferito ? 'stella attiva eroe-stella' : 'stella eroe-stella'}
+          aria-pressed={preferito}
+          aria-label={preferito ? 'Togli dai preferiti' : 'Salva nei preferiti'}
+          onClick={() => alternaMuscolo(muscolo.id)}
+        >
+          <IconaStella piena={preferito} />
+        </button>
+      </section>
 
+      <Anatomia muscolo={muscolo} />
+
+      {parti.length > 0 && (
+        <section className="parti">
+          <h2 className="etichetta">{padre ? 'Altre parti' : 'Parti del muscolo'}</h2>
+          <ul className="chip-riga">
+            {parti.map((m) => (
+              <li key={m.id}>
+                <button type="button" className="chip" onClick={() => vai(`muscolo/${m.id}`)}>
+                  {m.nome}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <h2 className="domanda">Cosa vuoi fare?</h2>
+      <p className="sotto">Segui l’ordine da 1 a 4 per una seduta completa.</p>
       <div className="scelte" role="group" aria-label="Tipo di esercizio">
-        {tipi.map((x) => (
+        {tipi.map((x, i) => (
           <button
             key={x.id}
             type="button"
-            className="scelta"
+            className={`scelta tipo-${x.id}`}
             aria-pressed={tipo === x.id}
-            onClick={() => setTipo(x.id)}
+            onClick={() => scegliTipo(x.id)}
           >
+            <span className="scelta-testa">
+              <span className="icona" aria-hidden="true">{ICONE[x.id]}</span>
+              <span className="passo">{i + 1}</span>
+            </span>
             <strong>{x.nome}</strong>
             <small>{x.descrizione}</small>
           </button>
         ))}
       </div>
 
-      {t && t.id !== 'allenamento' && (
-        <section className="sezione">
-          <p className="dose">{t.dose}</p>
-          <ListaEsercizi elenco={eserciziPer(muscolo.id, t.id)} />
-        </section>
-      )}
-
-      {t && t.id === 'allenamento' && (
-        <section className="sezione">
-          <div className="obiettivi" role="group" aria-label="Obiettivo">
-            {Object.entries(prescrizioni).map(([id, p]) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={obiettivo === id}
-                onClick={() => setObiettivo(id)}
-              >
-                {p.nome}
-              </button>
-            ))}
-          </div>
-          <Prescrizione p={prescrizioni[obiettivo]} />
+      {t && (
+        <section className={`sezione tipo-${t.id}`} id="esercizi">
+          <h2 className="sezione-titolo">
+            <span aria-hidden="true">{ICONE[t.id]}</span> {t.nome}
+          </h2>
+          {prescrizione ? (
+            <>
+              <div className="segmenti" role="group" aria-label="Obiettivo">
+                {Object.entries(prescrizioni).map(([id, p]) => (
+                  <button key={id} type="button" aria-pressed={obiettivo === id} onClick={() => scegliObiettivo(id)}>
+                    {p.nome}
+                  </button>
+                ))}
+              </div>
+              <Prescrizione p={prescrizione} />
+            </>
+          ) : (
+            <p className="dose">{t.dose}</p>
+          )}
+          {diGruppo && (
+            <p className="nota">Esercizi per tutto il {padre.nome.toLowerCase()}: valgono anche per questa parte.</p>
+          )}
           <ListaEsercizi
-            elenco={eserciziPer(muscolo.id, 'allenamento')}
-            prescrizione={prescrizioni[obiettivo]}
+            key={t.id}
+            elenco={elenco}
+            prescrizione={prescrizione}
+            daNascondere={[muscolo.id, muscolo.gruppoPadre]}
           />
+          <NavTipo tipo={t.id} onScegli={scegliTipo} />
         </section>
       )}
     </>
+  )
+}
+
+// In fondo alla lista: passa al tipo successivo della seduta.
+function NavTipo({ tipo, onScegli }) {
+  const i = tipi.findIndex((x) => x.id === tipo)
+  const dopo = tipi[i + 1]
+  if (!dopo) return <p className="fine">Seduta completa. Ottimo lavoro! 💪</p>
+  return (
+    <button type="button" className="bottone avanti" onClick={() => onScegli(dopo.id)}>
+      Poi: {i + 2}. {dopo.nome} ›
+    </button>
   )
 }

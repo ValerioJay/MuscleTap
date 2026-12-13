@@ -1,29 +1,34 @@
 // Valori indicativi da linee guida comuni, da rivedere.
 
-// Tipi di esercizio mostrati nella schermata del muscolo, in ordine di seduta.
+// Tipi di esercizio, nell'ordine in cui si fanno in una seduta.
 export const tipi = [
   {
     id: 'riscaldamento',
+    breve: 'Scalda',
     nome: 'Riscaldamento',
     descrizione: 'Attiva il muscolo prima di allenarlo.',
     dose: '5-10 min in totale, intensità leggera',
   },
   {
     id: 'stretching-dinamico',
+    breve: 'Muovi',
     nome: 'Stretching dinamico',
     descrizione: 'Allungamento in movimento, adatto prima dell’allenamento.',
     dose: '1-2 serie da 10-15 ripetizioni per lato',
   },
   {
+    id: 'allenamento',
+    breve: 'Allena',
+    nome: 'Allenamento',
+    descrizione: 'Esercizi con carico per forza o resistenza.',
+    dose: 'Scegli l’obiettivo: serie, ripetizioni e carico cambiano.',
+  },
+  {
     id: 'stretching-statico',
+    breve: 'Allunga',
     nome: 'Stretching statico',
     descrizione: 'Allungamento mantenuto da fermo, adatto a fine allenamento.',
     dose: '2-3 tenute da 20-30 s per lato, senza molleggiare',
-  },
-  {
-    id: 'allenamento',
-    nome: 'Allenamento',
-    descrizione: 'Esercizi con carico per forza o resistenza.',
   },
 ]
 
