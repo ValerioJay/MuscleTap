@@ -1,88 +1,58 @@
 import { useState } from 'react'
 import { perId } from '../data/muscoli.js'
-import { contorno, SPECCHIO, VIEWBOX, zonePer } from '../data/sagoma.js'
+import { gruppiPerVista, idsEvidenziati, pannelliPer, sagome, viewBox, vistaMigliore } from '../data/sagoma.js'
 import { vai } from '../lib/rotta.js'
 
-// la vista scelta resta quando si torna indietro
+// la vista e il muscolo scelti restano quando si torna indietro
 let vistaSalvata = 'fronte'
+let sceltoSalvato = null
 
-function Forma({ zona, className }) {
+function Pannello({ p, className, ...resto }) {
   return (
-    <>
-      <path className={className} d={zona.d} />
-      {zona.simmetrica && <path className={className} d={zona.d} transform={SPECCHIO} />}
-    </>
-  )
-}
-
-function Contorno() {
-  return (
-    <g className="contorno">
-      {Object.entries(contorno).map(([k, d]) => (
-        <g key={k}>
-          <path d={d} />
-          <path d={d} transform={SPECCHIO} />
-        </g>
+    <g transform={p.t} className={className} {...resto}>
+      {p.paths.map(([d, t], i) => (
+        <path key={i} d={d} transform={t || undefined} />
       ))}
     </g>
   )
 }
 
-function Zona({ zona, muscolo, onTocco }) {
-  const attiva = Boolean(muscolo)
-  const tocca = () => onTocco(zona, muscolo)
+function Corpo({ vista, children, className, label }) {
   return (
-    <g
-      className={attiva ? 'zona-svg attiva' : 'zona-svg spenta'}
-      role="button"
-      tabIndex={0}
-      aria-label={attiva ? zona.nome : `${zona.nome} (non ancora disponibile)`}
-      aria-disabled={!attiva}
-      onClick={tocca}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault()
-          tocca()
-        }
-      }}
-    >
-      <Forma zona={zona} />
-      {/* area di tocco più larga per le dita */}
-      <Forma zona={zona} className="tocco" />
-    </g>
-  )
-}
-
-// Sagoma piccola e non interattiva con un muscolo evidenziato.
-export function SagomaMini({ muscolo }) {
-  const gruppo = muscolo.gruppoPadre ?? muscolo.id
-  return (
-    <svg viewBox={VIEWBOX} className="sagoma-mini" aria-hidden="true">
-      <Contorno />
-      {zonePer(muscolo.zona).map((z) => (
-        <g key={z.id} className={z.muscoloId === gruppo ? 'zona-svg evidenziata' : 'zona-svg sfondo'}>
-          <Forma zona={z} />
-        </g>
-      ))}
+    <svg viewBox={viewBox[vista]} className={className} role={label ? 'group' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      <Pannello p={sagome[vista]} className="silhouette" />
+      {children}
     </svg>
+  )
+}
+
+// Sagoma piccola e non interattiva con il muscolo evidenziato.
+export function SagomaMini({ muscolo }) {
+  const vista = vistaMigliore(muscolo)
+  const ids = idsEvidenziati(muscolo)
+  return (
+    <Corpo vista={vista} className="sagoma-mini">
+      {pannelliPer(vista).map((p) => (
+        <Pannello key={p.id} p={p} className={ids.has(p.m) ? 'pannello acceso' : 'pannello'} />
+      ))}
+    </Corpo>
   )
 }
 
 export default function Sagoma() {
   const [vista, setVista] = useState(vistaSalvata)
-  const [avviso, setAvviso] = useState('')
-  const onScegli = (m) => vai(`muscolo/${m.id}`)
-  const zone = zonePer(vista)
+  const [scelto, setScelto] = useState(sceltoSalvato)
+  const muscolo = scelto && perId[scelto]
+  const accesi = muscolo ? idsEvidenziati(muscolo) : new Set()
+  const padre = muscolo?.gruppoPadre && perId[muscolo.gruppoPadre]
 
-  const onTocco = (zona, muscolo) => {
-    if (muscolo) onScegli(muscolo)
-    else setAvviso(`${zona.nome}: in arrivo.`)
+  const scegli = (id) => {
+    sceltoSalvato = id
+    setScelto(id)
   }
-
   const cambiaVista = (v) => {
     vistaSalvata = v
     setVista(v)
-    setAvviso('')
   }
 
   return (
@@ -90,34 +60,60 @@ export default function Sagoma() {
       <div className="segmenti" role="group" aria-label="Vista">
         {['fronte', 'retro'].map((v) => (
           <button key={v} type="button" aria-pressed={vista === v} onClick={() => cambiaVista(v)}>
-            {v === 'fronte' ? 'Fronte' : 'Retro'}
+            {v === 'fronte' ? 'Davanti' : 'Dietro'}
           </button>
         ))}
       </div>
 
       <div className="sagoma-tela">
-        <svg viewBox={VIEWBOX} className="sagoma-svg" aria-label={`Corpo, vista ${vista}`}>
-          <Contorno />
-          {zone.map((z) => (
-            <Zona key={z.id} zona={z} muscolo={perId[z.muscoloId]} onTocco={onTocco} />
-          ))}
-        </svg>
+        <Corpo vista={vista} className="sagoma-svg" label={`Corpo, vista ${vista === 'fronte' ? 'davanti' : 'dietro'}`}>
+          {pannelliPer(vista).map((p) =>
+            p.m ? (
+              <Pannello
+                key={p.id}
+                p={p}
+                className={accesi.has(p.m) ? 'pannello toccabile acceso' : 'pannello toccabile'}
+                role="button"
+                tabIndex={0}
+                aria-label={perId[p.m].nome}
+                onClick={() => scegli(p.m)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    scegli(p.m)
+                  }
+                }}
+              />
+            ) : (
+              <Pannello key={p.id} p={p} className="pannello neutro" />
+            ),
+          )}
+        </Corpo>
+
+        <div className="sagoma-scheda" aria-live="polite">
+          {muscolo ? (
+            <button type="button" className="sagoma-apri" onClick={() => vai(`muscolo/${muscolo.id}`)}>
+              <span>
+                {padre && <small>{padre.nome}</small>}
+                <strong>{muscolo.nome}</strong>
+              </span>
+              <span className="sagoma-vai" aria-hidden="true">Apri ›</span>
+            </button>
+          ) : (
+            <p className="aiuto-sagoma">Tocca un muscolo per sceglierlo</p>
+          )}
+        </div>
       </div>
 
-      <p className="aiuto-sagoma" aria-live="polite">
-        {avviso || 'Tocca un muscolo sulla sagoma o scegli qui sotto.'}
-      </p>
-
-      <ul className="chip-lista" aria-label={`Muscoli, vista ${vista}`}>
-        {zone
-          .filter((z) => perId[z.muscoloId])
-          .map((z) => (
-            <li key={z.id}>
-              <button type="button" className="chip" onClick={() => onScegli(perId[z.muscoloId])}>
-                {z.nome}
-              </button>
-            </li>
-          ))}
+      <h2 className="etichetta">Oppure scegli un gruppo</h2>
+      <ul className="chip-lista" aria-label={`Gruppi, vista ${vista}`}>
+        {gruppiPerVista(vista).map((m) => (
+          <li key={m.id}>
+            <button type="button" className="chip" onClick={() => vai(`muscolo/${m.id}`)}>
+              {m.nome}
+            </button>
+          </li>
+        ))}
       </ul>
     </section>
   )

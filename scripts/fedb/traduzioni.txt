@@ -1,0 +1,270 @@
+# Traduzioni italiane degli esercizi importati da free-exercise-db (Unlicense).
+# Formato: idOrigine | nome | istruzioni | sotto-muscoli extra (virgole) | tipo (vuoto = automatico)
+# tipo: R = riscaldamento, D = stretching dinamico, S = stretching statico, A = allenamento
+
+## Addominali e obliqui
+Crunches | Crunch a terra | Supino, ginocchia piegate e mani alle tempie. Solleva le spalle da terra arrotolando il busto, espira in alto e scendi piano. | retto-addominale |
+Reverse_Crunch | Crunch inverso | Supino, gambe piegate a 90°. Porta le ginocchia verso il petto staccando il bacino da terra, poi torna giù lentamente. | retto-addominale |
+Plank | Plank | Appoggiato su avambracci e punte, corpo in linea da testa a talloni. Stringi addome e glutei e mantieni senza far cadere il bacino. | trasverso,retto-addominale |
+Sit-Up | Sit-up | Supino con piedi bloccati e ginocchia piegate. Sali con il busto fino alle ginocchia, poi scendi controllando. | retto-addominale,ileopsoas |
+Cross-Body_Crunch | Crunch incrociato | Supino, mani alle tempie. Porta un gomito verso il ginocchio opposto mentre la gamba si piega, poi alterna. | obliquo-esterno,obliquo-interno |
+Oblique_Crunches_-_On_The_Floor | Crunch obliquo a terra | Sdraiato su un fianco con le ginocchia piegate. Solleva il busto di lato avvicinando la spalla all’anca, poi scendi. | obliquo-esterno,obliquo-interno |
+Russian_Twist | Russian twist | Seduto con busto inclinato indietro e piedi sollevati. Ruota il busto da un lato all’altro portando le mani accanto al fianco. | obliquo-esterno,obliquo-interno |
+Side_Bridge | Plank laterale | Su un fianco, appoggiato sull’avambraccio e sul lato del piede. Solleva il bacino e mantieni il corpo dritto. | obliquo-esterno,obliquo-interno,quadrato-lombi |
+Scissor_Kick | Sforbiciate | Supino, mani sotto i glutei. Gambe tese poco sopra il pavimento, incrociale velocemente alternando sopra e sotto. | retto-addominale,ileopsoas |
+Flat_Bench_Lying_Leg_Raise | Sollevamento gambe su panca | Supino sulla panca, mani dietro la testa che tengono la panca. Solleva le gambe tese fino alla verticale e scendi lento. | retto-addominale,ileopsoas |
+Air_Bike | Bicicletta a terra | Supino con mani alle tempie. Porta il gomito verso il ginocchio opposto mentre l’altra gamba si distende, alternando come in bicicletta. | obliquo-esterno,retto-addominale |
+Cable_Reverse_Crunch | Crunch inverso al cavo | Supino col cavo basso agganciato alle caviglie. Porta le ginocchia al petto alzando il bacino, poi torna lento. | retto-addominale |
+Rope_Crunch | Crunch con corda al cavo | In ginocchio davanti al cavo alto, corda ai lati della testa. Arrotola il busto verso il basso usando l’addome, non le braccia. | retto-addominale |
+Barbell_Ab_Rollout | Rollout con bilanciere | In ginocchio, mani sul bilanciere con dischi. Fai rotolare il bilanciere in avanti allungando il corpo, poi tornalo indietro con l’addome. | retto-addominale,trasverso |
+Exercise_Ball_Crunch | Crunch sulla fitball | Sdraiato con la schiena sulla palla, piedi a terra. Solleva il busto arrotolandoti e torna giù allungando l’addome. | retto-addominale |
+Exercise_Ball_Pull-In | Ginocchia al petto sulla fitball | In posizione di piegamento con le tibie sulla palla. Porta le ginocchia al petto facendo rotolare la palla, poi distendi. | retto-addominale,trasverso |
+Decline_Crunch | Crunch su panca declinata | Sulla panca declinata con i piedi bloccati. Solleva il busto arrotolando la schiena e torna giù piano. | retto-addominale |
+Jackknife_Sit-Up | Sit-up a coltello | Supino con braccia sopra la testa. Solleva insieme gambe tese e busto toccando i piedi, poi torna disteso. | retto-addominale,ileopsoas |
+Mountain_Climbers | Mountain climber | In posizione di piegamento. Porta un ginocchio al petto e poi l’altro, alternando veloce senza alzare il bacino. | retto-addominale,ileopsoas,quadricipite | A
+Standing_Cable_Wood_Chop | Taglialegna al cavo dall’alto | In piedi di lato al cavo alto. Tira la maniglia in diagonale verso il ginocchio opposto ruotando il busto, braccia tese. | obliquo-esterno,obliquo-interno |
+Pallof_Press_With_Rotation | Pallof press con rotazione | In piedi di lato al cavo, maniglia al petto. Spingi avanti e ruota leggermente lontano dal cavo, poi torna. | obliquo-interno,trasverso |
+Dumbbell_Side_Bend | Flessioni laterali con manubrio | In piedi con un manubrio in una mano. Piega il busto verso il manubrio e risali usando il fianco opposto. | obliquo-esterno,quadrato-lombi |
+Stomach_Vacuum | Vacuum addominale | In piedi o a quattro zampe, espira tutta l’aria e porta l’ombelico verso la colonna. Mantieni 15-20 secondi respirando piano. | trasverso |
+Dead_Bug | Dead bug alternato | Supino, braccia verso il soffitto e ginocchia a 90°. Distendi braccio e gamba opposti tenendo la schiena a terra, poi cambia. | trasverso,retto-addominale |
+Elbow_to_Knee | Gomito al ginocchio da seduto | Seduto, mani alle tempie. Ruota il busto portando un gomito verso il ginocchio opposto che sale, poi alterna. | obliquo-esterno |
+Kettlebell_Windmill | Mulino a vento con kettlebell | Kettlebell sopra la testa a braccio teso, piedi girati. Spingi l’anca di lato e scendi con l’altra mano verso il piede, sguardo al kettlebell. | obliquo-esterno,obliquo-interno |
+Overhead_Stretch | Allungamento con braccia in alto | In piedi, intreccia le dita e spingi le mani verso il soffitto allungando i fianchi. Mantieni respirando. | retto-addominale |
+Standing_Lateral_Stretch | Allungamento laterale con le mani unite | In piedi, braccia sopra la testa. Piegati lentamente di lato senza ruotare il busto, mantieni e cambia lato. | obliquo-esterno,obliquo-interno |
+
+## Petto
+Barbell_Bench_Press_-_Medium_Grip | Panca piana (presa media) | Sdraiato, scapole strette. Scendi col bilanciere a metà petto e spingi in alto tenendo i piedi a terra. | pettorale-basso,deltoide-anteriore,tricipite |
+Barbell_Incline_Bench_Press_-_Medium_Grip | Panca inclinata con bilanciere | Panca a 30-45°. Scendi col bilanciere sulla parte alta del petto e spingi verso l’alto. | pettorale-alto,deltoide-anteriore |
+Decline_Barbell_Bench_Press | Panca declinata con bilanciere | Sulla panca declinata con i piedi bloccati. Scendi verso la parte bassa del petto e spingi. | pettorale-basso,tricipite |
+Dumbbell_Bench_Press | Panca piana con manubri | Sdraiato con un manubrio per mano sopra il petto. Scendi aprendo i gomiti a circa 45° e spingi riavvicinando i manubri. | pettorale-basso,deltoide-anteriore,tricipite |
+Decline_Dumbbell_Bench_Press | Panca declinata con manubri | Sulla panca declinata, manubri sopra il petto. Scendi controllando e spingi verso l’alto. | pettorale-basso |
+Incline_Dumbbell_Flyes | Croci su panca inclinata | Panca a 30°, manubri sopra il petto e gomiti appena piegati. Apri le braccia ad arco e richiudi stringendo il petto. | pettorale-alto |
+Cable_Crossover | Croci ai cavi | In piedi tra due cavi alti, un passo avanti. Porta le mani insieme davanti al petto ad arco, poi torna aprendo. | pettorale-basso,coracobrachiale |
+Low_Cable_Crossover | Croci ai cavi dal basso | Cavi bassi, palmi in avanti. Porta le mani in alto e insieme davanti al viso ad arco, poi torna. | pettorale-alto,deltoide-anteriore |
+Butterfly | Pectoral machine | Seduto alla macchina, braccia aperte sulle leve. Chiudi le braccia davanti al petto e riapri lentamente. | pettorale-basso |
+Machine_Bench_Press | Chest press alla macchina | Seduto, maniglie all’altezza del petto. Spingi in avanti fino a braccia quasi tese e torna controllando. | pettorale-basso,tricipite |
+Pushups | Piegamenti sulle braccia | Mani poco più larghe delle spalle, corpo in linea. Scendi col petto verso terra e spingi tornando su. | pettorale-basso,tricipite,dentato-anteriore,deltoide-anteriore |
+Push-Up_Wide | Piegamenti a mani larghe | Come i piegamenti normali ma con le mani molto larghe: lavora di più il petto. | pettorale-basso |
+Push-Ups_With_Feet_Elevated | Piegamenti con piedi rialzati | Piedi su una panca o un gradino, mani a terra. Scendi col petto verso terra e spingi: lavora di più la parte alta. | pettorale-alto,deltoide-anteriore |
+Incline_Push-Up | Piegamenti con mani rialzate | Mani su una panca o un tavolo, corpo dritto. Porta il petto al bordo e spingi: versione più facile. | pettorale-basso |
+Plyo_Push-up | Piegamenti esplosivi | Dalla posizione di piegamento scendi e spingi forte da staccare le mani da terra. Atterra morbido e ripeti. | pettorale-basso,tricipite |
+Dumbbell_Flyes | Croci su panca piana | Sdraiato, manubri sopra il petto a gomiti morbidi. Apri le braccia fino a sentire allungare il petto e richiudi. | pettorale-basso,coracobrachiale |
+Straight-Arm_Dumbbell_Pullover | Pullover con manubrio | Sdraiato traverso sulla panca, un manubrio a braccia tese sopra il petto. Portalo dietro la testa ad arco e torna. | pettorale-basso,dorsale,dentato-anteriore |
+Incline_Cable_Flye | Croci ai cavi su panca inclinata | Panca inclinata tra due cavi bassi. Porta le maniglie insieme sopra il petto ad arco e riapri lento. | pettorale-alto |
+Leverage_Incline_Chest_Press | Chest press inclinata alla macchina | Seduto alla macchina inclinata. Spingi le maniglie verso l’alto e avanti, poi torna controllando. | pettorale-alto,deltoide-anteriore |
+Smith_Machine_Incline_Bench_Press | Panca inclinata al multipower | Panca inclinata sotto il multipower. Scendi col bilanciere sulla parte alta del petto e spingi. | pettorale-alto |
+Dynamic_Chest_Stretch | Aperture dinamiche del petto | In piedi, braccia avanti. Aprile all’indietro con slancio controllato allungando il petto e richiudile. Ripeti fluido. | pettorale-basso,piccolo-pettorale | D
+Chest_Stretch_on_Stability_Ball | Allungamento petto sulla fitball | In ginocchio di fianco alla palla, appoggia l’avambraccio sopra. Abbassa il petto verso terra finché senti allungare. | pettorale-basso,piccolo-pettorale |
+Elbows_Back | Gomiti indietro | In piedi, mani sui fianchi. Porta i gomiti indietro stringendo le scapole finché senti allungare il petto. Mantieni. | piccolo-pettorale |
+
+## Spalle
+Standing_Military_Press | Lento in piedi con bilanciere | In piedi, bilanciere davanti alle spalle. Spingilo sopra la testa a braccia tese e scendi al mento, addome stretto. | deltoide-anteriore,tricipite |
+Seated_Barbell_Military_Press | Lento avanti seduto | Seduto con schienale, bilanciere sulle clavicole. Spingi verso l’alto e torna giù controllando. | deltoide-anteriore,tricipite |
+Arnold_Dumbbell_Press | Arnold press | Seduto, manubri davanti al viso con palmi verso di te. Spingi in alto ruotando i palmi in avanti, poi torna. | deltoide-anteriore,deltoide-laterale |
+Seated_Dumbbell_Press | Lento con manubri da seduto | Seduto, manubri all’altezza delle orecchie. Spingili sopra la testa avvicinandoli e scendi lento. | deltoide-anteriore,deltoide-laterale |
+Side_Lateral_Raise | Alzate laterali in piedi | In piedi, manubri ai fianchi. Solleva le braccia di lato fino all’altezza delle spalle, gomiti morbidi, e scendi lento. | deltoide-laterale,sovraspinato |
+Seated_Side_Lateral_Raise | Alzate laterali da seduto | Seduto in fondo alla panca. Solleva i manubri di lato fino alle spalle senza slanci, poi scendi. | deltoide-laterale |
+Front_Dumbbell_Raise | Alzate frontali con manubri | In piedi, manubri davanti alle cosce. Solleva un braccio teso davanti fino all’altezza degli occhi e alterna. | deltoide-anteriore |
+Front_Cable_Raise | Alzata frontale al cavo | Di spalle al cavo basso, maniglia tra le gambe. Solleva il braccio teso davanti fino all’altezza delle spalle. | deltoide-anteriore |
+Reverse_Flyes | Alzate posteriori da sdraiato | A pancia in giù su una panca inclinata, manubri in basso. Apri le braccia di lato stringendo le scapole. | deltoide-posteriore,romboidi |
+Reverse_Machine_Flyes | Croci inverse alla macchina | Seduto rivolto verso la macchina, braccia tese avanti. Apri le braccia all’indietro e torna controllando. | deltoide-posteriore,romboidi |
+Cable_Rear_Delt_Fly | Croci inverse ai cavi | In piedi tra due cavi alti, cavi incrociati. Apri le braccia tese all’indietro all’altezza delle spalle. | deltoide-posteriore |
+Upright_Barbell_Row | Tirate al mento con bilanciere | In piedi, presa poco più stretta delle spalle. Tira il bilanciere lungo il corpo fino al petto alto, gomiti in alto. | deltoide-laterale,trapezio-superiore |
+Dumbbell_Scaption | Alzate a pollici in su (scaption) | In piedi, pollici in alto. Solleva le braccia tese in avanti a 30° dal fianco fino alle spalle, poi scendi. | sovraspinato,deltoide-anteriore |
+External_Rotation_with_Band | Rotazione esterna con elastico | Gomito piegato a 90° stretto al fianco, elastico in mano. Ruota l’avambraccio verso l’esterno senza staccare il gomito. | sottospinato,piccolo-rotondo |
+External_Rotation | Rotazione esterna con manubrio | Sdraiato su un fianco, gomito appoggiato al fianco e piegato a 90°. Solleva il manubrio ruotando il braccio in fuori. | sottospinato,piccolo-rotondo |
+External_Rotation_with_Cable | Rotazione esterna al cavo | Di fianco al cavo all’altezza del gomito, gomito al fianco. Ruota la maniglia verso l’esterno e torna lento. | sottospinato,piccolo-rotondo |
+Internal_Rotation_with_Band | Rotazione interna con elastico | Gomito a 90° stretto al fianco, elastico che tira in fuori. Ruota l’avambraccio verso la pancia. | sottoscapolare |
+Cable_Internal_Rotation | Rotazione interna al cavo | Di fianco al cavo, gomito al fianco e piegato. Porta la maniglia verso la pancia ruotando il braccio. | sottoscapolare |
+Cuban_Press | Cuban press | Manubri leggeri: tira fino ai gomiti all’altezza delle spalle, ruota gli avambracci in alto e spingi sopra la testa. Torna indietro allo stesso modo. | sottospinato,deltoide-laterale |
+Band_Pull_Apart | Aperture con elastico | Braccia tese avanti con un elastico. Aprile di lato fino al petto stringendo le scapole, poi torna. | deltoide-posteriore,romboidi,trapezio-medio-inferiore |
+Kettlebell_Turkish_Get-Up_Squat_style | Turkish get-up | Da sdraiato, kettlebell a braccio teso verso il soffitto. Alzati in piedi passando per seduto e squat, senza abbassare il braccio, poi torna giù. | sovraspinato,retto-addominale |
+Arm_Circles | Cerchi con le braccia | In piedi, braccia tese ai lati. Fai piccoli cerchi che diventano più ampi, avanti e poi indietro. | deltoide-laterale,sovraspinato | R
+Shoulder_Circles | Cerchi con le spalle | Lascia cadere le braccia e disegna grandi cerchi con le spalle, avanti e indietro. | trapezio-superiore | R
+Kettlebell_Halo | Halo con kettlebell | Tieni un kettlebell leggero per le maniglie e giralo attorno alla testa, vicino al collo, nei due sensi. | sottospinato,sottoscapolare | D
+Shoulder_Stretch | Allungamento spalla dietro la schiena | In piedi, porta un braccio dietro la schiena e afferra il polso con l’altra mano. Tira piano verso il basso e il lato opposto. | deltoide-anteriore |
+Upward_Stretch | Allungamento verso l’alto | Intreccia le dita sopra la testa con i palmi in su e spingi verso l’alto e un po’ indietro. Mantieni. | deltoide-anteriore,dorsale |
+Standing_Dumbbell_Press | Lento in piedi con manubri | In piedi, manubri alle spalle. Spingi sopra la testa senza inarcare la schiena e torna giù controllando. | deltoide-anteriore,tricipite |
+Machine_Shoulder_Military_Press | Shoulder press alla macchina | Seduto, maniglie all’altezza delle spalle. Spingi in alto e scendi controllando. | deltoide-anteriore |
+
+## Bicipiti
+EZ-Bar_Curl | Curl con bilanciere EZ | In piedi, presa sulla parte angolata del bilanciere. Piega i gomiti portando la barra al petto, gomiti fermi ai fianchi. | bicipite-capo-breve,brachiale |
+Hammer_Curls | Curl a martello con manubri | Manubri con i pollici in alto. Piega i gomiti senza ruotare i polsi e scendi lento. | brachiale,brachioradiale |
+Concentration_Curls | Curl di concentrazione | Seduto, gomito appoggiato all’interno della coscia. Piega il braccio portando il manubrio alla spalla e scendi lento. | bicipite-capo-breve |
+Incline_Dumbbell_Curl | Curl su panca inclinata con manubri | Seduto su panca a 45°, braccia giù dietro il busto. Piega i gomiti senza portarli avanti. | bicipite-capo-lungo |
+Preacher_Curl | Curl alla panca Scott con bilanciere | Braccia appoggiate sul cuscino inclinato. Piega i gomiti fino in alto e scendi lento senza distendere di scatto. | bicipite-capo-breve,brachiale |
+Spider_Curl | Spider curl | A pancia in giù su panca inclinata, braccia verticali. Piega i gomiti portando la barra verso le spalle. | bicipite-capo-breve |
+Drag_Curl | Drag curl | Bilanciere a contatto col corpo: piega i gomiti portandoli indietro e facendo scivolare la barra lungo la pancia. | bicipite-capo-lungo |
+Zottman_Curl | Curl Zottman | Sali con i palmi in su, in alto ruota i polsi a palmi in giù e scendi lentamente. | brachioradiale,estensori-avambraccio |
+Standing_Biceps_Cable_Curl | Curl al cavo basso | In piedi davanti al cavo basso con la barra. Piega i gomiti tenendoli fermi e torna lento. | bicipite-capo-breve |
+Cable_Hammer_Curls_-_Rope_Attachment | Curl a martello alla corda | Cavo basso con la corda, pollici in alto. Piega i gomiti e scendi controllando. | brachiale,brachioradiale |
+Overhead_Cable_Curl | Curl ai cavi alti | Tra due cavi alti, braccia aperte all’altezza delle spalle. Piega i gomiti portando le mani verso le orecchie. | bicipite-capo-breve |
+Machine_Bicep_Curl | Curl alla macchina | Seduto, braccia sul cuscino. Piega i gomiti e torna lento. | bicipite-capo-breve |
+Dumbbell_Bicep_Curl | Curl con manubri insieme | In piedi, palmi in avanti. Piega entrambi i gomiti insieme e scendi lento senza oscillare. | bicipite-capo-lungo,bicipite-capo-breve |
+Cross_Body_Hammer_Curl | Curl a martello incrociato | Pollice in alto: porta il manubrio verso la spalla opposta passando davanti al corpo. Alterna le braccia. | brachiale,brachioradiale |
+
+## Tricipiti
+Triceps_Pushdown_-_Rope_Attachment | Push down con corda | Cavo alto con la corda, gomiti ai fianchi. Distendi le braccia aprendo la corda in basso e torna su controllando. | tricipite-capo-laterale |
+Triceps_Pushdown_-_V-Bar_Attachment | Push down con barra a V | Cavo alto con la barra a V. Gomiti fermi ai fianchi, distendi le braccia e torna. | tricipite-capo-laterale,tricipite-capo-mediale |
+Reverse_Grip_Triceps_Pushdown | Push down a presa inversa | Cavo alto, palmi in su. Distendi le braccia tenendo i gomiti fermi. | tricipite-capo-mediale |
+Triceps_Overhead_Extension_with_Rope | Estensioni sopra la testa al cavo | Di spalle al cavo, corda dietro la testa e gomiti in alto. Distendi le braccia in avanti e torna. | tricipite-capo-lungo |
+EZ-Bar_Skullcrusher | Skull crusher con EZ | Sdraiato, bilanciere EZ sopra il petto. Piega solo i gomiti portando la barra alla fronte e distendi. | tricipite-capo-lungo,tricipite-capo-mediale |
+Tricep_Dumbbell_Kickback | Kickback con manubrio | Busto inclinato in avanti, gomito alto vicino al fianco. Distendi il braccio indietro e torna. | tricipite-capo-laterale |
+Bench_Dips | Dip su panca | Mani sul bordo di una panca dietro di te, gambe avanti. Scendi piegando i gomiti e spingi su. | tricipite-capo-laterale,tricipite-capo-mediale |
+Close-Grip_Barbell_Bench_Press | Panca piana presa stretta | Mani alla larghezza delle spalle. Scendi al petto basso coi gomiti vicini al corpo e spingi. | tricipite-capo-mediale,pettorale-basso |
+Push-Ups_-_Close_Triceps_Position | Piegamenti a mani strette | Mani vicine sotto il petto. Scendi tenendo i gomiti stretti al corpo e spingi. | tricipite-capo-laterale,tricipite-capo-mediale |
+Standing_Dumbbell_Triceps_Extension | Estensioni con manubrio a due mani | In piedi, un manubrio tenuto a due mani sopra la testa. Scendi dietro la nuca piegando i gomiti e distendi. | tricipite-capo-lungo |
+Lying_Dumbbell_Tricep_Extension | Estensioni da sdraiato con manubri | Sdraiato, manubri sopra il petto con palmi uno verso l’altro. Piega i gomiti portando i manubri accanto alla testa e distendi. | tricipite-capo-lungo |
+JM_Press | JM press | Sdraiato con presa stretta. Scendi portando il bilanciere verso il mento piegando i gomiti in avanti, poi spingi. | tricipite-capo-mediale |
+Dips_-_Triceps_Version | Dip alle parallele per tricipiti | Busto dritto, gomiti vicini al corpo. Scendi fino a 90° di gomito e spingi su. | tricipite-capo-laterale,tricipite-capo-mediale |
+Machine_Triceps_Extension | Estensioni alla macchina | Seduto, braccia sul cuscino. Distendi i gomiti spingendo le maniglie e torna lento. | tricipite-capo-laterale |
+Tate_Press | Tate press | Sdraiato, manubri sopra il petto coi palmi verso i piedi. Piega i gomiti verso l’esterno portando i manubri al petto, poi distendi. | tricipite-capo-mediale |
+Triceps_Stretch | Allungamento tricipite con asciugamano | Mano dietro la testa, gomito in alto. Con l’altra mano spingi il gomito indietro e in basso. Mantieni. | tricipite-capo-lungo |
+Tricep_Side_Stretch | Allungamento tricipite di lato | Braccio teso davanti, porta il braccio verso il lato opposto aiutandoti con l’altra mano sul gomito. | tricipite-capo-laterale |
+Elbow_Circles | Cerchi con i gomiti | Mani sulle spalle, disegna cerchi con i gomiti in avanti e indietro. | tricipite,deltoide | R
+
+## Avambraccio
+Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench | Curl di polso con manubrio | Avambraccio appoggiato sulla panca, palmo in su e polso fuori. Fletti il polso in alto e scendi. | flessori-avambraccio |
+Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench | Estensioni di polso con manubrio | Avambraccio sulla panca, palmo in giù. Solleva il dorso della mano e scendi lento. | estensori-avambraccio |
+Reverse_Barbell_Curl | Curl inverso con bilanciere | Presa a palmi in giù. Piega i gomiti portando la barra al petto e scendi. | brachioradiale,estensori-avambraccio |
+Standing_Dumbbell_Reverse_Curl | Curl inverso con manubri | Palmi verso il basso, piega i gomiti e porta i manubri alle spalle. | brachioradiale,estensori-avambraccio |
+Finger_Curls | Curl delle dita | Seduto, bilanciere in mano palmi in su. Lascialo rotolare fino alle dita e richiudi la mano. | flessori-avambraccio |
+Wrist_Rotations_with_Straight_Bar | Rotazioni dei polsi col bastone | Bastone o bilanciere leggero a braccia tese davanti. Ruota i polsi avanti e indietro come per arrotolare una corda. | flessori-avambraccio,estensori-avambraccio |
+Dumbbell_Lying_Supination | Supinazione con manubrio | Avambraccio appoggiato, manubrio tenuto da un’estremità. Ruota il palmo dal basso verso l’alto. | bicipite,brachioradiale |
+Dumbbell_Lying_Pronation | Pronazione con manubrio | Avambraccio appoggiato, manubrio tenuto da un’estremità. Ruota il palmo dall’alto verso il basso. | flessori-avambraccio |
+Wrist_Circles | Cerchi con i polsi | Braccia avanti, disegna cerchi con le mani nei due sensi. | flessori-avambraccio,estensori-avambraccio | R
+Kneeling_Forearm_Stretch | Allungamento avambracci in ginocchio | In ginocchio, mani a terra con le dita verso le ginocchia. Porta piano il peso indietro. | flessori-avambraccio |
+
+## Schiena e dorsali
+Pullups | Trazioni alla sbarra | Appeso con presa prona larga. Tira il petto verso la sbarra portando i gomiti in basso, poi scendi a braccia tese. | grande-rotondo,bicipite,romboidi |
+Chin-Up | Trazioni a presa inversa | Appeso con palmi verso di te alla larghezza delle spalle. Sali col mento sopra la sbarra e scendi lento. | bicipite,grande-rotondo |
+Wide-Grip_Lat_Pulldown | Lat machine presa larga | Seduto, presa larga. Tira la barra al petto alto portando i gomiti giù e indietro, poi torna. | grande-rotondo,romboidi |
+Close-Grip_Front_Lat_Pulldown | Lat machine presa stretta | Presa stretta prona. Tira la barra al petto stringendo le scapole e risali lento. | grande-rotondo |
+V-Bar_Pulldown | Lat machine con triangolo | Con il triangolo, tira verso il petto portando i gomiti vicino ai fianchi. | grande-rotondo |
+Straight-Arm_Pulldown | Pulldown a braccia tese | In piedi al cavo alto, braccia tese. Porta la barra fino alle cosce ad arco e torna. | grande-rotondo |
+One-Arm_Dumbbell_Row | Rematore con manubrio a un braccio | Mano e ginocchio sulla panca. Tira il manubrio verso l’anca con il gomito vicino al corpo e scendi. | romboidi,grande-rotondo |
+Bent_Over_Two-Dumbbell_Row | Rematore con due manubri | Busto inclinato, schiena dritta. Tira i manubri verso la pancia stringendo le scapole. | romboidi,trapezio-medio-inferiore |
+T-Bar_Row_with_Handle | Rematore T-bar | Busto inclinato sopra la barra a T. Tira le maniglie verso il petto e scendi controllando. | romboidi,trapezio-medio-inferiore |
+Seated_One-arm_Cable_Pulley_Rows | Rematore al cavo a un braccio | Seduto al cavo basso, una maniglia. Tira verso il fianco ruotando un po’ il busto, poi allunga. | romboidi |
+Dumbbell_Incline_Row | Rematore su panca inclinata | A pancia in giù su panca inclinata. Tira i manubri ai fianchi stringendo le scapole. | romboidi,trapezio-medio-inferiore |
+Inverted_Row | Rematore inverso a corpo libero | Sotto una sbarra bassa, corpo dritto. Tira il petto alla sbarra e scendi lento. | romboidi,bicipite |
+Reverse_Grip_Bent-Over_Rows | Rematore a presa inversa | Busto inclinato, presa supina. Tira il bilanciere alla pancia con i gomiti stretti. | grande-rotondo,bicipite |
+Leverage_High_Row | Rematore alto alla macchina | Seduto alla macchina, tira le maniglie verso il petto dall’alto in basso. | romboidi,trapezio-medio-inferiore |
+Scapular_Pull-Up | Trazioni scapolari | Appeso a braccia tese. Solleva il corpo di pochi centimetri solo abbassando e avvicinando le scapole. | trapezio-medio-inferiore | A
+Dynamic_Back_Stretch | Allungamento dinamico della schiena | In piedi, braccia avanti. Arrotola la schiena spingendo le mani avanti, poi apri le braccia indietro. Ripeti fluido. | romboidi | D
+Middle_Back_Stretch | Allungamento schiena alta | In piedi, abbraccia un palo o stringi le mani avanti e spingi indietro arrotondando la schiena alta. | romboidi,trapezio-medio-inferiore |
+One_Arm_Against_Wall | Allungamento dorsale al muro | Mano al muro all’altezza dell’anca, spingi il bacino indietro allontanandoti finché senti tirare il fianco. | grande-rotondo |
+Side-Lying_Floor_Stretch | Allungamento laterale da sdraiato | Sdraiato su un fianco, gamba di sopra dietro e braccio sopra la testa: allunga tutto il fianco. | quadrato-lombi |
+Upper_Back_Stretch | Allungamento con mani intrecciate | Mani intrecciate avanti, spingi lontano arrotondando la schiena e abbassando il mento. | romboidi |
+
+## Lombari
+Barbell_Deadlift | Stacco da terra con bilanciere | Piedi sotto la barra, schiena dritta. Spingi coi piedi e sali con la barra vicina alle gambe, poi scendi controllando. | erettori-spinali,grande-gluteo,femorali |
+Superman | Superman | A pancia in giù, braccia avanti. Solleva insieme braccia, petto e gambe, mantieni un attimo e scendi. | erettori-spinali |
+Rack_Pulls | Rack pull | Stacco con il bilanciere appoggiato sui supporti all’altezza delle ginocchia: sali a busto dritto. | erettori-spinali,trapezio |
+Hyperextensions_With_No_Hyperextension_Bench | Iperestensioni a terra | A pancia in giù, mani dietro la testa. Solleva il petto da terra senza slanci e scendi. | erettori-spinali |
+Weighted_Ball_Hyperextension | Iperestensioni sulla fitball | A pancia in giù sulla palla, piedi contro il muro. Solleva il busto fino in linea con le gambe e scendi. | erettori-spinali |
+Pelvic_Tilt_Into_Bridge | Retroversione del bacino e ponte | Supino, ginocchia piegate. Schiaccia la schiena a terra, poi solleva il bacino vertebra per vertebra e scendi. | erettori-spinali,grande-gluteo | D
+Cat_Stretch | Allungamento del gatto | A quattro zampe, arrotonda la schiena verso l’alto abbassando la testa e mantieni. | erettori-spinali |
+Childs_Pose | Posizione del bambino | In ginocchio, siediti sui talloni e allunga le braccia avanti a terra. Respira lento. | erettori-spinali,dorsale |
+Hug_Knees_To_Chest | Abbraccia le ginocchia | Supino, abbraccia le ginocchia e portale al petto. Mantieni respirando. | erettori-spinali |
+Standing_Pelvic_Tilt | Basculamento del bacino in piedi | In piedi, mani sui fianchi. Porta il bacino avanti e indietro lentamente. | erettori-spinali | R
+
+## Trapezio
+Barbell_Shrug | Scrollate con bilanciere | In piedi, bilanciere davanti alle cosce. Alza le spalle verso le orecchie, tieni un attimo e scendi. | trapezio-superiore |
+Barbell_Shrug_Behind_The_Back | Scrollate col bilanciere dietro | Bilanciere dietro le cosce. Alza le spalle verso le orecchie e scendi lento. | trapezio-superiore |
+Cable_Shrugs | Scrollate al cavo | Cavo basso con barra. Alza le spalle senza piegare i gomiti e scendi. | trapezio-superiore |
+Standing_Dumbbell_Upright_Row | Tirate al mento con manubri | Manubri davanti alle cosce. Tirali lungo il corpo fino al petto alto con i gomiti in alto. | trapezio-superiore,deltoide-laterale |
+Face_Pull | Face pull con corda | Cavo all’altezza del viso. Tira la corda verso il viso aprendo le mani e portando i gomiti in alto e indietro. | trapezio-medio-inferiore,deltoide-posteriore,sottospinato |
+
+## Quadricipiti
+Barbell_Full_Squat | Squat completo con bilanciere | Bilanciere sul trapezio. Scendi sotto il parallelo con la schiena dritta e risali spingendo coi piedi. | vasto-laterale,vasto-mediale,grande-gluteo |
+Front_Squat_Clean_Grip | Front squat | Bilanciere sulle spalle davanti, gomiti alti. Scendi a busto dritto e risali. | vasto-mediale,vasto-intermedio |
+Goblet_Squat | Goblet squat | Kettlebell o manubrio al petto. Scendi tra le ginocchia a busto dritto e risali. | vasto-mediale,vasto-intermedio,grande-gluteo |
+Leg_Press | Leg press | Piedi a metà pedana. Scendi finché le ginocchia arrivano verso il petto senza staccare la schiena, poi spingi. | vasto-laterale,vasto-intermedio,grande-gluteo |
+Hack_Squat | Hack squat alla macchina | Schiena contro lo schienale, piedi sulla pedana. Scendi piegando le ginocchia e spingi su. | vasto-laterale,vasto-mediale |
+Dumbbell_Lunges | Affondi con manubri | Manubri ai fianchi. Fai un passo avanti e scendi finché il ginocchio dietro sfiora terra, poi torna. | vasto-mediale,grande-gluteo |
+Dumbbell_Rear_Lunge | Affondi indietro con manubri | Fai un passo indietro e scendi, poi torna in piedi spingendo col piede davanti. | grande-gluteo,vasto-mediale |
+Barbell_Walking_Lunge | Affondi camminati con bilanciere | Bilanciere sulle spalle, avanza a ogni affondo alternando le gambe. | vasto-mediale,grande-gluteo |
+Dumbbell_Step_Ups | Step-up con manubri | Sali su una panca con un piede spingendo con quella gamba, poi scendi controllando. | vasto-mediale,grande-gluteo |
+Split_Squat_with_Dumbbells | Split squat con manubri | Gambe divise avanti e indietro, fermo sul posto. Scendi e sali in verticale. | vasto-mediale,vasto-intermedio |
+Single-Leg_Leg_Extension | Leg extension a una gamba | Seduto alla macchina, distendi una gamba alla volta e torna lenta. | vasto-intermedio,retto-femorale |
+Bodyweight_Squat | Squat a corpo libero lento | Piedi alla larghezza delle spalle, braccia avanti. Scendi come per sederti, risali spingendo coi talloni. | vasto-laterale |
+Freehand_Jump_Squat | Squat con salto | Scendi in squat e salta più in alto che puoi. Atterra morbido e ripeti. | vasto-laterale,polpacci |
+Narrow_Stance_Leg_Press | Leg press a piedi stretti | Piedi vicini a metà pedana. Scendi lento e spingi: lavora di più l’esterno coscia. | vasto-laterale |
+Smith_Machine_Squat | Squat al multipower | Bilanciere guidato sulle spalle, piedi un po’ avanti. Scendi e risali. | vasto-laterale,vasto-mediale |
+Wide_Stance_Barbell_Squat | Squat a gambe larghe | Piedi larghi e punte in fuori. Scendi spingendo le ginocchia in fuori e risali. | adduttori,grande-gluteo |
+Split_Jump | Affondi saltati | In affondo, salta e cambia gamba in aria. Atterra morbido in affondo. | vasto-mediale,grande-gluteo |
+Box_Squat | Box squat | Squat fino a sederti su una panca dietro di te, una pausa e risali. | grande-gluteo,vasto-laterale |
+All_Fours_Quad_Stretch | Allungamento quadricipite a quattro zampe | A quattro zampe, prendi un piede dietro e portalo verso il gluteo. Mantieni. | retto-femorale |
+On_Your_Side_Quad_Stretch | Allungamento quadricipite su un fianco | Sdraiato su un fianco, prendi il piede di sopra e portalo verso il gluteo. | retto-femorale,vasto-laterale |
+Double_Leg_Butt_Kick | Calciate al gluteo saltate | Salta portando entrambi i talloni verso i glutei. Atterra morbido. | femorali,retto-femorale | D
+
+## Femorali
+Stiff-Legged_Dumbbell_Deadlift | Stacco a gambe tese con manubri | Manubri davanti, ginocchia appena piegate. Spingi l’anca indietro scendendo coi manubri lungo le gambe, poi risali. | semitendinoso,semimembranoso,grande-gluteo |
+Lying_Leg_Curls | Leg curl da sdraiato | A pancia in giù alla macchina. Porta i talloni verso i glutei e scendi lento. | bicipite-femorale,semitendinoso,semimembranoso |
+Seated_Leg_Curl | Leg curl da seduto | Seduto alla macchina, piega le ginocchia spingendo il rullo sotto e torna lento. | semitendinoso,semimembranoso |
+Standing_Leg_Curl | Leg curl in piedi | Alla macchina in piedi, porta un tallone verso il gluteo e scendi lento. | bicipite-femorale |
+Ball_Leg_Curl | Leg curl sulla fitball | Supino, talloni sulla palla e bacino alto. Porta la palla verso di te piegando le ginocchia. | semitendinoso,semimembranoso,bicipite-femorale |
+Natural_Glute_Ham_Raise | Nordic curl | In ginocchio con le caviglie bloccate. Scendi in avanti col busto dritto il più lento possibile, poi risali. | bicipite-femorale,semitendinoso,semimembranoso |
+Kettlebell_One-Legged_Deadlift | Stacco a una gamba con kettlebell | In equilibrio su una gamba, piega il busto in avanti mentre l’altra gamba va indietro, poi risali. | bicipite-femorale,medio-gluteo |
+One-Arm_Kettlebell_Swings | Swing con kettlebell | Kettlebell tra le gambe, spingi l’anca avanti con forza e fai salire il peso all’altezza del petto. | grande-gluteo,bicipite-femorale,erettori-spinali |
+Sumo_Deadlift | Stacco sumo | Piedi larghi, mani dentro le gambe. Sali spingendo le ginocchia in fuori e il bacino avanti. | adduttori,grande-gluteo,semimembranoso |
+Pull_Through | Pull-through al cavo | Di spalle al cavo basso, corda tra le gambe. Spingi l’anca indietro e poi avanti con forza, stringendo i glutei. | grande-gluteo,bicipite-femorale |
+Inchworm | Bruco | In piedi, scendi con le mani a terra e cammina con le mani fino al piegamento, poi torna coi piedi verso le mani. | semitendinoso,dentato-anteriore | D
+Worlds_Greatest_Stretch | Allungamento completo in affondo | Affondo lungo, mano a terra all’interno del piede davanti. Ruota il braccio verso il cielo, poi distendi la gamba davanti. | ileopsoas,bicipite-femorale | D
+Front_Leg_Raises | Slanci della gamba tesa | In piedi tenendoti a un appoggio, slancia una gamba tesa avanti e in alto e lasciala tornare. | bicipite-femorale | D
+90_90_Hamstring | Femorali a 90-90 | Supino, una coscia verticale tenuta con le mani e ginocchio piegato. Distendi la gamba verso il soffitto e mantieni. | semitendinoso,semimembranoso |
+Seated_Floor_Hamstring_Stretch | Allungamento femorali a terra | Seduto, una gamba tesa e l’altra piegata. Allunga le mani verso il piede teso col busto dritto. | bicipite-femorale |
+Standing_Toe_Touches | Mani ai piedi in piedi | In piedi, gambe tese. Scendi lento con le mani verso i piedi e mantieni senza rimbalzi. | semitendinoso,erettori-spinali |
+Runners_Stretch | Allungamento del corridore | Affondo con mani a terra, poi distendi la gamba davanti portando il bacino indietro. | bicipite-femorale,gastrocnemio |
+Leg-Up_Hamstring_Stretch | Femorali con gamba sollevata | Supino, solleva una gamba tesa e tirala piano verso di te con le mani o un asciugamano. | semitendinoso,semimembranoso |
+
+## Glutei
+Barbell_Glute_Bridge | Ponte glutei con bilanciere | Supino a terra con il bilanciere sul bacino. Spingi l’anca in alto stringendo i glutei e scendi. | grande-gluteo |
+Single_Leg_Glute_Bridge | Ponte glutei a una gamba | Supino, un piede a terra e l’altra gamba sollevata. Spingi il bacino in alto e scendi. | grande-gluteo,medio-gluteo |
+Glute_Kickback | Slancio indietro a quattro zampe | A quattro zampe, spingi un piede verso il soffitto col ginocchio piegato, stringendo il gluteo. | grande-gluteo |
+One-Legged_Cable_Kickback | Slancio indietro al cavo | Cavigliera al cavo basso. Porta la gamba indietro tesa stringendo il gluteo e torna lento. | grande-gluteo |
+Hip_Extension_with_Bands | Estensione d’anca con elastico | Elastico alla caviglia, spingi la gamba indietro tenendo il busto fermo. | grande-gluteo |
+Step-up_with_Knee_Raise | Step-up con ginocchio alto | Sali su un gradino con un piede e porta l’altro ginocchio in alto, poi scendi. | grande-gluteo,ileopsoas |
+Ankle_On_The_Knee | Caviglia sul ginocchio | Supino, metti una caviglia sul ginocchio opposto e tira la coscia di sotto verso il petto. | piriforme,medio-gluteo |
+Knee_Across_The_Body | Ginocchio verso la spalla opposta | Supino, porta un ginocchio piegato verso la spalla opposta tenendolo con le mani. | piriforme,grande-gluteo |
+One_Knee_To_Chest | Un ginocchio al petto | Supino, porta un ginocchio al petto tenendo l’altra gamba distesa. | grande-gluteo |
+Flutter_Kicks | Battiti di gambe a pancia in giù | A pancia in giù sulla panca, gambe fuori. Fai piccoli battiti alternati in alto stringendo i glutei. | grande-gluteo | A
+Monster_Walk | Camminata a mostro con elastico | Elastico sopra le ginocchia, mezzo squat. Cammina in diagonale avanti e indietro tenendo tesa la fascia. | medio-gluteo,piccolo-gluteo,tensore-fascia-lata |
+Thigh_Abductor | Abduttori alla macchina (seduto) | Seduto, apri le gambe contro i cuscini e richiudi lento. | medio-gluteo,piccolo-gluteo,tensore-fascia-lata |
+Standing_Hip_Circles | Cerchi con l’anca in piedi | Tenendoti a un appoggio, disegna grandi cerchi con il ginocchio sollevato, nei due sensi. | medio-gluteo,ileopsoas | R
+Windmills | Mulini a vento a terra | Supino a braccia aperte, ginocchia piegate. Lascia cadere le ginocchia da un lato e dall’altro, lento. | obliqui,piriforme | D
+Side_Leg_Raises | Sollevamento laterale della gamba | Sdraiato su un fianco, solleva la gamba di sopra tesa e scendi lento. | medio-gluteo,piccolo-gluteo,tensore-fascia-lata | A
+
+## Adduttori
+Thigh_Adductor | Adduttori alla macchina | Seduto, chiudi le gambe contro i cuscini e riapri lento. | adduttore-lungo,grande-adduttore,gracile |
+Band_Hip_Adductions | Adduzioni con elastico | Elastico alla caviglia dal lato interno, porta la gamba verso l’altra incrociando un po’. | adduttore-lungo,gracile |
+Plie_Dumbbell_Squat | Squat plié con manubrio | Piedi molto larghi e punte in fuori, manubrio tra le gambe. Scendi e risali stringendo l’interno coscia. | grande-adduttore,adduttore-lungo |
+Groiners | Affondi con gomito a terra | Dal piegamento porta un piede accanto alla mano e scendi col gomito verso il piede, poi torna. | adduttore-lungo,ileopsoas | D
+Side_Lying_Groin_Stretch | Allungamento inguine sul fianco | Sdraiato su un fianco, solleva la gamba di sopra e tienila allargata con la mano. | gracile,adduttore-lungo |
+Adductor_Groin | Inguine da supino | Supino con le piante dei piedi unite, lascia cadere le ginocchia di lato. Mantieni. | adduttore-lungo,gracile |
+Groin_and_Back_Stretch | Farfalla con busto in avanti | Seduto, piante unite. Piega il busto in avanti a schiena lunga e mantieni. | grande-adduttore,erettori-spinali |
+Lateral_Bound | Balzi laterali | Salta di lato su una gamba e atterra sull’altra, come un pattinatore. | adduttore-lungo,medio-gluteo | A
+
+## Polpacci
+Standing_Calf_Raises | Calf raise in piedi alla macchina | Spalle sotto i cuscini, punte sul bordo. Sali sulle punte e scendi lento allungando. | gastrocnemio |
+Seated_Calf_Raise | Calf raise seduto alla macchina | Seduto, cuscini sulle ginocchia. Sali sulle punte e scendi lento. | soleo |
+Standing_Dumbbell_Calf_Raise | Calf raise con manubri | Manubri ai fianchi, punte su un rialzo. Sali sulle punte e scendi in allungamento. | gastrocnemio |
+Dumbbell_Seated_One-Leg_Calf_Raise | Calf raise seduto con manubrio | Seduto, manubrio sul ginocchio e punta sul rialzo. Sali sulla punta e scendi. | soleo |
+Smith_Machine_Calf_Raise | Calf raise al multipower | Bilanciere guidato sulle spalle, punte sul rialzo. Sali e scendi lento. | gastrocnemio |
+Calf_Press_On_The_Leg_Press_Machine | Calf press alla leg press | Punte sul bordo basso della pedana, gambe tese. Spingi con le punte e torna. | gastrocnemio |
+Calf_Stretch_Hands_Against_Wall | Allungamento polpaccio con mani al muro | Mani al muro, una gamba dietro tesa col tallone a terra. Porta il peso avanti. | gastrocnemio |
+Standing_Soleus_And_Achilles_Stretch | Allungamento soleo e Achille | Come l’allungamento al muro ma con il ginocchio dietro piegato, tallone a terra. | soleo |
+Seated_Calf_Stretch | Allungamento polpaccio da seduto | Seduto a gamba tesa, tira la punta del piede verso di te con un asciugamano. | gastrocnemio |
+Ankle_Circles | Cerchi con le caviglie | Seduto o in piedi, disegna cerchi col piede nei due sensi. | gastrocnemio,tibiale,peronei | R
+Knee_Circles | Cerchi con le ginocchia | Piedi uniti, mani sulle ginocchia. Disegna piccoli cerchi nei due sensi. | polpacci,quadricipite | R
+
+## Collo
+Isometric_Neck_Exercise_-_Front_And_Back | Isometria del collo avanti e dietro | Mani sulla fronte: spingi la testa contro le mani senza muoverla. Poi mani dietro la nuca. 10 secondi per lato. | sternocleidomastoideo,splenio |
+Isometric_Neck_Exercise_-_Sides | Isometria del collo di lato | Mano sulla tempia: spingi la testa contro la mano senza muoverla. 10 secondi per lato. | sternocleidomastoideo,elevatore-scapola |
+Side_Neck_Stretch | Allungamento laterale del collo con mano | Inclina la testa di lato e appoggia la mano sopra, tira appena. Mantieni e cambia. | trapezio-superiore,elevatore-scapola |
+
+## Flessori dell'anca
+Kneeling_Hip_Flexor | Flessori dell’anca in ginocchio | In affondo con un ginocchio a terra, spingi il bacino avanti stringendo il gluteo. | ileopsoas,retto-femorale |
+Standing_Hip_Flexors | Flessori dell’anca in piedi | Affondo in piedi, gamba dietro tesa. Spingi il bacino avanti e mantieni. | ileopsoas |
+Hip_Flexion_with_Band | Flessione d’anca con elastico | Elastico alla caviglia, porta il ginocchio in alto contro l’elastico e scendi lento. | ileopsoas,retto-femorale,sartorio,tensore-fascia-lata | A

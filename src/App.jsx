@@ -51,6 +51,11 @@ function Corpo() {
         </section>
       )}
       <Sagoma />
+      <p className="crediti">
+        Sagoma: <a href="https://github.com/PerspicaciousGuy/Open-Muscle-Map" target="_blank" rel="noreferrer">Open-Muscle-Map</a> (MIT)
+        {' · '}Esercizi: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noreferrer">free-exercise-db</a>
+        {' · '}Anatomia: <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction" target="_blank" rel="noreferrer">OpenStax</a> (CC BY 4.0)
+      </p>
     </>
   )
 }

@@ -10,6 +10,10 @@
   --accent-text: #2440d6;
   --body: #e2e6ee;
   --zone-off: #c9cfda;
+  --sagoma: #2a2d3a;
+  --pannello: #b9bfcc;
+  --pannello-hover: #d3d8e2;
+  --pannello-neutro: #8d93a3;
   --warn: #8a5a00;
   --shadow: 0 1px 2px #1519220d, 0 4px 16px #1519220a;
   --radius: 16px;
@@ -38,6 +42,10 @@
     --accent-text: #aab8ff;
     --body: #262b37;
     --zone-off: #3b4150;
+    --sagoma: #08090d;
+    --pannello: #4a5163;
+    --pannello-hover: #5f6880;
+    --pannello-neutro: #343a48;
     --warn: #f0b860;
     --shadow: 0 1px 2px #0006;
     --t-riscaldamento: #ff8a3d;

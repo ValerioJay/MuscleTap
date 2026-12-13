@@ -687,6 +687,371 @@ export const muscoli = [
       'polpaccio profondo',
     ],
   },
+  {
+    id: 'tricipite-capo-mediale',
+    nome: 'Capo mediale del tricipite',
+    zona: 'retro',
+    idZonaSagoma: 'zona-tricipite',
+    gruppoPadre: 'tricipite',
+    descrizione:
+      'Il capo più profondo, vicino al gomito: lavora in ogni estensione, anche leggera.',
+    sinonimi: [
+      'capo mediale',
+      'tricipite profondo',
+    ],
+  },
+  {
+    id: 'coracobrachiale',
+    nome: 'Coracobrachiale',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-bicipite',
+    gruppoPadre: 'bicipite',
+    descrizione:
+      'Piccolo muscolo nella parte alta e interna del braccio: porta il braccio avanti e verso il petto.',
+    sinonimi: [
+      'coraco brachiale',
+      'interno braccio alto',
+    ],
+  },
+  {
+    id: 'brachioradiale',
+    nome: 'Brachioradiale',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-avambraccio',
+    gruppoPadre: 'avambraccio',
+    descrizione:
+      'Il muscolo grosso sopra l’avambraccio, lato pollice: piega il gomito nella presa a martello.',
+    sinonimi: [
+      'brachio radiale',
+      'supinatore lungo',
+      'avambraccio esterno',
+      'muscolo del martello',
+    ],
+  },
+  {
+    id: 'vasto-intermedio',
+    nome: 'Vasto intermedio',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-quadricipite',
+    gruppoPadre: 'quadricipite',
+    descrizione:
+      'Sta sotto il retto femorale, al centro della coscia: distende il ginocchio.',
+    sinonimi: [
+      'vasto intermedio',
+      'crurale',
+      'quadricipite profondo',
+    ],
+  },
+  {
+    id: 'piccolo-pettorale',
+    nome: 'Piccolo pettorale',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-pettorale',
+    gruppoPadre: 'pettorale',
+    descrizione:
+      'Sotto il grande pettorale: tira la scapola in avanti. Se è rigido le spalle vanno in avanti.',
+    sinonimi: [
+      'pettorale minore',
+      'piccolo pettorale',
+    ],
+  },
+  {
+    id: 'dentato-anteriore',
+    nome: 'Dentato anteriore',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-pettorale',
+    gruppoPadre: 'pettorale',
+    descrizione:
+      'Sul fianco, sopra le coste sotto l’ascella: tiene la scapola attaccata al torace nelle spinte.',
+    sinonimi: [
+      'serrato anteriore',
+      'gran dentato',
+      'serratus',
+      'dentato',
+      'costole laterali',
+    ],
+  },
+  {
+    id: 'sovraspinato',
+    nome: 'Sovraspinato',
+    zona: 'retro',
+    idZonaSagoma: 'zona-deltoide',
+    gruppoPadre: 'deltoide',
+    descrizione:
+      'Muscolo della cuffia dei rotatori sopra la scapola: avvia l’alzata laterale del braccio.',
+    sinonimi: [
+      'sopraspinato',
+      'cuffia dei rotatori',
+      'cuffia rotatori',
+    ],
+  },
+  {
+    id: 'sottospinato',
+    nome: 'Sottospinato',
+    zona: 'retro',
+    idZonaSagoma: 'zona-deltoide',
+    gruppoPadre: 'deltoide',
+    descrizione:
+      'Cuffia dei rotatori, sulla scapola: ruota il braccio verso l’esterno e protegge la spalla.',
+    sinonimi: [
+      'infraspinato',
+      'cuffia dei rotatori',
+      'extrarotatori',
+      'rotatori esterni',
+    ],
+  },
+  {
+    id: 'piccolo-rotondo',
+    nome: 'Piccolo rotondo',
+    zona: 'retro',
+    idZonaSagoma: 'zona-deltoide',
+    gruppoPadre: 'deltoide',
+    descrizione:
+      'Cuffia dei rotatori, sul bordo della scapola: aiuta il sottospinato a ruotare in fuori il braccio.',
+    sinonimi: [
+      'teres minor',
+      'cuffia dei rotatori',
+      'extrarotatori',
+    ],
+  },
+  {
+    id: 'sottoscapolare',
+    nome: 'Sottoscapolare',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-deltoide',
+    gruppoPadre: 'deltoide',
+    descrizione:
+      'Cuffia dei rotatori, sotto la scapola: ruota il braccio verso l’interno.',
+    sinonimi: [
+      'subscapolare',
+      'cuffia dei rotatori',
+      'intrarotatori',
+      'rotatori interni',
+    ],
+  },
+  {
+    id: 'retto-addominale',
+    nome: 'Retto addominale',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-addominali',
+    gruppoPadre: 'addominali',
+    descrizione:
+      'La “tartaruga”: dal pube allo sterno, piega il busto in avanti.',
+    sinonimi: [
+      'retto dell’addome',
+      'tartaruga',
+      'six pack',
+      'addominali alti',
+      'addominali bassi',
+    ],
+  },
+  {
+    id: 'obliquo-esterno',
+    nome: 'Obliquo esterno',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-obliqui',
+    gruppoPadre: 'obliqui',
+    descrizione:
+      'Lo strato esterno del fianco: ruota il busto e lo piega di lato.',
+    sinonimi: [
+      'obliquo esterno',
+      'fianco esterno',
+    ],
+  },
+  {
+    id: 'obliquo-interno',
+    nome: 'Obliquo interno',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-obliqui',
+    gruppoPadre: 'obliqui',
+    descrizione:
+      'Sotto l’obliquo esterno: lavora con lui in rotazioni e piegamenti laterali.',
+    sinonimi: [
+      'obliquo interno',
+      'fianco interno',
+    ],
+  },
+  {
+    id: 'ileopsoas',
+    nome: 'Ileopsoas',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-flessori-anca',
+    gruppoPadre: 'flessori-anca',
+    descrizione:
+      'Il flessore dell’anca più forte: dalla colonna lombare al femore. Si accorcia stando seduti a lungo.',
+    sinonimi: [
+      'psoas',
+      'iliaco',
+      'ileo psoas',
+      'psoas iliaco',
+    ],
+  },
+  {
+    id: 'sartorio',
+    nome: 'Sartorio',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-flessori-anca',
+    gruppoPadre: 'flessori-anca',
+    descrizione:
+      'Il muscolo più lungo del corpo: attraversa la coscia in diagonale, dall’anca all’interno del ginocchio.',
+    sinonimi: [
+      'sartorio',
+      'muscolo del sarto',
+    ],
+  },
+  {
+    id: 'tensore-fascia-lata',
+    nome: 'Tensore della fascia lata',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-flessori-anca',
+    gruppoPadre: 'flessori-anca',
+    descrizione:
+      'Piccolo muscolo sul lato dell’anca, collegato alla bandelletta ileotibiale.',
+    sinonimi: [
+      'tfl',
+      'tensore',
+      'fascia lata',
+      'bandelletta ileotibiale',
+    ],
+  },
+  {
+    id: 'adduttore-lungo',
+    nome: 'Adduttore lungo',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-adduttori',
+    gruppoPadre: 'adduttori',
+    descrizione:
+      'L’adduttore più in vista, nella parte alta e interna della coscia.',
+    sinonimi: [
+      'adduttore lungo',
+      'inguine',
+    ],
+  },
+  {
+    id: 'grande-adduttore',
+    nome: 'Grande adduttore',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-adduttori',
+    gruppoPadre: 'adduttori',
+    descrizione:
+      'Il più grande degli adduttori: avvicina la coscia e aiuta ad alzarsi dallo squat.',
+    sinonimi: [
+      'adduttore magno',
+      'grande adduttore',
+    ],
+  },
+  {
+    id: 'gracile',
+    nome: 'Gracile',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-adduttori',
+    gruppoPadre: 'adduttori',
+    descrizione:
+      'Sottile e lungo, all’interno della coscia: avvicina la gamba e piega il ginocchio.',
+    sinonimi: [
+      'gracile',
+      'retto interno',
+    ],
+  },
+  {
+    id: 'piccolo-gluteo',
+    nome: 'Piccolo gluteo',
+    zona: 'retro',
+    idZonaSagoma: 'zona-glutei',
+    gruppoPadre: 'glutei',
+    descrizione:
+      'Il gluteo più profondo, sotto il medio: stabilizza l’anca quando cammini.',
+    sinonimi: [
+      'gluteo minimo',
+      'piccolo gluteo',
+    ],
+  },
+  {
+    id: 'piriforme',
+    nome: 'Piriforme',
+    zona: 'retro',
+    idZonaSagoma: 'zona-glutei',
+    gruppoPadre: 'glutei',
+    descrizione:
+      'Muscolo profondo del gluteo: ruota la coscia in fuori. Se è rigido può irritare lo sciatico.',
+    sinonimi: [
+      'piriformis',
+      'piramidale',
+      'rotatori anca',
+      'sciatico',
+    ],
+  },
+  {
+    id: 'semimembranoso',
+    nome: 'Semimembranoso',
+    zona: 'retro',
+    idZonaSagoma: 'zona-femorali',
+    gruppoPadre: 'femorali',
+    descrizione:
+      'Il femorale più interno e profondo, sotto il semitendinoso.',
+    sinonimi: [
+      'semimembranoso',
+      'femorale interno',
+    ],
+  },
+  {
+    id: 'peronei',
+    nome: 'Peronei',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-tibiale',
+    gruppoPadre: 'tibiale',
+    descrizione:
+      'Sul lato esterno della gamba: girano la pianta del piede in fuori e proteggono dalle distorsioni.',
+    sinonimi: [
+      'peroneo lungo',
+      'peroneo breve',
+      'fibulari',
+      'esterno gamba',
+      'caviglia',
+    ],
+  },
+  {
+    id: 'sternocleidomastoideo',
+    nome: 'Sternocleidomastoideo',
+    zona: 'fronte',
+    idZonaSagoma: 'zona-collo',
+    gruppoPadre: 'collo',
+    descrizione:
+      'Il muscolo che si vede di lato al collo quando giri la testa.',
+    sinonimi: [
+      'scm',
+      'sternocleido',
+      'collo davanti',
+    ],
+  },
+  {
+    id: 'splenio',
+    nome: 'Splenio',
+    zona: 'retro',
+    idZonaSagoma: 'zona-collo',
+    gruppoPadre: 'collo',
+    descrizione:
+      'Dietro il collo, sotto il trapezio: estende e gira la testa.',
+    sinonimi: [
+      'splenio della testa',
+      'collo dietro',
+      'nuca',
+    ],
+  },
+  {
+    id: 'elevatore-scapola',
+    nome: 'Elevatore della scapola',
+    zona: 'retro',
+    idZonaSagoma: 'zona-collo',
+    gruppoPadre: 'collo',
+    descrizione:
+      'Dal collo all’angolo alto della scapola: spesso rigido in chi sta molto al computer.',
+    sinonimi: [
+      'elevatore della scapola',
+      'angolare',
+      'torcicollo',
+    ],
+  },
 ]
 
 export const perId = Object.fromEntries(muscoli.map((m) => [m.id, m]))

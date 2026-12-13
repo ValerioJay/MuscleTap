@@ -37,7 +37,7 @@ describe('cercaMuscoli', () => {
   })
   it('trova i nuovi gruppi', () => {
     expect(ids('polpaccio')[0]).toBe('polpacci')
-    expect(ids('psoas')).toEqual(['flessori-anca'])
+    expect(ids('psoas')).toEqual(['flessori-anca', 'ileopsoas'])
     expect(ids('goccia')).toEqual(['vasto-mediale'])
     expect(ids('petto')[0]).toBe('pettorale')
   })

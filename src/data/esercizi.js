@@ -1,4 +1,5 @@
 import { perId, sottoMuscoli } from './muscoli.js'
+import importati from './esercizi-importati.js'
 
 // Esercizi collegati ai muscoli per id (un esercizio può servire più muscoli).
 // tipo: 'riscaldamento' | 'stretching-dinamico' | 'stretching-statico' | 'allenamento'
@@ -6,7 +7,7 @@ const e = (id, nome, tipo, muscoli, attrezzatura, istruzioni) => ({
   id, nome, tipo, muscoli, attrezzatura, istruzioni,
 })
 
-export const esercizi = [
+const eserciziBase = [
   // --- Tricipite ---
   {
     id: 'circonduzioni-braccia',
@@ -407,15 +408,44 @@ export const esercizi = [
     'Sdraiato sul fianco con la testa fuori dalla panca, disco sulla tempia. Porta l’orecchio verso la spalla e torna. Carichi bassi.'),
   e('leg-raise-panca', 'Sollevamento gambe su panca con zavorra', 'allenamento', ['flessori-anca', 'addominali'], 'panca, cavigliere zavorrate',
     'Supino con le mani dietro la testa che tengono la panca. Solleva le gambe tese fino in verticale, poi scendi senza inarcare.'),
+  // --- Muscoli profondi aggiunti con la mappa dettagliata ---
+  e('dip-scapolari', 'Dip scapolari alle parallele', 'allenamento', ['piccolo-pettorale', 'trapezio-medio-inferiore', 'dentato-anteriore'], 'parallele',
+    'Sostieniti alle parallele a braccia tese. Senza piegare i gomiti, lascia salire le spalle verso le orecchie e poi spingile in basso, lontano dalle orecchie.'),
+  e('stretch-piccolo-pettorale', 'Allungamento piccolo pettorale all’angolo', 'stretching-statico', ['piccolo-pettorale', 'pettorale-alto'], 'muro',
+    'Avambraccio contro lo stipite con il gomito più alto della spalla. Fai un passo avanti e ruota il busto in fuori finché senti allungare sotto la clavicola.'),
+  e('conchiglia-elastico', 'Conchiglia con elastico', 'allenamento', ['piriforme', 'medio-gluteo', 'piccolo-gluteo'], 'elastico',
+    'Sdraiato su un fianco, ginocchia piegate e elastico sopra le ginocchia. Tenendo i piedi uniti, apri il ginocchio di sopra come una conchiglia e richiudi lento.'),
+  e('rotazione-esterna-anca-seduto', 'Rotazione esterna dell’anca al cavo', 'allenamento', ['piriforme', 'grande-gluteo'], 'cavo basso',
+    'Seduto su una panca alta, cavigliera al cavo dal lato interno. Ruota la tibia verso l’interno così che la coscia ruota in fuori, poi torna lento.'),
+  e('stretch-piriforme-figura-4', 'Figura 4 da seduto', 'stretching-statico', ['piriforme', 'medio-gluteo'], 'sedia',
+    'Seduto, appoggia la caviglia sul ginocchio opposto. Con la schiena dritta piega il busto in avanti finché senti allungare il gluteo.'),
+  e('eversione-elastico', 'Eversione del piede con elastico', 'allenamento', ['peronei'], 'elastico',
+    'Seduto con l’elastico attorno all’avampiede, fissato dal lato interno. Ruota la pianta del piede verso l’esterno e torna lento.'),
+  e('camminata-bordi-esterni', 'Camminata sui bordi interni del piede', 'riscaldamento', ['peronei', 'tibiale'], 'nessuna',
+    'Cammina per 20-30 passi appoggiando solo il bordo interno dei piedi, poi altri 20-30 sul bordo esterno.'),
+  e('equilibrio-una-gamba', 'Equilibrio su una gamba', 'allenamento', ['peronei', 'tibiale', 'medio-gluteo'], 'nessuna',
+    'Stai su un piede con il ginocchio morbido per 30-45 secondi. Per renderlo più difficile chiudi gli occhi o sali su un cuscino.'),
+  e('stretch-peronei', 'Allungamento dei peronei', 'stretching-statico', ['peronei'], 'nessuna',
+    'Seduto, accavalla una gamba e con la mano ruota la pianta del piede verso l’interno e verso il basso. Mantieni.'),
+
 ]
 
 // Esercizi indicati proprio per quel muscolo. Per un gruppo include anche
 // quelli dei suoi sotto-muscoli.
+// Esercizi scritti a mano + quelli importati da free-exercise-db (tradotti).
+export const esercizi = [...eserciziBase, ...importati]
+
 export function eserciziSpecifici(idMuscolo, tipo) {
   const m = perId[idMuscolo]
   const ids = new Set([idMuscolo])
   if (m && !m.gruppoPadre) for (const s of sottoMuscoli(idMuscolo)) ids.add(s.id)
-  return esercizi.filter((e) => e.tipo === tipo && e.muscoli.some((x) => ids.has(x)))
+  // prima gli esercizi in cui il muscolo è il principale (più in alto nella lista muscoli)
+  const posizione = (e) => e.muscoli.findIndex((x) => ids.has(x))
+  return esercizi
+    .filter((e) => e.tipo === tipo && posizione(e) >= 0)
+    .map((e, i) => [e, posizione(e) * 1000 + i])
+    .sort((a, b) => a[1] - b[1])
+    .map(([e]) => e)
 }
 
 // Come eserciziSpecifici, ma per un sotto-muscolo senza esercizi propri
@@ -428,3 +458,18 @@ export function eserciziPer(idMuscolo, tipo) {
 }
 
 export const esercizioPerId = (id) => esercizi.find((e) => e.id === id)
+
+// Filtro per attrezzatura: decide il primo attrezzo indicato.
+export const ATTREZZATURE = [
+  { id: 'tutti', nome: 'Tutti' },
+  { id: 'casa', nome: 'A casa' },
+  { id: 'manubri', nome: 'Manubri' },
+  { id: 'palestra', nome: 'Palestra' },
+]
+const PALESTRA = /bilanciere|cavo|macchina|lat machine|leg press|pulley|parallele|sbarra|panca|disco|palla medica/
+export function categoriaAttrezzo(e) {
+  const primo = e.attrezzatura.toLowerCase().split(/,| o /)[0]
+  if (/manubr|kettlebell/.test(primo)) return 'manubri'
+  if (PALESTRA.test(primo)) return 'palestra'
+  return 'casa'
+}

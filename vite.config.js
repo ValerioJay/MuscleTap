@@ -4,6 +4,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // percorsi relativi: funziona su GitHub Pages (/muscletest/) e in locale
+  base: './',
   plugins: [
     react(),
     VitePWA({

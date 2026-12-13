@@ -27,6 +27,7 @@ export default function Esercizio({ esercizio: e, numero, prescrizione, daNascon
       <p>{e.istruzioni}</p>
       <div className="esercizio-info">
         <span className="pillola">🧰 {e.attrezzatura}</span>
+        {e.livello && <span className="pillola">📶 {e.livello}</span>}
       </div>
       {altri.length > 0 && (
         <div className="lavora-anche">

@@ -1,20 +1,19 @@
 import { describe, expect, it } from 'vitest'
-import { muscoli } from './muscoli.js'
-import { zone } from './sagoma.js'
+import { muscoli, perId } from './muscoli.js'
+import { idsEvidenziati, muscoliDisegnati, pannelli, sagome } from './sagoma.js'
 
 describe('sagoma', () => {
-  it('ogni muscolo del DB ha la sua zona nella vista giusta', () => {
+  it('ogni pannello toccabile porta a un muscolo del DB', () => {
+    for (const id of muscoliDisegnati) expect(perId[id], id).toBeTruthy()
+  })
+  it('ogni muscolo del DB si può evidenziare sulla sagoma', () => {
     for (const m of muscoli) {
-      const z = zone.find((z) => z.id === m.idZonaSagoma && z.vista === m.zona)
-      expect(z, m.id).toBeTruthy()
-      expect(z.muscoloId).toBe(m.gruppoPadre ?? m.id)
+      const ids = idsEvidenziati(m)
+      expect(pannelli.some((p) => ids.has(p.m)), m.id).toBe(true)
     }
   })
-  it('ogni zona della sagoma ha un gruppo nel DB', () => {
-    for (const z of zone) expect(muscoli.find((m) => m.id === z.muscoloId && !m.gruppoPadre), z.id).toBeTruthy()
-  })
-  it('nessuna zona doppia nella stessa vista', () => {
-    const chiavi = zone.map((z) => `${z.vista}/${z.id}`)
-    expect(new Set(chiavi).size).toBe(chiavi.length)
+  it('ha la sagoma di fronte e di retro', () => {
+    expect(sagome.fronte.paths.length).toBeGreaterThan(0)
+    expect(sagome.retro.paths.length).toBeGreaterThan(0)
   })
 })

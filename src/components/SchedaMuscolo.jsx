@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { eserciziPer, eserciziSpecifici } from '../data/esercizi.js'
+import { anatomia, FONTE_ANATOMIA } from '../data/anatomia.js'
+import { ATTREZZATURE, categoriaAttrezzo, eserciziPer, eserciziSpecifici } from '../data/esercizi.js'
 import { perId, sottoMuscoli } from '../data/muscoli.js'
 import { formattaRecupero, prescrizioni, tipi } from '../data/prescrizioni.js'
 import { alternaMuscolo, useArchivio } from '../lib/archivio.js'
@@ -29,6 +30,63 @@ function Prescrizione({ p }) {
 }
 
 let obiettivoSalvato = 'forza'
+let attrezzoSalvato = 'tutti'
+const PRIMI = 6
+
+function Anatomia({ muscolo }) {
+  const a = anatomia[muscolo.id]
+  if (!a) return null
+  return (
+    <details className="anatomia">
+      <summary>Anatomia: dove si attacca e cosa fa</summary>
+      <dl>
+        <div><dt>Azione</dt><dd>{a.azione}</dd></div>
+        <div><dt>Origine</dt><dd>{a.origine}</dd></div>
+        <div><dt>Inserzione</dt><dd>{a.inserzione}</dd></div>
+      </dl>
+      <p className="fonte">
+        Fonte: <a href={FONTE_ANATOMIA.url} target="_blank" rel="noreferrer">{FONTE_ANATOMIA.testo}</a>
+      </p>
+    </details>
+  )
+}
+
+function ListaEsercizi({ elenco, prescrizione, daNascondere }) {
+  const [attrezzo, setAttrezzo] = useState(attrezzoSalvato)
+  const [tutti, setTutti] = useState(false)
+  const conta = Object.fromEntries(ATTREZZATURE.map((a) => [a.id, a.id === 'tutti' ? elenco.length : elenco.filter((e) => categoriaAttrezzo(e) === a.id).length]))
+  const filtrati = attrezzo === 'tutti' ? elenco : elenco.filter((e) => categoriaAttrezzo(e) === attrezzo)
+  const visibili = tutti ? filtrati : filtrati.slice(0, PRIMI)
+  const scegli = (id) => {
+    attrezzoSalvato = id
+    setAttrezzo(id)
+    setTutti(false)
+  }
+  return (
+    <>
+      {elenco.length > PRIMI && (
+        <div className="filtri" role="group" aria-label="Attrezzatura">
+          {ATTREZZATURE.filter((a) => conta[a.id] > 0).map((a) => (
+            <button key={a.id} type="button" className="filtro" aria-pressed={attrezzo === a.id} onClick={() => scegli(a.id)}>
+              {a.nome} <span>{conta[a.id]}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {filtrati.length === 0 && <p className="nota">Nessun esercizio con questa attrezzatura: prova “Tutti”.</p>}
+      <ul className="esercizi">
+        {visibili.map((e, i) => (
+          <Esercizio key={e.id} esercizio={e} numero={i + 1} prescrizione={prescrizione} daNascondere={daNascondere} />
+        ))}
+      </ul>
+      {!tutti && filtrati.length > PRIMI && (
+        <button type="button" className="bottone secondario" onClick={() => setTutti(true)}>
+          Mostra altri {filtrati.length - PRIMI} esercizi
+        </button>
+      )}
+    </>
+  )
+}
 
 export default function SchedaMuscolo({ muscolo, tipo }) {
   const [obiettivo, setObiettivo] = useState(obiettivoSalvato)
@@ -78,6 +136,8 @@ export default function SchedaMuscolo({ muscolo, tipo }) {
           <IconaStella piena={preferito} />
         </button>
       </section>
+
+      <Anatomia muscolo={muscolo} />
 
       {parti.length > 0 && (
         <section className="parti">
@@ -137,17 +197,12 @@ export default function SchedaMuscolo({ muscolo, tipo }) {
           {diGruppo && (
             <p className="nota">Esercizi per tutto il {padre.nome.toLowerCase()}: valgono anche per questa parte.</p>
           )}
-          <ul className="esercizi">
-            {elenco.map((e, i) => (
-              <Esercizio
-                key={e.id}
-                esercizio={e}
-                numero={i + 1}
-                prescrizione={prescrizione}
-                daNascondere={[muscolo.id, muscolo.gruppoPadre]}
-              />
-            ))}
-          </ul>
+          <ListaEsercizi
+            key={t.id}
+            elenco={elenco}
+            prescrizione={prescrizione}
+            daNascondere={[muscolo.id, muscolo.gruppoPadre]}
+          />
           <NavTipo tipo={t.id} onScegli={scegliTipo} />
         </section>
       )}
