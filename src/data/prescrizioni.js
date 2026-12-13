@@ -36,6 +36,7 @@ export const tipi = [
 // percentuale1RM: [min, max] in % del massimale; recuperoSec: [min, max] in secondi.
 export const prescrizioni = {
   forza: {
+    id: 'forza',
     nome: 'Forza',
     serie: [3, 5],
     ripetizioni: [1, 6],
@@ -43,6 +44,7 @@ export const prescrizioni = {
     recuperoSec: [120, 300],
   },
   resistenza: {
+    id: 'resistenza',
     nome: 'Resistenza',
     serie: [2, 3],
     ripetizioni: [12, 20],

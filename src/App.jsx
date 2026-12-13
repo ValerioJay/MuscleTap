@@ -1,11 +1,14 @@
 import { useEffect } from 'react'
-import { IconaCerca, IconaCorpo, IconaIndietro, IconaStella } from './components/Icone.jsx'
+import { IconaCerca, IconaCorpo, IconaImpostazioni, IconaIndietro, IconaStella } from './components/Icone.jsx'
+import Impostazioni from './components/Impostazioni.jsx'
 import ListaMuscoli from './components/ListaMuscoli.jsx'
 import Preferiti from './components/Preferiti.jsx'
 import Sagoma from './components/Sagoma.jsx'
 import SchedaMuscolo from './components/SchedaMuscolo.jsx'
 import { perId } from './data/muscoli.js'
+import { nomeMuscolo, t } from './i18n/index.js'
 import { segnaVisto, useArchivio } from './lib/archivio.js'
+import { useImpostazioni } from './lib/impostazioni.js'
 import { indietro, useRotta, vai } from './lib/rotta.js'
 import './App.css'
 
@@ -25,9 +28,10 @@ function Logo() {
 }
 
 const VOCI = [
-  { pagina: 'corpo', percorso: '', nome: 'Corpo', Icona: IconaCorpo },
-  { pagina: 'cerca', percorso: 'cerca', nome: 'Cerca', Icona: IconaCerca },
-  { pagina: 'preferiti', percorso: 'preferiti', nome: 'Preferiti', Icona: IconaStella },
+  { pagina: 'corpo', percorso: '', Icona: IconaCorpo },
+  { pagina: 'cerca', percorso: 'cerca', Icona: IconaCerca },
+  { pagina: 'preferiti', percorso: 'preferiti', Icona: IconaStella },
+  { pagina: 'impostazioni', percorso: 'impostazioni', Icona: IconaImpostazioni },
 ]
 
 function Corpo() {
@@ -35,15 +39,15 @@ function Corpo() {
   const visti = recenti.map((id) => perId[id]).filter(Boolean)
   return (
     <>
-      <h1 className="titolo">Quale muscolo vuoi allenare?</h1>
+      <h1 className="titolo">{t('corpo.titolo')}</h1>
       {visti.length > 0 && (
         <section className="recenti">
-          <h2 className="etichetta">Visti di recente</h2>
+          <h2 className="etichetta">{t('corpo.recenti')}</h2>
           <ul className="chip-riga">
             {visti.map((m) => (
               <li key={m.id}>
                 <button type="button" className="chip" onClick={() => vai(`muscolo/${m.id}`)}>
-                  {m.nome}
+                  {nomeMuscolo(m)}
                 </button>
               </li>
             ))}
@@ -52,9 +56,9 @@ function Corpo() {
       )}
       <Sagoma />
       <p className="crediti">
-        Sagoma: <a href="https://github.com/PerspicaciousGuy/Open-Muscle-Map" target="_blank" rel="noreferrer">Open-Muscle-Map</a> (MIT)
-        {' · '}Esercizi: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noreferrer">free-exercise-db</a>
-        {' · '}Anatomia: <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction" target="_blank" rel="noreferrer">OpenStax</a> (CC BY 4.0)
+        {t('crediti.sagoma')}: <a href="https://github.com/PerspicaciousGuy/Open-Muscle-Map" target="_blank" rel="noreferrer">Open-Muscle-Map</a> (MIT)
+        {' · '}{t('crediti.esercizi')}: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noreferrer">free-exercise-db</a>
+        {' · '}{t('crediti.anatomia')}: <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction" target="_blank" rel="noreferrer">OpenStax</a> (CC BY 4.0)
       </p>
     </>
   )
@@ -62,13 +66,15 @@ function Corpo() {
 
 export default function App() {
   const rotta = useRotta()
+  // ridisegna tutta l'app quando cambiano lingua o tema
+  useImpostazioni()
   const muscolo = rotta.pagina === 'muscolo' ? perId[rotta.id] : null
 
   useEffect(() => {
     if (muscolo) segnaVisto(muscolo.id)
   }, [muscolo])
 
-  const titolo = muscolo ? muscolo.nome : null
+  const titolo = muscolo ? nomeMuscolo(muscolo) : null
 
   return (
     <>
@@ -76,7 +82,7 @@ export default function App() {
         <div className="testata-dentro">
           {muscolo ? (
             <>
-              <button type="button" className="indietro" onClick={indietro} aria-label="Indietro">
+              <button type="button" className="indietro" onClick={indietro} aria-label={t('indietro')}>
                 <IconaIndietro />
               </button>
               <span className="testata-titolo">{titolo}</span>
@@ -91,16 +97,17 @@ export default function App() {
 
       <main className="app">
         {rotta.pagina === 'muscolo' && !muscolo && (
-          <p className="vuoto">Muscolo non trovato.</p>
+          <p className="vuoto">{t('muscolo.nonTrovato')}</p>
         )}
         {muscolo && <SchedaMuscolo key={muscolo.id} muscolo={muscolo} tipo={rotta.tipo} />}
         {rotta.pagina === 'corpo' && <Corpo />}
         {rotta.pagina === 'cerca' && <ListaMuscoli />}
         {rotta.pagina === 'preferiti' && <Preferiti />}
+        {rotta.pagina === 'impostazioni' && <Impostazioni />}
       </main>
 
-      <nav className="barra" aria-label="Sezioni">
-        {VOCI.map(({ pagina, percorso, nome, Icona }) => {
+      <nav className="barra" aria-label={t('nav.sezioni')}>
+        {VOCI.map(({ pagina, percorso, Icona }) => {
           const attiva = rotta.pagina === pagina
           return (
             <button
@@ -110,7 +117,7 @@ export default function App() {
               onClick={() => vai(percorso)}
             >
               <Icona />
-              <span>{nome}</span>
+              <span>{t(`nav.${pagina}`)}</span>
             </button>
           )
         })}

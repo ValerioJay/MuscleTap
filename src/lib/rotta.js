@@ -13,7 +13,7 @@ const iscrivi = (f) => {
 export function analizza(hash) {
   const [pagina = '', id, tipo] = hash.split('/').filter(Boolean).map(decodeURIComponent)
   if (pagina === 'muscolo' && id) return { pagina: 'muscolo', id, tipo: tipo || null }
-  if (pagina === 'cerca' || pagina === 'preferiti') return { pagina }
+  if (['cerca', 'preferiti', 'impostazioni'].includes(pagina)) return { pagina }
   return { pagina: 'corpo' }
 }
 
