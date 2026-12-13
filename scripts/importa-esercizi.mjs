@@ -62,6 +62,12 @@ const esercizi = righe.map((riga) => {
     livello: LIVELLI[x.level],
     istruzioni,
     fonte: 'fedb',
+    // testo inglese originale (per la lingua English)
+    en: {
+      nome: x.name,
+      attrezzatura: x.equipment ?? 'body only',
+      istruzioni: x.instructions.filter((s) => !/^repeat\b/i.test(s.trim())).slice(0, 4).join(' '),
+    },
   }
 })
 writeFileSync(new URL('../src/data/esercizi-importati.js', import.meta.url),

@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
 import { gruppi, muscoli, perId, sottoMuscoli } from '../data/muscoli.js'
 import { cercaMuscoli } from '../lib/ricerca.js'
+import { useImpostazioni } from '../lib/impostazioni.js'
 import { vai } from '../lib/rotta.js'
 import { IconaFreccia } from './Icone.jsx'
+import { confrontaNomi, nomeMuscolo, sinonimiMuscolo, t } from '../i18n/index.js'
 
 let querySalvata = ''
 
@@ -13,10 +15,10 @@ function Voce({ muscolo, nota }) {
     <li>
       <button type="button" className="voce" onClick={() => vai(`muscolo/${muscolo.id}`)}>
         <span className="voce-testo">
-          <strong>{muscolo.nome}</strong>
+          <strong>{nomeMuscolo(muscolo)}</strong>
           <small>
-            {padre ? `Parte di: ${padre.nome}` : parti ? `${parti} parti` : muscolo.zona === 'fronte' ? 'Davanti' : 'Dietro'}
-            {nota && ` · trovato con “${nota}”`}
+            {padre ? t('scheda.parteDi', { nome: nomeMuscolo(padre) }).replace(' ›', '') : parti ? t('cerca.parti', { n: parti }) : t(muscolo.zona === 'fronte' ? 'sagoma.davanti' : 'sagoma.dietro')}
+            {nota && ` · ${t('cerca.trovato', { nota })}`}
           </small>
         </span>
         <IconaFreccia />
@@ -27,7 +29,13 @@ function Voce({ muscolo, nota }) {
 
 export default function ListaMuscoli() {
   const [query, setQuery] = useState(querySalvata)
-  const risultati = useMemo(() => (query.trim() ? cercaMuscoli(query, muscoli) : null), [query])
+  const lingua = useImpostazioni().lingua
+  const risultati = useMemo(() => {
+    if (!query.trim()) return null
+    // cerca sui nomi e sinonimi nella lingua scelta, poi torna ai muscoli originali
+    const tradotti = muscoli.map((m) => ({ id: m.id, nome: nomeMuscolo(m), sinonimi: sinonimiMuscolo(m) }))
+    return cercaMuscoli(query, tradotti).map((r) => ({ ...r, muscolo: perId[r.muscolo.id] }))
+  }, [query, lingua])
   const cambia = (v) => {
     querySalvata = v
     setQuery(v)
@@ -35,14 +43,14 @@ export default function ListaMuscoli() {
 
   return (
     <>
-      <h1 className="titolo">Cerca un muscolo</h1>
+      <h1 className="titolo">{t('cerca.titolo')}</h1>
       <label className="ricerca">
-        <span className="nascosto">Cerca un muscolo</span>
+        <span className="nascosto">{t('cerca.titolo')}</span>
         <input
           type="search"
           value={query}
           onChange={(e) => cambia(e.target.value)}
-          placeholder="es. dietro coscia, petto, schiena…"
+          placeholder={t('cerca.placeholder')}
           enterKeyHint="search"
         />
       </label>
@@ -51,11 +59,11 @@ export default function ListaMuscoli() {
         <>
           {['fronte', 'retro'].map((z) => (
             <section key={z}>
-              <h2 className="etichetta">{z === 'fronte' ? 'Davanti' : 'Dietro'}</h2>
+              <h2 className="etichetta">{t(z === 'fronte' ? 'sagoma.davanti' : 'sagoma.dietro')}</h2>
               <ul className="lista">
                 {gruppi
                   .filter((m) => m.zona === z)
-                  .sort((a, b) => a.nome.localeCompare(b.nome))
+                  .sort(confrontaNomi)
                   .map((m) => (
                     <Voce key={m.id} muscolo={m} />
                   ))}
@@ -64,7 +72,7 @@ export default function ListaMuscoli() {
           ))}
         </>
       ) : risultati.length === 0 ? (
-        <p className="vuoto">Nessun muscolo trovato per “{query}”. Prova con parole semplici, come “spalla” o “coscia”.</p>
+        <p className="vuoto">{t('cerca.nessuno', { q: query })}</p>
       ) : (
         <ul className="lista">
           {risultati.map(({ muscolo, corrispondenza }) => (

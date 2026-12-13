@@ -31,5 +31,7 @@ Una volta sola: Settings → Pages → Source: **GitHub Actions**.
 - `src/lib/archivio.js` – preferiti e muscoli recenti salvati sul telefono
 - `src/lib/ricerca.js` – ricerca per nome e sinonimi
 - `src/lib/massimale.js` – stima del massimale (Epley) e carico in kg
+- `src/lib/impostazioni.js` – tema (7 temi) e lingua salvati sul telefono
+- `src/i18n/` – testi dell’interfaccia (`testi.js`) e contenuti in inglese (`en/`)
 
 Fonti e licenze dei dati: vedi [CREDITI.md](CREDITI.md).

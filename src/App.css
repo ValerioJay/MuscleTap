@@ -264,3 +264,28 @@ svg { flex: none; }
 .crediti { font-size: .75rem; color: var(--muted); text-align: center; margin: 1.5rem 0 0; }
 .crediti a { color: inherit; }
 .sezione { scroll-margin-top: calc(64px + env(safe-area-inset-top)); }
+
+/* Impostazioni */
+.impostazione { margin-bottom: 1.4rem; }
+.temi { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: .6rem; }
+.tema {
+  width: 100%; min-height: 64px; display: flex; align-items: center; gap: .7rem; text-align: left; font: inherit; color: var(--text);
+  background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: .6rem .7rem; cursor: pointer; position: relative;
+}
+.tema[aria-checked='true'] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.tema-nome { display: flex; flex-direction: column; font-weight: 600; font-size: .95rem; line-height: 1.2; }
+.tema-nome small { font-weight: 400; color: var(--muted); font-size: .75rem; margin-top: .15rem; }
+.tema-spunta { position: absolute; top: .35rem; right: .35rem; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; }
+.tema-spunta svg { width: 13px; height: 13px; }
+.tema-anteprima { flex: none; width: 40px; height: 40px; border-radius: 12px; overflow: hidden; display: grid; grid-template-rows: 1fr 1fr; grid-template-columns: 1fr 1fr; border: 1px solid #0002; }
+.tema-anteprima i:first-child { grid-column: 1 / -1; }
+.tema-anteprima i:nth-child(1) { background: var(--a1); }
+.tema-anteprima i:nth-child(2) { background: var(--a2); }
+.tema-anteprima i:nth-child(3) { background: var(--a3); }
+[data-anteprima='auto'] { --a1: linear-gradient(90deg, #f3f4f8 50%, #0e1016 50%); --a2: #3b5bfd; --a3: #6f88ff; }
+[data-anteprima='chiaro'] { --a1: #f3f4f8; --a2: #ffffff; --a3: #3b5bfd; }
+[data-anteprima='scuro'] { --a1: #0e1016; --a2: #181b24; --a3: #6f88ff; }
+[data-anteprima='notte'] { --a1: #000000; --a2: #0d0e12; --a3: #6f88ff; }
+[data-anteprima='oceano'] { --a1: #06161f; --a2: #0c2230; --a3: #1fc8e3; }
+[data-anteprima='foresta'] { --a1: #eef4ee; --a2: #ffffff; --a3: #2e8b57; }
+[data-anteprima='tramonto'] { --a1: #fff4ec; --a2: #ffffff; --a3: #f0603a; }

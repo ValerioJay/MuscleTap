@@ -6,6 +6,7 @@ import {
   stimaMassimale,
   arrotonda,
 } from '../lib/massimale.js'
+import { t } from '../i18n/index.js'
 
 const CHIAVE = 'musclebignami:massimali'
 
@@ -35,48 +36,47 @@ export default function CalcoloCarico({ idEsercizio, prescrizione }) {
 
   return (
     <div className="calcolo">
-      <p className="calcolo-titolo">Quanto hai sollevato l’ultima volta?</p>
+      <p className="calcolo-titolo">{t('calc.domanda')}</p>
       <div className="campi">
         <label>
-          <span>Peso (kg)</span>
+          <span>{t('calc.peso')}</span>
           <input
             inputMode="decimal"
             value={valori.peso}
             onChange={aggiorna('peso')}
-            placeholder="es. 40"
+            placeholder={t('calc.es', { n: 40 })}
           />
         </label>
         <label>
-          <span>Ripetizioni</span>
+          <span>{t('calc.rip')}</span>
           <input
             inputMode="numeric"
             value={valori.rip}
             onChange={aggiorna('rip')}
-            placeholder="es. 8"
+            placeholder={t('calc.es', { n: 8 })}
           />
         </label>
       </div>
       {massimale ? (
         <div className="risultato">
           <div>
-            <small>Massimale stimato</small>
+            <small>{t('calc.massimale')}</small>
             <strong>{formattaKg(arrotonda(massimale))}</strong>
           </div>
           <div>
-            <small>Carico {prescrizione.nome.toLowerCase()}</small>
+            <small>{t('calc.carico', { obiettivo: t(`obiettivo.${prescrizione.id}`) })}</small>
             <strong>
               {min === max ? formattaKg(min) : `${String(min).replace('.', ',')}-${formattaKg(max)}`}
             </strong>
           </div>
           {Number(valori.rip) > RIP_MAX_AFFIDABILI && (
             <p className="avviso">
-              Oltre {RIP_MAX_AFFIDABILI} ripetizioni la stima è meno precisa: prova con un peso
-              più alto.
+              {t('calc.avviso', { n: RIP_MAX_AFFIDABILI })}
             </p>
           )}
         </div>
       ) : (
-        <p className="aiuto">Inserisci peso e ripetizioni per vedere il carico in kg.</p>
+        <p className="aiuto">{t('calc.aiuto')}</p>
       )}
     </div>
   )

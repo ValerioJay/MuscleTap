@@ -16,3 +16,9 @@ export const IconaIndietro = () => (
 export const IconaFreccia = () => (
   <svg {...base}><path d="m9 5 7 7-7 7" /></svg>
 )
+export const IconaImpostazioni = () => (
+  <svg {...base}><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
+)
+export const IconaSpunta = () => (
+  <svg {...base}><path d="m5 12 5 5 9-10" /></svg>
+)

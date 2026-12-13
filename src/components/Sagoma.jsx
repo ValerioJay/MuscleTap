@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { perId } from '../data/muscoli.js'
 import { gruppiPerVista, idsEvidenziati, pannelliPer, sagome, viewBox, vistaMigliore } from '../data/sagoma.js'
 import { vai } from '../lib/rotta.js'
+import { nomeMuscolo, t } from '../i18n/index.js'
 
 // la vista e il muscolo scelti restano quando si torna indietro
 let vistaSalvata = 'fronte'
@@ -57,16 +58,16 @@ export default function Sagoma() {
 
   return (
     <section className="sagoma">
-      <div className="segmenti" role="group" aria-label="Vista">
+      <div className="segmenti" role="group" aria-label={t('sagoma.vista')}>
         {['fronte', 'retro'].map((v) => (
           <button key={v} type="button" aria-pressed={vista === v} onClick={() => cambiaVista(v)}>
-            {v === 'fronte' ? 'Davanti' : 'Dietro'}
+            {t(v === 'fronte' ? 'sagoma.davanti' : 'sagoma.dietro')}
           </button>
         ))}
       </div>
 
       <div className="sagoma-tela">
-        <Corpo vista={vista} className="sagoma-svg" label={`Corpo, vista ${vista === 'fronte' ? 'davanti' : 'dietro'}`}>
+        <Corpo vista={vista} className="sagoma-svg" label={t('sagoma.corpo', { vista: t(vista === 'fronte' ? 'sagoma.davanti' : 'sagoma.dietro').toLowerCase() })}>
           {pannelliPer(vista).map((p) =>
             p.m ? (
               <Pannello
@@ -75,7 +76,7 @@ export default function Sagoma() {
                 className={accesi.has(p.m) ? 'pannello toccabile acceso' : 'pannello toccabile'}
                 role="button"
                 tabIndex={0}
-                aria-label={perId[p.m].nome}
+                aria-label={nomeMuscolo(perId[p.m])}
                 onClick={() => scegli(p.m)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -94,23 +95,23 @@ export default function Sagoma() {
           {muscolo ? (
             <button type="button" className="sagoma-apri" onClick={() => vai(`muscolo/${muscolo.id}`)}>
               <span>
-                {padre && <small>{padre.nome}</small>}
-                <strong>{muscolo.nome}</strong>
+                {padre && <small>{nomeMuscolo(padre)}</small>}
+                <strong>{nomeMuscolo(muscolo)}</strong>
               </span>
-              <span className="sagoma-vai" aria-hidden="true">Apri ›</span>
+              <span className="sagoma-vai" aria-hidden="true">{t('sagoma.apri')}</span>
             </button>
           ) : (
-            <p className="aiuto-sagoma">Tocca un muscolo per sceglierlo</p>
+            <p className="aiuto-sagoma">{t('sagoma.aiuto')}</p>
           )}
         </div>
       </div>
 
-      <h2 className="etichetta">Oppure scegli un gruppo</h2>
-      <ul className="chip-lista" aria-label={`Gruppi, vista ${vista}`}>
+      <h2 className="etichetta">{t('sagoma.gruppi')}</h2>
+      <ul className="chip-lista" aria-label={t('sagoma.gruppi')}>
         {gruppiPerVista(vista).map((m) => (
           <li key={m.id}>
             <button type="button" className="chip" onClick={() => vai(`muscolo/${m.id}`)}>
-              {m.nome}
+              {nomeMuscolo(m)}
             </button>
           </li>
         ))}
