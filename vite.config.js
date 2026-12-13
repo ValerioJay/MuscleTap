@@ -10,6 +10,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // la registrazione è in src/main.jsx: ricarica da sola alle nuove versioni
+      injectRegister: false,
       includeAssets: ['icona.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'MuscleBignami',
