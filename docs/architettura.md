@@ -1,0 +1,65 @@
+# Architettura
+
+## Struttura
+
+```
+index.html               meta viewport (zoom bloccato), theme-color, icone
+vite.config.js           base './', plugin React e PWA (manifest)
+src/main.jsx             applica tema/lingua, registra il service worker, blocca il pizzico
+src/App.jsx              testata, pagina corrente, barra di navigazione in basso; home "Corpo"
+src/App.css, index.css   stile; index.css contiene variabili e temi
+src/components/          schermate e pezzi di UI
+src/data/                database locale (muscoli, esercizi, anatomia, prescrizioni, sagoma)
+src/lib/                 logica senza UI (rotte, ricerca, 1RM, impostazioni, archivio)
+src/i18n/                testi interfaccia IT/EN e contenuti in inglese
+scripts/                 import da fonti open (esercizi, sagoma)
+public/                  icone PWA
+.github/workflows/pages.yml  test + build + deploy su GitHub Pages
+```
+
+## Flusso
+
+1. `main.jsx` chiama `applica()` (tema e `lang` sulla radice), registra il SW, monta `<App/>`.
+2. `App.jsx`: se `introVista` è falso mostra `Introduzione` (lingua + livello al primo avvio).
+3. Altrimenti sceglie la pagina da `useRotta()`.
+
+## Rotte (`src/lib/rotta.js`)
+
+Navigazione con l'hash, così il tasto indietro del telefono funziona.
+
+| Hash | Pagina |
+| --- | --- |
+| `#/` (o sconosciuto) | `corpo` — home: saluto, preferiti, recenti, `Sagoma` |
+| `#/cerca` | `ListaMuscoli` — ricerca per nome/sinonimi |
+| `#/preferiti` | `Preferiti` — muscoli ed esercizi salvati |
+| `#/impostazioni` | `Impostazioni` |
+| `#/muscolo/<id>[/<tipo>]` | `SchedaMuscolo`; `tipo` è uno dei 4 tipi di `prescrizioni.js` |
+
+- `vai(percorso, { sostituisci })`: `sostituisci` usa `replaceState` (usato quando si cambia tipo, per non riempire la cronologia).
+- `indietro()`: `history.back()` se abbiamo aperto pagine noi, altrimenti torna in home.
+- `<main key=…>` cambia a ogni pagina: lo stato locale dei componenti si azzera.
+
+## Componenti (`src/components/`)
+
+| File | Ruolo |
+| --- | --- |
+| `Introduzione.jsx` | primo avvio: lingua, livello (principiante/esperto); salva `introVista` |
+| `Sagoma.jsx` | sagoma cliccabile (`default`) e `SagomaMini` (anteprima statica con muscolo acceso) |
+| `ListaMuscoli.jsx` | campo di ricerca + elenco gruppi/sotto-muscoli |
+| `SchedaMuscolo.jsx` | scheda muscolo: descrizione, anatomia, sotto-muscoli, scelta tipo, obiettivo forza/resistenza, filtro attrezzatura, lista esercizi |
+| `Esercizio.jsx` | card esercizio (istruzioni, attrezzo, livello, stella preferito, `CalcoloCarico` se allenamento) |
+| `CalcoloCarico.jsx` | peso + ripetizioni → 1RM (Epley) → intervallo di carico; salva in `musclebignami:massimali` |
+| `Preferiti.jsx` | elenco muscoli ed esercizi preferiti |
+| `Impostazioni.jsx` | lingua, unità kg/lb, livello, tema, rivedi introduzione |
+| `Icone.jsx` | icone SVG inline |
+
+Stato globale: niente librerie. `lib/impostazioni.js` e `lib/archivio.js` sono
+piccoli store con `useSyncExternalStore`. Alcuni componenti tengono scelte in
+variabili di modulo (es. `vistaSalvata` in `Sagoma.jsx`, `obiettivoSalvato` in
+`SchedaMuscolo.jsx`) per ricordarle tornando indietro.
+
+## Test
+
+`vitest` (`npm test`): `src/data/dati.test.js`, `src/data/sagoma.test.js`,
+`src/i18n/i18n.test.js`, `src/lib/*.test.js`. Controllano integrità del DB,
+copertura dei tipi, sagoma, traduzioni complete, ricerca, Epley e rotte.

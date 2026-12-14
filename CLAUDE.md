@@ -1,0 +1,53 @@
+# MuscleBignami — guida rapida per Claude
+
+PWA (React 19 + Vite 8, `vite-plugin-pwa`) per scegliere un muscolo (lista con
+sinonimi o sagoma SVG fronte/retro) e vedere esercizi di riscaldamento,
+stretching dinamico, allenamento (forza/resistenza con % 1RM) e stretching
+statico. **Niente backend, niente AI**: tutti i dati sono file JS in `src/data/`,
+lo stato utente è in `localStorage`.
+
+- Live: https://valeriojay.github.io/MuscleTest/ (GitHub Pages via Actions)
+- Numeri attuali: 72 muscoli (18 gruppi + 54 sotto-muscoli), 366 esercizi
+  (131 scritti a mano + 235 importati), 7 temi, lingue IT/EN.
+- Codice, nomi di variabili e commenti sono **in italiano**. Mantieni lo stile.
+
+## Comandi
+
+```bash
+npm ci
+npm run dev      # sviluppo
+npm test         # vitest (dati, ricerca, 1RM, rotte, sagoma, traduzioni)
+npm run lint     # oxlint
+npm run build    # build in dist/
+```
+
+## Regole di lavoro
+
+- L'utente (Valery) scrive in italiano, spesso dal telefono: risposte brevi.
+- Vuole **merge diretto su `main`** e deploy, senza aspettare la review.
+  Ogni push su `main` pubblica (workflow `.github/workflows/pages.yml`,
+  che lancia anche `npm test`: se i test falliscono non pubblica).
+- Ogni testo visibile passa da `t('chiave')` e va aggiunto in IT **e** EN
+  (`src/i18n/testi.js`); un test lo verifica.
+- Ogni muscolo deve avere almeno un esercizio per ognuno dei 4 tipi
+  (anche ereditato dal gruppo), la scheda anatomica IT/EN e una zona
+  evidenziabile sulla sagoma: lo verificano i test.
+- `src/data/esercizi-importati.js` e `src/data/mappa-corpo.json` sono
+  **generati** dagli script in `scripts/`: non modificarli a mano.
+- Zoom bloccato apposta (`index.html` + `src/main.jsx`); gli input hanno
+  font 16px per non far zoomare iOS.
+- Fonti e licenze dei dati: `CREDITI.md`. Le foto di free-exercise-db non si usano.
+
+## Mappa dei documenti
+
+| File | Cosa trovi |
+| --- | --- |
+| [docs/architettura.md](docs/architettura.md) | struttura file, flusso dell'app, rotte hash, componenti |
+| [docs/dati.md](docs/dati.md) | schema di muscoli, esercizi, anatomia, prescrizioni; ricerca per sinonimi; 1RM Epley |
+| [docs/sagoma.md](docs/sagoma.md) | sagoma SVG fronte/retro, pannelli, evidenziazione |
+| [docs/i18n.md](docs/i18n.md) | italiano/inglese: testi dell'interfaccia e contenuti |
+| [docs/impostazioni-e-temi.md](docs/impostazioni-e-temi.md) | impostazioni, temi, chiavi localStorage, preferiti |
+| [docs/pwa-e-deploy.md](docs/pwa-e-deploy.md) | PWA, aggiornamento automatico, GitHub Pages |
+| [docs/ricette.md](docs/ricette.md) | come aggiungere muscolo, esercizio, tema, testo, lingua |
+
+Tieni questi documenti aggiornati quando cambi il codice che descrivono.
