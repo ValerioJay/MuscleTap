@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
-import { IconaCerca, IconaCorpo, IconaImpostazioni, IconaIndietro, IconaStella } from './components/Icone.jsx'
+import { IconaCerca, IconaCorpo, IconaImpostazioni, IconaIndietro, IconaOrologio, IconaStella } from './components/Icone.jsx'
+import Introduzione from './components/Introduzione.jsx'
 import Impostazioni from './components/Impostazioni.jsx'
 import ListaMuscoli from './components/ListaMuscoli.jsx'
 import Preferiti from './components/Preferiti.jsx'
-import Sagoma from './components/Sagoma.jsx'
+import Sagoma, { SagomaMini } from './components/Sagoma.jsx'
 import SchedaMuscolo from './components/SchedaMuscolo.jsx'
 import { perId } from './data/muscoli.js'
 import { nomeMuscolo, t } from './i18n/index.js'
@@ -34,15 +35,48 @@ const VOCI = [
   { pagina: 'impostazioni', percorso: 'impostazioni', Icona: IconaImpostazioni },
 ]
 
+// Una fila di schede che scorre in orizzontale (preferiti e recenti in home).
+function Fila({ titolo, Icona, muscoli, azione }) {
+  if (muscoli.length === 0) return null
+  return (
+    <section className="fila">
+      <div className="fila-testa">
+        <h2 className="etichetta"><Icona /> {titolo}</h2>
+        {azione}
+      </div>
+      <ul className="fila-lista">
+        {muscoli.map((m) => (
+          <li key={m.id}>
+            <button type="button" className="scheda-mini" onClick={() => vai(`muscolo/${m.id}`)}>
+              <SagomaMini muscolo={m} />
+              <span>{nomeMuscolo(m)}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 function Corpo() {
-  const { recenti } = useArchivio()
-  const visti = recenti.map((id) => perId[id]).filter(Boolean)
+  const { recenti, muscoli: preferiti } = useArchivio()
+  const pref = preferiti.map((id) => perId[id]).filter(Boolean)
+  const visti = recenti.map((id) => perId[id]).filter((m) => m && !preferiti.includes(m.id))
   return (
     <>
-      <h1 className="titolo">{t('corpo.titolo')}</h1>
+      <section className="benvenuto">
+        <p className="benvenuto-saluto">{t(saluto())}</p>
+        <h1 className="titolo">{t('corpo.titolo')}</h1>
+      </section>
+      <Fila
+        titolo={t('corpo.preferiti')}
+        Icona={IconaStella}
+        muscoli={pref}
+        azione={<button type="button" className="link" onClick={() => vai('preferiti')}>{t('corpo.tutti')}</button>}
+      />
       {visti.length > 0 && (
         <section className="recenti">
-          <h2 className="etichetta">{t('corpo.recenti')}</h2>
+          <h2 className="etichetta"><IconaOrologio /> {t('corpo.recenti')}</h2>
           <ul className="chip-riga">
             {visti.map((m) => (
               <li key={m.id}>
@@ -64,10 +98,15 @@ function Corpo() {
   )
 }
 
+function saluto() {
+  const ora = new Date().getHours()
+  return ora < 5 ? 'saluto.sera' : ora < 13 ? 'saluto.mattina' : ora < 18 ? 'saluto.pomeriggio' : 'saluto.sera'
+}
+
 export default function App() {
   const rotta = useRotta()
   // ridisegna tutta l'app quando cambiano lingua o tema
-  useImpostazioni()
+  const { introVista } = useImpostazioni()
   const muscolo = rotta.pagina === 'muscolo' ? perId[rotta.id] : null
 
   useEffect(() => {
@@ -75,6 +114,8 @@ export default function App() {
   }, [muscolo])
 
   const titolo = muscolo ? nomeMuscolo(muscolo) : null
+
+  if (!introVista) return <Introduzione />
 
   return (
     <>
@@ -89,13 +130,13 @@ export default function App() {
             </>
           ) : (
             <span className="marchio">
-              <Logo /> MuscleBignami
+              <Logo /> <span>Muscle<b>Bignami</b></span>
             </span>
           )}
         </div>
       </header>
 
-      <main className="app">
+      <main className="app" key={rotta.pagina === 'muscolo' ? `m-${rotta.id}` : rotta.pagina}>
         {rotta.pagina === 'muscolo' && !muscolo && (
           <p className="vuoto">{t('muscolo.nonTrovato')}</p>
         )}

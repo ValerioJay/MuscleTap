@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { FONTE_ANATOMIA } from '../data/anatomia.js'
-import { ATTREZZATURE, categoriaAttrezzo, eserciziPer, eserciziSpecifici } from '../data/esercizi.js'
+import { ATTREZZATURE, categoriaAttrezzo, eserciziPer, eserciziSpecifici, ordinaPerLivello } from '../data/esercizi.js'
 import { perId, sottoMuscoli } from '../data/muscoli.js'
 import { formattaRecupero, prescrizioni, tipi } from '../data/prescrizioni.js'
 import { alternaMuscolo, useArchivio } from '../lib/archivio.js'
+import { imposta, useImpostazioni } from '../lib/impostazioni.js'
 import { vai } from '../lib/rotta.js'
 import Esercizio from './Esercizio.jsx'
-import { IconaStella } from './Icone.jsx'
+import { IconaBilanciere, IconaCorpoLibero, IconaMacchine, IconaManubri, IconaStella, IconaTutti } from './Icone.jsx'
 import { SagomaMini } from './Sagoma.jsx'
 import { anatomiaDi, descrizioneMuscolo, nomeMuscolo, t as tr } from '../i18n/index.js'
 
@@ -30,8 +31,7 @@ function Prescrizione({ p }) {
   )
 }
 
-let obiettivoSalvato = 'forza'
-let attrezzoSalvato = 'tutti'
+let obiettivoSalvato = null
 const PRIMI = 6
 
 function Anatomia({ muscolo }) {
@@ -52,26 +52,32 @@ function Anatomia({ muscolo }) {
   )
 }
 
-function ListaEsercizi({ elenco, prescrizione, daNascondere }) {
-  const [attrezzo, setAttrezzo] = useState(attrezzoSalvato)
+function ListaEsercizi({ elenco: base, prescrizione, daNascondere }) {
+  // filtro e livello sono salvati nelle impostazioni: valgono per tutti i muscoli
+  const { attrezzo, livello } = useImpostazioni()
   const [tutti, setTutti] = useState(false)
-  const conta = Object.fromEntries(ATTREZZATURE.map((a) => [a.id, a.id === 'tutti' ? elenco.length : elenco.filter((e) => categoriaAttrezzo(e) === a.id).length]))
+  const elenco = ordinaPerLivello(base, livello)
+  const conta = Object.fromEntries(ATTREZZATURE.map((a) => [a, a === 'tutti' ? elenco.length : elenco.filter((e) => categoriaAttrezzo(e) === a).length]))
   const filtrati = attrezzo === 'tutti' ? elenco : elenco.filter((e) => categoriaAttrezzo(e) === attrezzo)
   const visibili = tutti ? filtrati : filtrati.slice(0, PRIMI)
+  const categorie = ATTREZZATURE.filter((a) => a !== 'tutti' && conta[a] > 0).length
   const scegli = (id) => {
-    attrezzoSalvato = id
-    setAttrezzo(id)
+    imposta('attrezzo', id)
     setTutti(false)
   }
   return (
     <>
-      {elenco.length > PRIMI && (
+      {(categorie > 1 || attrezzo !== 'tutti') && (
         <div className="filtri" role="group" aria-label={tr('lista.attrezzatura')}>
-          {ATTREZZATURE.filter((a) => conta[a.id] > 0).map((a) => (
-            <button key={a.id} type="button" className="filtro" aria-pressed={attrezzo === a.id} onClick={() => scegli(a.id)}>
-              {tr(`attrezzo.${a.id}`)} <span>{conta[a.id]}</span>
-            </button>
-          ))}
+          {ATTREZZATURE.filter((a) => conta[a] > 0 || a === attrezzo).map((a) => {
+            const Icona = ICONE_ATTREZZO[a]
+            return (
+              <button key={a} type="button" className="filtro" aria-pressed={attrezzo === a} onClick={() => scegli(a)}>
+                <Icona />
+                {tr(`attrezzo.${a}`)} <span className="filtro-conta">{conta[a]}</span>
+              </button>
+            )
+          })}
         </div>
       )}
       {filtrati.length === 0 && <p className="nota">{tr('lista.nessuno')}</p>}
@@ -89,8 +95,12 @@ function ListaEsercizi({ elenco, prescrizione, daNascondere }) {
   )
 }
 
+const ICONE_ATTREZZO = { tutti: IconaTutti, corpo: IconaCorpoLibero, manubri: IconaManubri, bilanciere: IconaBilanciere, macchine: IconaMacchine }
+
 export default function SchedaMuscolo({ muscolo, tipo }) {
-  const [obiettivo, setObiettivo] = useState(obiettivoSalvato)
+  const { livello } = useImpostazioni()
+  // chi inizia parte da Resistenza (carichi più leggeri), l'esperto da Forza
+  const [obiettivo, setObiettivo] = useState(obiettivoSalvato ?? (livello === 'principiante' ? 'resistenza' : 'forza'))
   const { muscoli: preferiti } = useArchivio()
   const preferito = preferiti.includes(muscolo.id)
   const padre = muscolo.gruppoPadre && perId[muscolo.gruppoPadre]
@@ -191,6 +201,9 @@ export default function SchedaMuscolo({ muscolo, tipo }) {
                 ))}
               </div>
               <Prescrizione p={prescrizione} />
+              <p className="consiglio">
+                <span aria-hidden="true">💡</span> {tr(`consiglio.${livello}.${obiettivo}`)}
+              </p>
             </>
           ) : (
             <p className="dose">{tr(`tipo.${t.id}.dose`)}</p>

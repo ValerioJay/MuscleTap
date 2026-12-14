@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { muscoli } from './muscoli.js'
 import { anatomia } from './anatomia.js'
-import { categoriaAttrezzo, esercizi, eserciziPer, eserciziSpecifici } from './esercizi.js'
+import { categoriaAttrezzo, esercizi, eserciziPer, eserciziSpecifici, ordinaPerLivello } from './esercizi.js'
 import { formattaRecupero, prescrizioni, tipi } from './prescrizioni.js'
 
 describe('database', () => {
@@ -55,11 +55,25 @@ describe('esercizi importati', () => {
     expect(primo.muscoli[0].startsWith('deltoide')).toBe(true)
   })
   it('classifica l’attrezzatura', () => {
-    expect(categoriaAttrezzo({ attrezzatura: 'corpo libero' })).toBe('casa')
+    expect(categoriaAttrezzo({ attrezzatura: 'corpo libero' })).toBe('corpo')
+    expect(categoriaAttrezzo({ attrezzatura: 'sbarra' })).toBe('corpo')
     expect(categoriaAttrezzo({ attrezzatura: 'manubri, panca' })).toBe('manubri')
-    expect(categoriaAttrezzo({ attrezzatura: 'bilanciere o manubri' })).toBe('palestra')
+    expect(categoriaAttrezzo({ attrezzatura: 'bilanciere o manubri' })).toBe('bilanciere')
+    expect(categoriaAttrezzo({ attrezzatura: 'bilanciere EZ, panca' })).toBe('bilanciere')
+    expect(categoriaAttrezzo({ attrezzatura: 'cavo alto con barra' })).toBe('macchine')
+    expect(categoriaAttrezzo({ attrezzatura: 'leg press' })).toBe('macchine')
   })
   it('ogni muscolo ha la scheda anatomica', () => {
     for (const m of muscoli) expect(anatomia[m.id], m.id).toBeTruthy()
+  })
+})
+
+describe('ordinaPerLivello', () => {
+  const lista = [{ id: 'a', livello: 'esperto' }, { id: 'b' }, { id: 'c', livello: 'intermedio' }, { id: 'd', livello: 'principiante' }]
+  it('per chi inizia mette prima gli esercizi semplici', () => {
+    expect(ordinaPerLivello(lista, 'principiante').map((e) => e.id)).toEqual(['b', 'd', 'c', 'a'])
+  })
+  it('per gli esperti lascia l’ordine originale', () => {
+    expect(ordinaPerLivello(lista, 'esperto')).toBe(lista)
   })
 })

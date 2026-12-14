@@ -22,3 +22,20 @@ export function caricoKg(massimale, [minPct, maxPct]) {
 }
 
 export const formattaKg = (kg) => `${String(kg).replace('.', ',')} kg`
+
+// Unità a scelta (kg o lb). I chili si arrotondano al mezzo chilo, le libbre all'unità.
+export const KG_PER_LB = 0.45359237
+export const arrotondaPeso = (v, unita = 'kg') => (unita === 'lb' ? Math.round(v) : arrotonda(v))
+export function caricoPeso(massimale, [minPct, maxPct], unita = 'kg') {
+  return [arrotondaPeso((massimale * minPct) / 100, unita), arrotondaPeso((massimale * maxPct) / 100, unita)]
+}
+// Converte un peso da un'unità all'altra.
+export function converti(v, da, a) {
+  if (da === a) return v
+  return da === 'kg' ? v / KG_PER_LB : v * KG_PER_LB
+}
+const numero = (v, lingua) => (lingua === 'en' ? String(v) : String(v).replace('.', ','))
+export const formattaPeso = (v, unita = 'kg', lingua = 'it') => `${numero(v, lingua)} ${unita}`
+export function formattaIntervallo([min, max], unita = 'kg', lingua = 'it') {
+  return min === max ? formattaPeso(min, unita, lingua) : `${numero(min, lingua)}-${formattaPeso(max, unita, lingua)}`
+}
