@@ -23,7 +23,9 @@ npm run build    # build in dist/
 
 ## Regole di lavoro
 
-- L'utente (Valery) scrive in italiano, spesso dal telefono: risposte brevi.
+- **Il repository è pubblico**: mai committare dati sensibili (email, nomi o
+  dati personali, token, chiavi, password, link privati, id di sessione).
+- L'utente scrive in italiano, spesso dal telefono: risposte brevi.
 - Vuole **merge diretto su `main`** e deploy, senza aspettare la review.
   Ogni push su `main` pubblica (workflow `.github/workflows/pages.yml`,
   che lancia anche `npm test`: se i test falliscono non pubblica).
