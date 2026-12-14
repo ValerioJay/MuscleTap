@@ -35,3 +35,5 @@ Una volta sola: Settings → Pages → Source: **GitHub Actions**.
 - `src/i18n/` – testi dell’interfaccia (`testi.js`) e contenuti in inglese (`en/`)
 
 Fonti e licenze dei dati: vedi [CREDITI.md](CREDITI.md).
+
+Documentazione interna per chi sviluppa: [CLAUDE.md](CLAUDE.md) e la cartella [docs/](docs/).
