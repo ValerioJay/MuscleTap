@@ -289,3 +289,81 @@ svg { flex: none; }
 [data-anteprima='oceano'] { --a1: #06161f; --a2: #0c2230; --a3: #1fc8e3; }
 [data-anteprima='foresta'] { --a1: #eef4ee; --a2: #ffffff; --a3: #2e8b57; }
 [data-anteprima='tramonto'] { --a1: #fff4ec; --a2: #ffffff; --a3: #f0603a; }
+
+/* ---------- Anatomia ---------- */
+.vista-anatomia { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.vista-anatomia .of { fill: var(--ana-osso); stroke: var(--ana-osso-bordo); stroke-width: .7; stroke-linejoin: round; }
+.vista-anatomia .os { fill: none; stroke: var(--ana-osso); stroke-linecap: round; }
+.vista-anatomia .os-bordo { fill: none; stroke: var(--ana-osso-bordo); stroke-linecap: round; }
+.vista-anatomia .od { fill: var(--ana-osso-scuro); }
+.vista-anatomia .ox { fill: none; stroke: var(--ana-osso-bordo); stroke-width: .6; stroke-linecap: round; opacity: .8; }
+.vista-anatomia .osso.or { --ana-osso: #9cc8ff; --ana-osso-bordo: #4f86c9; }
+.vista-anatomia .osso.ins { --ana-osso: #ffcf7a; --ana-osso-bordo: #c38a22; }
+.vista-anatomia .osso.or.ins { --ana-osso: #c9b7ff; --ana-osso-bordo: #7c62c9; }
+.vista-anatomia .osso.sel { --ana-osso: var(--accent); --ana-osso-bordo: var(--accent-strong); }
+.vista-anatomia .osso.tocca { cursor: pointer; }
+.vista-anatomia .muscolo .mf { fill: #d2412a; stroke: #7e2012; stroke-width: .8; stroke-linejoin: round; }
+.vista-anatomia .muscolo .mfib { fill: none; stroke: #ff9b80; stroke-width: .7; opacity: .55; stroke-linecap: round; }
+.vista-anatomia .muscolo { pointer-events: none; }
+.vista-anatomia .freccia { pointer-events: none; }
+.vista-anatomia .fr { fill: none; stroke: #fff; stroke-width: 3.6; stroke-linecap: round; }
+.vista-anatomia .fr-testa { fill: #fff; }
+.vista-anatomia .fr-bordo { fill: #1a1d26; stroke: #1a1d26; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; opacity: .35; }
+.vista-anatomia path.fr-bordo:first-child { fill: none; }
+
+:root { --ana-osso: #ece3cf; --ana-osso-bordo: #a89676; --ana-osso-scuro: #5b5142; --ana-palco: radial-gradient(120% 90% at 50% 15%, #3a4152 0%, #1c2029 70%); }
+
+.ana-schede { margin: 0 0 1rem; }
+.ana-griglia { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.ana-carta {
+  width: 100%; height: 100%; border: 1px solid var(--line); background: var(--card); border-radius: var(--radius);
+  padding: .5rem .5rem .75rem; display: flex; flex-direction: column; text-align: left; gap: .15rem; box-shadow: var(--shadow);
+}
+.ana-carta:active { transform: scale(.98); }
+.ana-mini { display: block; background: var(--ana-palco); border-radius: 12px; overflow: hidden; margin-bottom: .4rem; }
+.ana-carta-nome { font-weight: 700; padding: 0 .25rem; }
+.ana-carta-mov { font-size: .8rem; color: var(--muted); padding: 0 .25rem; line-height: 1.3; }
+
+.ana-palco { background: var(--ana-palco); border-radius: 20px; padding: .6rem; position: relative; color: #e9ecf3; overflow: hidden; }
+.ana-palco .vista-anatomia { max-height: 62vh; margin: 0 auto; }
+.ana-palco-testa { display: flex; justify-content: space-between; gap: .5rem; font-size: .78rem; padding: .1rem .3rem .3rem; min-height: 1.4rem; }
+.ana-vista { opacity: .75; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; }
+.ana-fase { font-weight: 700; color: #ffb4a3; transition: opacity .2s; }
+.ana-legenda { display: flex; gap: 1rem; justify-content: center; font-size: .8rem; padding: .3rem 0 .1rem; opacity: .9; }
+.pal { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .35rem; vertical-align: -.05rem; }
+.pal.or { background: #9cc8ff; } .pal.ins { background: #ffcf7a; }
+.ana-viste { margin-top: .5rem; background: #ffffff14; }
+.ana-viste button { color: #c8cdd8; }
+.ana-viste button[aria-pressed='true'] { background: #ffffff26; color: #fff; }
+
+.ana-comandi { display: flex; align-items: center; gap: .6rem; margin: .75rem 0 .25rem; }
+.ana-play { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 0; background: var(--accent); color: #fff; display: grid; place-items: center; }
+.ana-play svg { width: 22px; height: 22px; fill: currentColor; }
+.ana-cursore { flex: 1; accent-color: var(--accent); min-width: 0; height: 32px; }
+.ana-zoom { flex: none; white-space: nowrap; }
+
+.ana-nome { font-size: 1.6rem; letter-spacing: -.02em; margin: .75rem 0 0; }
+.ana-mov { font-size: 1.05rem; color: var(--accent-text); font-weight: 600; margin: .15rem 0 .75rem; }
+.ana-descr { margin: .35rem 0 .5rem; }
+.ana-dati { margin: 0; display: flex; flex-direction: column; gap: .6rem; }
+.ana-dati > div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .75rem .9rem; }
+.ana-dati dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; }
+.ana-dati dd { margin: .2rem 0 0; }
+.ana-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
+.ana-chip { min-height: 36px; padding: .35rem .8rem; font-size: .88rem; }
+.ana-chip.or { background: #9cc8ff2e; border-color: #9cc8ff; }
+.ana-chip.ins { background: #ffcf7a33; border-color: #ffcf7a; }
+.ana-cta { width: 100%; margin-top: 1rem; min-height: 52px; border: 0; border-radius: 14px; background: var(--accent); color: #fff; font-weight: 700; font-size: 1rem; }
+.ana-scorri { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .75rem; }
+.ana-scorri button { border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: .6rem .8rem; font-weight: 700; display: flex; flex-direction: column; text-align: left; gap: .1rem; }
+.ana-scorri button:last-child { text-align: right; align-items: flex-end; }
+.ana-scorri small { color: var(--muted); font-weight: 500; }
+.ana-ossa { margin-top: 1rem; }
+.ana-lista { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .5rem; }
+.ana-lista button { width: 100%; text-align: left; border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: .7rem .9rem; display: grid; grid-template-columns: 1fr auto; gap: .15rem .5rem; }
+.ana-lista-nome { font-weight: 700; }
+.ana-lista-mov { grid-column: 1 / -1; color: var(--muted); font-size: .88rem; }
+.ana-tag-riga { display: flex; gap: .3rem; }
+.ana-tag { font-size: .7rem; font-weight: 700; border-radius: 999px; padding: .1rem .5rem; color: #1a1d26; }
+.ana-tag.or { background: #9cc8ff; } .ana-tag.ins { background: #ffcf7a; }
+.barra button span { white-space: nowrap; }

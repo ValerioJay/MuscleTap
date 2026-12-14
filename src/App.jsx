@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { IconaCerca, IconaCorpo, IconaImpostazioni, IconaIndietro, IconaStella } from './components/Icone.jsx'
+import Anatomia, { titoloAnatomia } from './components/Anatomia.jsx'
+import { IconaCerca, IconaCorpo, IconaImpostazioni, IconaIndietro, IconaOsso, IconaStella } from './components/Icone.jsx'
 import Impostazioni from './components/Impostazioni.jsx'
 import ListaMuscoli from './components/ListaMuscoli.jsx'
 import Preferiti from './components/Preferiti.jsx'
@@ -30,6 +31,7 @@ function Logo() {
 const VOCI = [
   { pagina: 'corpo', percorso: '', Icona: IconaCorpo },
   { pagina: 'cerca', percorso: 'cerca', Icona: IconaCerca },
+  { pagina: 'anatomia', percorso: 'anatomia', Icona: IconaOsso },
   { pagina: 'preferiti', percorso: 'preferiti', Icona: IconaStella },
   { pagina: 'impostazioni', percorso: 'impostazioni', Icona: IconaImpostazioni },
 ]
@@ -74,13 +76,13 @@ export default function App() {
     if (muscolo) segnaVisto(muscolo.id)
   }, [muscolo])
 
-  const titolo = muscolo ? nomeMuscolo(muscolo) : null
+  const titolo = muscolo ? nomeMuscolo(muscolo) : rotta.pagina === 'anatomia' ? titoloAnatomia(rotta) : null
 
   return (
     <>
       <header className="testata">
         <div className="testata-dentro">
-          {muscolo ? (
+          {titolo ? (
             <>
               <button type="button" className="indietro" onClick={indietro} aria-label={t('indietro')}>
                 <IconaIndietro />
@@ -104,6 +106,7 @@ export default function App() {
         {rotta.pagina === 'cerca' && <ListaMuscoli />}
         {rotta.pagina === 'preferiti' && <Preferiti />}
         {rotta.pagina === 'impostazioni' && <Impostazioni />}
+        {rotta.pagina === 'anatomia' && <Anatomia rotta={rotta} />}
       </main>
 
       <nav className="barra" aria-label={t('nav.sezioni')}>

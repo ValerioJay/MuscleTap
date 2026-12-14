@@ -22,3 +22,6 @@ export const IconaImpostazioni = () => (
 export const IconaSpunta = () => (
   <svg {...base}><path d="m5 12 5 5 9-10" /></svg>
 )
+export const IconaOsso = () => (
+  <svg {...base}><path d="M8.5 6.5a2.5 2.5 0 1 0-3 3l9 9a2.5 2.5 0 1 0 3-3l-9-9z" /><path d="M8.5 6.5a2.5 2.5 0 1 1 3-1.5M15.5 17.5a2.5 2.5 0 1 1-3 1.5" /></svg>
+)
