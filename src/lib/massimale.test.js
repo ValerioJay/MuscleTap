@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { arrotonda, caricoKg, formattaKg, stimaMassimale } from './massimale.js'
+import { arrotonda, caricoKg, caricoPeso, converti, formattaIntervallo, formattaKg, formattaPeso, stimaMassimale } from './massimale.js'
 
 describe('stimaMassimale (Epley)', () => {
   it('100 kg × 10 ripetizioni ≈ 133,3 kg', () => {
@@ -26,5 +26,23 @@ describe('caricoKg', () => {
   })
   it('formatta con la virgola', () => {
     expect(formattaKg(52.5)).toBe('52,5 kg')
+  })
+})
+
+describe('unità kg/lb', () => {
+  it('arrotonda le libbre all’unità', () => {
+    expect(caricoPeso(225, [80, 90], 'lb')).toEqual([180, 203])
+    expect(caricoPeso(133.33, [80, 90], 'kg')).toEqual([106.5, 120])
+  })
+  it('converte kg e lb', () => {
+    expect(converti(100, 'kg', 'lb')).toBeCloseTo(220.46, 1)
+    expect(converti(220.46, 'lb', 'kg')).toBeCloseTo(100, 1)
+    expect(converti(50, 'kg', 'kg')).toBe(50)
+  })
+  it('formatta nella lingua scelta', () => {
+    expect(formattaPeso(52.5, 'kg', 'it')).toBe('52,5 kg')
+    expect(formattaPeso(52.5, 'lb', 'en')).toBe('52.5 lb')
+    expect(formattaIntervallo([100, 110], 'lb', 'en')).toBe('100-110 lb')
+    expect(formattaIntervallo([60, 60], 'kg', 'it')).toBe('60 kg')
   })
 })

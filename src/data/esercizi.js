@@ -460,16 +460,24 @@ export function eserciziPer(idMuscolo, tipo) {
 export const esercizioPerId = (id) => esercizi.find((e) => e.id === id)
 
 // Filtro per attrezzatura: decide il primo attrezzo indicato.
-export const ATTREZZATURE = [
-  { id: 'tutti', nome: 'Tutti' },
-  { id: 'casa', nome: 'A casa' },
-  { id: 'manubri', nome: 'Manubri' },
-  { id: 'palestra', nome: 'Palestra' },
-]
-const PALESTRA = /bilanciere|cavo|macchina|lat machine|leg press|pulley|parallele|sbarra|panca|disco|palla medica/
+// Filtro per attrezzatura: si guarda il primo attrezzo indicato.
+export const ATTREZZATURE = ['tutti', 'corpo', 'manubri', 'bilanciere', 'macchine']
+const MACCHINE = /cav|macchina|lat machine|leg press|pulley|multipower|smith/
+const BILANCIERE = /bilanciere|\bbarra\b|disco/
 export function categoriaAttrezzo(e) {
   const primo = e.attrezzatura.toLowerCase().split(/,| o /)[0]
+  if (MACCHINE.test(primo)) return 'macchine'
   if (/manubr|kettlebell/.test(primo)) return 'manubri'
-  if (PALESTRA.test(primo)) return 'palestra'
-  return 'casa'
+  if (BILANCIERE.test(primo)) return 'bilanciere'
+  return 'corpo'
+}
+
+// Per chi inizia: prima gli esercizi semplici (quelli senza livello sono di base).
+const GRADO = { principiante: 0, intermedio: 1, esperto: 2 }
+export function ordinaPerLivello(elenco, livello) {
+  if (livello !== 'principiante') return elenco
+  return elenco
+    .map((e, i) => [GRADO[e.livello] ?? 0, i, e])
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1])
+    .map(([, , e]) => e)
 }

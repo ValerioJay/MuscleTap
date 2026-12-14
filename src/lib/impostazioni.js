@@ -1,10 +1,13 @@
-// Impostazioni dell'app (tema e lingua), salvate sul telefono.
+// Impostazioni dell'app (tema, lingua, unità, livello, filtro), salvate sul telefono.
 import { useSyncExternalStore } from 'react'
 
 const CHIAVE = 'musclebignami:impostazioni'
 export const TEMI = ['auto', 'chiaro', 'scuro', 'oceano', 'foresta', 'tramonto', 'notte']
 export const LINGUE = ['it', 'en']
-const PREDEFINITE = { tema: 'auto', lingua: 'it' }
+export const UNITA = ['kg', 'lb']
+export const LIVELLI = ['principiante', 'esperto']
+// introVista: false finché non si completa l'introduzione al primo avvio
+const PREDEFINITE = { tema: 'auto', lingua: 'it', unita: 'kg', livello: 'principiante', attrezzo: 'tutti', introVista: false }
 const ascoltatori = new Set()
 
 function carica() {
@@ -12,6 +15,8 @@ function carica() {
     const s = { ...PREDEFINITE, ...JSON.parse(localStorage.getItem(CHIAVE)) }
     if (!TEMI.includes(s.tema)) s.tema = 'auto'
     if (!LINGUE.includes(s.lingua)) s.lingua = 'it'
+    if (!UNITA.includes(s.unita)) s.unita = 'kg'
+    if (!LIVELLI.includes(s.livello)) s.livello = 'principiante'
     return s
   } catch {
     return PREDEFINITE
@@ -22,7 +27,8 @@ let stato = carica()
 export const impostazioni = () => stato
 
 export function imposta(chiave, valore) {
-  stato = { ...stato, [chiave]: valore }
+  const nuove = typeof chiave === 'object' ? chiave : { [chiave]: valore }
+  stato = { ...stato, ...nuove }
   try {
     localStorage.setItem(CHIAVE, JSON.stringify(stato))
   } catch {
