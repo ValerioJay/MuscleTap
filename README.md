@@ -1,4 +1,4 @@
-# MuscleBignami
+# MuscleTap
 
 App web (PWA, React + Vite) per scegliere un muscolo e trovare esercizi di
 stretching o di allenamento (forza/resistenza). Niente AI: tutto da un

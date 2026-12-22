@@ -11,6 +11,7 @@ import { nomeMuscolo, t } from './i18n/index.js'
 import { segnaVisto, useArchivio } from './lib/archivio.js'
 import { useImpostazioni } from './lib/impostazioni.js'
 import { indietro, useRotta, vai } from './lib/rotta.js'
+import { PARTI_NOME } from './nome-app.js'
 import './App.css'
 
 function Logo() {
@@ -130,7 +131,7 @@ export default function App() {
             </>
           ) : (
             <span className="marchio">
-              <Logo /> <span>Muscle<b>Bignami</b></span>
+              <Logo /> <span>{PARTI_NOME[0]}<b>{PARTI_NOME[1]}</b></span>
             </span>
           )}
         </div>

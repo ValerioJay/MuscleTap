@@ -1,6 +1,6 @@
 # Crediti e licenze dei dati
 
-MuscleBignami usa solo risorse aperte, senza backend e senza AI.
+MuscleTap usa solo risorse aperte, senza backend e senza AI.
 
 ## Esercizi — free-exercise-db
 - Fonte: https://github.com/yuhonas/free-exercise-db (commit f31a53d), licenza **The Unlicense** (pubblico dominio).

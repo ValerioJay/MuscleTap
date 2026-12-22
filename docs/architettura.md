@@ -7,6 +7,7 @@ index.html               meta viewport (zoom bloccato), theme-color, icone
 vite.config.js           base './', plugin React e PWA (manifest)
 src/main.jsx             applica tema/lingua, registra il service worker, blocca il pizzico
 src/App.jsx              testata, pagina corrente, barra di navigazione in basso; home "Corpo"
+src/nome-app.js          nome dell'app (testata, titolo pagina, manifest)
 src/App.css, index.css   stile; index.css contiene variabili e temi
 src/components/          schermate e pezzi di UI
 src/data/                database locale (muscoli, esercizi, anatomia, prescrizioni, sagoma)

@@ -1,4 +1,4 @@
-# MuscleBignami — guida rapida per Claude
+# MuscleTap — guida rapida per Claude
 
 PWA (React 19 + Vite 8, `vite-plugin-pwa`) per scegliere un muscolo (lista con
 sinonimi o sagoma SVG fronte/retro) e vedere esercizi di riscaldamento,

@@ -32,5 +32,8 @@ Il nome mostrato è `tema.<id>` in `testi.js`.
 | `musclebignami:archivio` | `{ muscoli: [id], esercizi: [id], recenti: [id] }` (preferiti + ultimi 6 visti) | `lib/archivio.js` |
 | `musclebignami:massimali` | `{ [idEsercizio]: { peso, rip, unita } }` ultimi valori del calcolo carico (convertiti se cambia unità) | `components/CalcoloCarico.jsx` |
 
+Il prefisso `musclebignami:` è il vecchio nome dell'app: non si vede e non va cambiato,
+altrimenti chi usa già l'app perde preferiti e impostazioni.
+
 Tutte le scritture sono in `try/catch`: senza storage l'app funziona solo per la sessione.
 Se cambi la forma di un oggetto salvato, gestisci i vecchi valori (come fa `carica()` con i default).
