@@ -5,7 +5,7 @@
 - `vite.config.js`: `VitePWA({ registerType: 'autoUpdate', injectRegister: false, manifest })`.
   `workbox: { skipWaiting: true, clientsClaim: true }` è indispensabile: con
   `injectRegister: false` il plugin non le aggiunge e la nuova versione resterebbe in attesa.
-  `base: './'` per funzionare sotto `/MuscleTest/` su Pages e in locale.
+  `base: './'` per funzionare sotto `/MuscleTap/` su Pages e in locale.
 - Registrazione in `src/main.jsx` con `registerSW({ immediate: true })`: l'app
   installata si aggiorna e ricarica da sola. Controlla aggiornamenti all'apertura,
   quando torna visibile (`visibilitychange`) e ogni ora.
@@ -18,7 +18,7 @@ Su ogni push a `main` (o a mano, `workflow_dispatch`):
 `npm ci` → `npm test` → `npm run build` → upload `dist/` → `deploy-pages`.
 Se i test falliscono il sito non viene aggiornato. Node 22.
 
-URL: https://valeriojay.github.io/MuscleTest/ (Settings → Pages → Source: GitHub Actions).
+URL: https://valeriojay.github.io/MuscleTap/ (Settings → Pages → Source: GitHub Actions).
 Dominio personalizzato: non ancora scelto.
 
 ## Flusso di lavoro con l'utente
