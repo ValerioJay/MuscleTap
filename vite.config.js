@@ -15,6 +15,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       // la registrazione è in src/main.jsx: ricarica da sola alle nuove versioni
       injectRegister: false,
+      // con injectRegister: false il plugin non le mette da solo: senza, la nuova
+      // versione resta in attesa finché non si chiudono tutte le schede dell'app
+      workbox: { skipWaiting: true, clientsClaim: true },
       includeAssets: ['icona.svg', 'apple-touch-icon.png'],
       manifest: {
         name: NOME_APP,
