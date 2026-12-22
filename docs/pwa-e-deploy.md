@@ -3,6 +3,8 @@
 ## PWA
 
 - `vite.config.js`: `VitePWA({ registerType: 'autoUpdate', injectRegister: false, manifest })`.
+  `workbox: { skipWaiting: true, clientsClaim: true }` è indispensabile: con
+  `injectRegister: false` il plugin non le aggiunge e la nuova versione resterebbe in attesa.
   `base: './'` per funzionare sotto `/MuscleTest/` su Pages e in locale.
 - Registrazione in `src/main.jsx` con `registerSW({ immediate: true })`: l'app
   installata si aggiorna e ricarica da sola. Controlla aggiornamenti all'apertura,
