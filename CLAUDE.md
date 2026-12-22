@@ -6,7 +6,7 @@ stretching dinamico, allenamento (forza/resistenza con % 1RM) e stretching
 statico. **Niente backend, niente AI**: tutti i dati sono file JS in `src/data/`,
 lo stato utente è in `localStorage`.
 
-- Live: https://valeriojay.github.io/MuscleTest/ (GitHub Pages via Actions)
+- Live: https://valeriojay.github.io/MuscleTap/ (GitHub Pages via Actions)
 - Numeri attuali: 72 muscoli (18 gruppi + 54 sotto-muscoli), 366 esercizi
   (131 scritti a mano + 235 importati), 7 temi, lingue IT/EN.
 - Codice, nomi di variabili e commenti sono **in italiano**. Mantieni lo stile.

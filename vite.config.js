@@ -5,7 +5,7 @@ import { NOME_APP } from './src/nome-app.js'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // percorsi relativi: funziona su GitHub Pages (/muscletest/) e in locale
+  // percorsi relativi: funziona su GitHub Pages (/MuscleTap/) e in locale
   base: './',
   plugins: [
     react(),
