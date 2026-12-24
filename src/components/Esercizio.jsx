@@ -5,16 +5,15 @@ import CalcoloCarico from './CalcoloCarico.jsx'
 import { IconaStella } from './Icone.jsx'
 import { attrezzaturaEsercizio, istruzioniEsercizio, livelloEsercizio, nomeEsercizio, nomeMuscolo, t } from '../i18n/index.js'
 
-export default function Esercizio({ esercizio: e, numero, prescrizione, daNascondere = [] }) {
+export default function Esercizio({ esercizio: e, prescrizione, daNascondere = [] }) {
   const nome = nomeEsercizio(e)
   const { esercizi } = useArchivio()
   const preferito = esercizi.includes(e.id)
   const altri = e.muscoli.filter((id) => perId[id] && !daNascondere.includes(id))
 
   return (
-    <li className={`esercizio tipo-${e.tipo}`}>
+    <li className="esercizio">
       <div className="esercizio-testa">
-        {numero && <span className="numero" aria-hidden="true">{numero}</span>}
         <h3>{nome}</h3>
         <button
           type="button"
@@ -26,22 +25,19 @@ export default function Esercizio({ esercizio: e, numero, prescrizione, daNascon
           <IconaStella piena={preferito} />
         </button>
       </div>
+      <p className="esercizio-info">{[attrezzaturaEsercizio(e), livelloEsercizio(e)].filter(Boolean).join(', ')}</p>
       <p>{istruzioniEsercizio(e)}</p>
-      <div className="esercizio-info">
-        <span className="pillola">🧰 {attrezzaturaEsercizio(e)}</span>
-        {e.livello && <span className="pillola">📶 {livelloEsercizio(e)}</span>}
-      </div>
       {altri.length > 0 && (
-        <div className="lavora-anche">
-          <small>{t(daNascondere.length ? 'es.lavoraAnche' : 'es.muscoli')}</small>
+        <p className="lavora-anche">
+          {t(daNascondere.length ? 'es.lavoraAnche' : 'es.muscoli')}
           {altri.map((id) => (
-            <button key={id} type="button" className="link-muscolo" onClick={() => vai(`muscolo/${id}`)}>
+            <button key={id} type="button" onClick={() => vai(`muscolo/${id}`)}>
               {nomeMuscolo(perId[id])}
             </button>
           ))}
-        </div>
+        </p>
       )}
-      {prescrizione && <CalcoloCarico idEsercizio={e.id} prescrizione={prescrizione} />}
+      {prescrizione && <CalcoloCarico esercizio={e} prescrizione={prescrizione} />}
     </li>
   )
 }

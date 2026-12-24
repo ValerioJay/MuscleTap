@@ -17,15 +17,15 @@ export default defineConfig({
       injectRegister: false,
       // con injectRegister: false il plugin non le mette da solo: senza, la nuova
       // versione resta in attesa finché non si chiudono tutte le schede dell'app
-      workbox: { skipWaiting: true, clientsClaim: true },
+      workbox: { skipWaiting: true, clientsClaim: true, globPatterns: ['**/*.{js,css,html,woff2}'] },
       includeAssets: ['icona.svg', 'apple-touch-icon.png'],
       manifest: {
         name: NOME_APP,
         short_name: NOME_APP,
         description: 'Scegli un muscolo e trova esercizi di stretching e allenamento.',
         lang: 'it',
-        theme_color: '#3b5bfd',
-        background_color: '#f3f4f8',
+        theme_color: '#ffc61a',
+        background_color: '#f5f5f2',
         display: 'standalone',
         orientation: 'portrait',
         start_url: '.',

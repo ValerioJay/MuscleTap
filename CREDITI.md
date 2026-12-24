@@ -40,3 +40,11 @@ SOFTWARE.
   *OpenStax, Anatomy and Physiology 2e*, cap. 11, Betts e altri, 2022,
   https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction — licenza **CC BY 4.0**
   (https://creativecommons.org/licenses/by/4.0/). Modifiche: testo riassunto e tradotto in italiano.
+
+## Stile e animazioni
+- Rotella dei numeri (`src/components/Rotella.jsx`) adattata da *Wheel Picker* di Kokonut UI,
+  https://github.com/kokonut-labs/kokonutui — licenza **MIT**, Copyright (c) 2025 kokonutUI
+  (vale il testo della licenza MIT riportato sopra).
+- Regole di stile da *Unslop* di Damir Sokolovsky (@heydamir), https://github.com/heydamir/unslop — **CC BY 4.0**.
+- Font Sofia Sans e Sofia Sans Extra Condensed — **SIL OFL 1.1** (`src/font/OFL.txt`).
+- Librerie Motion e Anime.js — **MIT**.

@@ -20,6 +20,7 @@ Store con `useSyncExternalStore`. Valori e predefiniti:
 ## Temi — `src/index.css`
 
 Ogni tema è un blocco `:root[data-tema="<id>"] { --bg: …; … }` di variabili CSS.
+`--campo` è il colore pieno dietro la sagoma, `--acceso` il muscolo scelto, `--azione` i pulsanti.
 `auto` segue `prefers-color-scheme`. `notte` = nero OLED. L'anteprima nei
 riquadri delle impostazioni è in `App.css` (`[data-anteprima='<id>'] { --a1; --a2; --a3 }`).
 Il nome mostrato è `tema.<id>` in `testi.js`.

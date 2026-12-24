@@ -3,7 +3,7 @@ import { gruppi, muscoli, perId, sottoMuscoli } from '../data/muscoli.js'
 import { cercaMuscoli } from '../lib/ricerca.js'
 import { useImpostazioni } from '../lib/impostazioni.js'
 import { vai } from '../lib/rotta.js'
-import { IconaFreccia } from './Icone.jsx'
+import { IconaCerca, IconaFreccia } from './Icone.jsx'
 import { confrontaNomi, nomeMuscolo, sinonimiMuscolo, t } from '../i18n/index.js'
 
 let querySalvata = ''
@@ -14,11 +14,11 @@ function Voce({ muscolo, nota }) {
   return (
     <li>
       <button type="button" className="voce" onClick={() => vai(`muscolo/${muscolo.id}`)}>
-        <span className="voce-testo">
+        <span>
           <strong>{nomeMuscolo(muscolo)}</strong>
           <small>
-            {padre ? t('scheda.parteDi', { nome: nomeMuscolo(padre) }).replace(' ›', '') : parti ? t('cerca.parti', { n: parti }) : t(muscolo.zona === 'fronte' ? 'sagoma.davanti' : 'sagoma.dietro')}
-            {nota && ` · ${t('cerca.trovato', { nota })}`}
+            {padre ? t('scheda.parteDi', { nome: nomeMuscolo(padre) }) : parti > 0 && t(parti === 1 ? 'cerca.parte' : 'cerca.parti', { n: parti })}
+            {nota && `, ${t('cerca.trovato', { nota })}`}
           </small>
         </span>
         <IconaFreccia />
@@ -46,6 +46,7 @@ export default function ListaMuscoli() {
       <h1 className="titolo">{t('cerca.titolo')}</h1>
       <label className="ricerca">
         <span className="nascosto">{t('cerca.titolo')}</span>
+        <IconaCerca />
         <input
           type="search"
           value={query}
