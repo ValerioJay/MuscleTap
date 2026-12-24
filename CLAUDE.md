@@ -50,6 +50,7 @@ npm run build    # build in dist/
 | [docs/i18n.md](docs/i18n.md) | italiano/inglese: testi dell'interfaccia e contenuti |
 | [docs/impostazioni-e-temi.md](docs/impostazioni-e-temi.md) | impostazioni, temi, chiavi localStorage, preferiti |
 | [docs/pwa-e-deploy.md](docs/pwa-e-deploy.md) | PWA, aggiornamento automatico, GitHub Pages |
+| [docs/risorse-design.md](docs/risorse-design.md) | ricerca su Unslop, Kokonut UI, Motion, Anime.js: licenze e regole di stile |
 | [docs/ricette.md](docs/ricette.md) | come aggiungere muscolo, esercizio, tema, testo, lingua |
 
 Tieni questi documenti aggiornati quando cambi il codice che descrivono.
