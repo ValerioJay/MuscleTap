@@ -1,0 +1,43 @@
+# Slug MoveKit non importati e non doppioni nostri.
+# Test di valutazione (non sono esercizi)
+adductor-squeeze-test-knees-bent
+adductor-squeeze-test-knees-straight
+apley-scratch-test
+band-internal-rotation-endurance-test
+deep-neck-flexor-endurance-test
+knee-to-wall-ankle-dorsiflexion-test
+single-leg-crossover-hop-for-distance
+sit-and-reach-test
+thomas-test-hip-extension
+three-minute-step-test
+timed-side-hop-test
+upper-quarter-y-balance-test
+wall-streamline-position-test
+supine-overhead-shoulder-flexion-test
+supine-straight-leg-raise-test
+total-shoulder-rotation-arc-test
+# Sedute di nuoto, corsa, bici e vogatore (non legate a un muscolo)
+backstroke-swim
+breaststroke-swim
+butterfly-swim
+freestyle-swim
+swim-kick-drill
+swim-pull-drill
+swim-sprint-intervals
+cycling-cooldown
+cycling-intervals
+cycling-sprint
+hill-climb-repeats
+steady-state-ride
+long-run
+running-cooldown
+running-intervals
+tempo-run
+trail-run
+rowing-intervals
+rowing-sprint
+# Doppioni dentro MoveKit
+hanging-straight-leg-raise
+open-book-rotations
+wall-handstand-hold-test
+goblet-squat-prying-hold

@@ -3,6 +3,8 @@ import { alternaEsercizio, useArchivio } from '../lib/archivio.js'
 import { vai } from '../lib/rotta.js'
 import CalcoloCarico from './CalcoloCarico.jsx'
 import { IconaStella } from './Icone.jsx'
+import Passi from './Passi.jsx'
+import Video3D from './Video3D.jsx'
 import { attrezzaturaEsercizio, istruzioniEsercizio, livelloEsercizio, nomeEsercizio, nomeMuscolo, t } from '../i18n/index.js'
 
 export default function Esercizio({ esercizio: e, numero, prescrizione, daNascondere = [] }) {
@@ -26,7 +28,9 @@ export default function Esercizio({ esercizio: e, numero, prescrizione, daNascon
           <IconaStella piena={preferito} />
         </button>
       </div>
+      <Video3D esercizio={e} />
       <p>{istruzioniEsercizio(e)}</p>
+      {e.fonte === 'movekit' && <Passi id={e.id} />}
       <div className="esercizio-info">
         <span className="pillola">🧰 {attrezzaturaEsercizio(e)}</span>
         {e.livello && <span className="pillola">📶 {livelloEsercizio(e)}</span>}

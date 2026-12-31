@@ -7,6 +7,12 @@ MuscleTap usa solo risorse aperte, senza backend e senza AI.
 - 235 esercizi scelti e tradotti in italiano (nomi e istruzioni riscritte in breve) in `scripts/fedb/traduzioni.txt`, generati in `src/data/esercizi-importati.js` da `scripts/importa-esercizi.mjs`.
 - Le **foto** del dataset **non** sono usate: non hanno una licenza chiara.
 
+## Esercizi — MoveKit
+- Exercise data © MoveKit (https://movekit.com), licenza **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/).
+- Fonte: https://github.com/hasaneyldrm/exercises-dataset (commit c461d62, cartella `data/`).
+- Modifiche: scelti 604 esercizi su 849, assegnati ai muscoli e ai tipi dell'app, attrezzi rinominati, alcuni nomi cambiati.
+- **Video e immagini** MoveKit non sono coperti da questa licenza e non sono nel repository.
+
 ## Sagoma del corpo — Open-Muscle-Map
 - Fonte: https://github.com/PerspicaciousGuy/Open-Muscle-Map (commit df85e6c), licenza MIT.
 - Pannelli SVG della mappa maschile convertiti in `src/data/mappa-corpo.json` da `scripts/importa-sagoma.mjs`, collegati ai muscoli del DB.
