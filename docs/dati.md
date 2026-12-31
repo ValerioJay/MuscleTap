@@ -31,13 +31,13 @@ Tutto in `src/data/`, in italiano. L'inglese è in `src/i18n/en/` (vedi [i18n.md
   istruzioni: '…',
   // solo importati:
   livello: 'principiante' | 'intermedio' | 'esperto',
-  fonte: 'fedb',
+  fonte: 'fedb' | 'movekit',
   en: { nome, attrezzatura, istruzioni }, // testo originale inglese
 }
 ```
 
-- `esercizi = [...eserciziBase, ...importati]` (131 a mano + 235 da free-exercise-db).
-- Gli id importati iniziano con `fedb-`.
+- `esercizi = [...eserciziBase, ...importati, ...movekit]` (131 a mano + 235 da free-exercise-db + 604 da MoveKit).
+- Gli id importati iniziano con `fedb-` o `mk-`.
 - `eserciziSpecifici(idMuscolo, tipo)`: esercizi del muscolo (per un gruppo anche dei sotto-muscoli), ordinati mettendo prima quelli in cui il muscolo compare più in alto in `muscoli`.
 - `eserciziPer(idMuscolo, tipo)`: come sopra, ma un sotto-muscolo senza esercizi eredita quelli del gruppo.
 - `categoriaAttrezzo(e)` → `corpo | manubri | bilanciere | macchine` (regex sul primo attrezzo); `ATTREZZATURE` include anche `tutti`.
@@ -50,6 +50,17 @@ nello script) e `scripts/fedb/traduzioni.txt`
 (`idOrigine | nome | istruzioni | sotto-muscoli extra | tipo R/D/S/A`) e rigenera
 `esercizi-importati.js`. Per aggiungerne uno: nuova riga in `traduzioni.txt`, poi
 rilancia lo script (istruzioni in testa allo script).
+
+### Esercizi MoveKit
+
+`scripts/importa-movekit.mjs` legge il dataset (commit nello script) e genera
+`esercizi-movekit.js` (testi brevi, sempre caricato) e `passi-movekit.js`
+(passo per passo IT/EN, caricato solo aprendo "Passo per passo").
+In `scripts/movekit/`:
+
+- `muscoli.mjs`: regole sullo slug per passare dai 16 muscoli MoveKit ai nostri 72.
+- `doppioni.txt`: `slug = id nostro`, esercizi che avevamo già (danno il video al nostro).
+- `esclusi.txt`: test di valutazione, sedute di nuoto/corsa/bici, doppioni interni.
 
 ## Anatomia — `anatomia.js`
 

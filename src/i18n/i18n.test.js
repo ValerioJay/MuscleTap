@@ -8,6 +8,15 @@ import { testi } from './testi.js'
 
 afterEach(() => imposta('lingua', 'it'))
 
+describe('esercizi MoveKit', () => {
+  it('ognuno ha i passi in italiano e in inglese', async () => {
+    const { default: passi } = await import('../data/passi-movekit.js')
+    const mk = esercizi.filter((e) => e.fonte === 'movekit')
+    expect(Object.keys(passi).length).toBe(mk.length)
+    for (const e of mk) for (const l of ['it', 'en']) expect(passi[e.id][l].length, e.id).toBeGreaterThan(1)
+  })
+})
+
 describe('traduzioni', () => {
   it('ogni testo italiano ha la versione inglese', () => {
     for (const k of Object.keys(testi.it)) expect(testi.en[k], k).toBeTruthy()

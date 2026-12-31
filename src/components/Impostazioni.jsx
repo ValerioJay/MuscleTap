@@ -65,6 +65,11 @@ export default function Impostazioni() {
         {t('imp.intro')}
       </button>
       <p className="nota">{t('imp.info')}</p>
+      <p className="crediti">
+        {t('imp.fonti')}: {t('imp.fontiMk')}{' '}
+        <a href="https://movekit.com" target="_blank" rel="noreferrer">movekit.com</a>{' · '}
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>
+      </p>
     </>
   )
 }

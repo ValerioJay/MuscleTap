@@ -49,6 +49,8 @@ Navigazione con l'hash, così il tasto indietro del telefono funziona.
 | `ListaMuscoli.jsx` | campo di ricerca + elenco gruppi/sotto-muscoli |
 | `SchedaMuscolo.jsx` | scheda muscolo: descrizione, anatomia, sotto-muscoli, scelta tipo, obiettivo forza/resistenza, filtro attrezzatura, lista esercizi |
 | `Esercizio.jsx` | card esercizio (istruzioni, attrezzo, livello, stella preferito, `CalcoloCarico` se allenamento) |
+| `Passi.jsx` | istruzioni passo per passo degli esercizi MoveKit (caricate al tocco) |
+| `Video3D.jsx` | video 3D nella scheda o collegamento a MoveKit (vedi [video-3d.md](video-3d.md)) |
 | `CalcoloCarico.jsx` | peso + ripetizioni → 1RM (Epley) → intervallo di carico; salva in `musclebignami:massimali` |
 | `Preferiti.jsx` | elenco muscoli ed esercizi preferiti |
 | `Impostazioni.jsx` | lingua, unità kg/lb, livello, tema, rivedi introduzione |

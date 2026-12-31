@@ -29,3 +29,6 @@ export const livelloEsercizio = (e) => e.livello && t(`livello.${e.livello}`)
 
 // Ordina per nome nella lingua corrente.
 export const confrontaNomi = (a, b) => nomeMuscolo(a).localeCompare(nomeMuscolo(b))
+
+// Lingua corrente, per i contenuti caricati a parte (passi MoveKit).
+export const lingua = () => impostazioni().lingua

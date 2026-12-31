@@ -33,6 +33,7 @@ function Prescrizione({ p }) {
 
 let obiettivoSalvato = null
 const PRIMI = 6
+const ALTRI = 20 // quanti se ne aggiungono a ogni tocco: alcuni gruppi ne hanno più di 100
 
 function Anatomia({ muscolo }) {
   const a = anatomiaDi(muscolo.id)
@@ -55,15 +56,16 @@ function Anatomia({ muscolo }) {
 function ListaEsercizi({ elenco: base, prescrizione, daNascondere }) {
   // filtro e livello sono salvati nelle impostazioni: valgono per tutti i muscoli
   const { attrezzo, livello } = useImpostazioni()
-  const [tutti, setTutti] = useState(false)
+  const [quanti, setQuanti] = useState(PRIMI)
   const elenco = ordinaPerLivello(base, livello)
   const conta = Object.fromEntries(ATTREZZATURE.map((a) => [a, a === 'tutti' ? elenco.length : elenco.filter((e) => categoriaAttrezzo(e) === a).length]))
   const filtrati = attrezzo === 'tutti' ? elenco : elenco.filter((e) => categoriaAttrezzo(e) === attrezzo)
-  const visibili = tutti ? filtrati : filtrati.slice(0, PRIMI)
+  const visibili = filtrati.slice(0, quanti)
+  const restanti = filtrati.length - visibili.length
   const categorie = ATTREZZATURE.filter((a) => a !== 'tutti' && conta[a] > 0).length
   const scegli = (id) => {
     imposta('attrezzo', id)
-    setTutti(false)
+    setQuanti(PRIMI)
   }
   return (
     <>
@@ -86,9 +88,9 @@ function ListaEsercizi({ elenco: base, prescrizione, daNascondere }) {
           <Esercizio key={e.id} esercizio={e} numero={i + 1} prescrizione={prescrizione} daNascondere={daNascondere} />
         ))}
       </ul>
-      {!tutti && filtrati.length > PRIMI && (
-        <button type="button" className="bottone secondario" onClick={() => setTutti(true)}>
-          {tr('lista.altri', { n: filtrati.length - PRIMI })}
+      {restanti > 0 && (
+        <button type="button" className="bottone secondario" onClick={() => setQuanti(quanti + ALTRI)}>
+          {tr('lista.altri', { n: Math.min(ALTRI, restanti) })}
         </button>
       )}
     </>

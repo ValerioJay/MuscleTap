@@ -46,3 +46,6 @@ export const IconaOrologio = () => (
 export const IconaChiudi = () => (
   <svg {...base}><path d="M6 6l12 12M18 6 6 18" /></svg>
 )
+export const IconaVideo = () => (
+  <svg {...base}><circle cx="12" cy="12" r="9" /><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor" /></svg>
+)

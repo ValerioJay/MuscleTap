@@ -1,5 +1,6 @@
 import { perId, sottoMuscoli } from './muscoli.js'
 import importati from './esercizi-importati.js'
+import movekit, { gemelli } from './esercizi-movekit.js'
 
 // Esercizi collegati ai muscoli per id (un esercizio può servire più muscoli).
 // tipo: 'riscaldamento' | 'stretching-dinamico' | 'stretching-statico' | 'allenamento'
@@ -432,8 +433,11 @@ const eserciziBase = [
 
 // Esercizi indicati proprio per quel muscolo. Per un gruppo include anche
 // quelli dei suoi sotto-muscoli.
-// Esercizi scritti a mano + quelli importati da free-exercise-db (tradotti).
-export const esercizi = [...eserciziBase, ...importati]
+// Esercizi scritti a mano + importati da free-exercise-db (tradotti) + MoveKit.
+export const esercizi = [...eserciziBase, ...importati, ...movekit]
+
+// Slug MoveKit dello stesso movimento (serve per il video 3D), se c'è.
+export const slugVideo = (e) => (e.fonte === 'movekit' ? e.id.slice(3) : gemelli[e.id])
 
 export function eserciziSpecifici(idMuscolo, tipo) {
   const m = perId[idMuscolo]
