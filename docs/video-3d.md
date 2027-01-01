@@ -1,4 +1,15 @@
-# Video 3D (MoveKit)
+# Video 3D
+
+## Video creati da noi
+
+- Elenco: `videoOriginali` in `src/lib/video.js`; file in `public/video/<id>.mp4` e `<id>.webp`.
+  Si vedono dentro l'app (al tocco) al posto del collegamento a MoveKit.
+- Per ora c'è solo `panca-piana` (prova). Si rigenera con `scripts/video/` (vedi il README lì):
+  modello del corpo MakeHuman (CC0), posa, attrezzi, luci e camera scritti da noi, render con Blender.
+- Rosso = muscolo principale, arancione = muscoli che aiutano.
+- Il video si scarica solo al tocco e non entra nella cache offline della PWA.
+
+## Video MoveKit
 
 - Ogni esercizio con un equivalente MoveKit ha uno slug: `slugVideo(e)` in `src/data/esercizi.js`
   (esercizi `mk-…` = lo slug stesso; esercizi nostri = `gemelli` in `esercizi-movekit.js`).

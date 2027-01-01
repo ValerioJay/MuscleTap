@@ -13,6 +13,10 @@ MuscleTap usa solo risorse aperte, senza backend e senza AI.
 - Modifiche: scelti 604 esercizi su 849, assegnati ai muscoli e ai tipi dell'app, attrezzi rinominati, alcuni nomi cambiati.
 - **Video e immagini** MoveKit non sono coperti da questa licenza e non sono nel repository.
 
+## Video creati da noi (`public/video/`)
+- Corpo: modello base, scheletro e forme di **MakeHuman** (https://github.com/makehumancommunity/makehuman, commit a8bc2d5), licenza **CC0**.
+- Posa, movimento, attrezzi e colori dei muscoli sono originali (`scripts/video/`); render con Blender.
+
 ## Sagoma del corpo — Open-Muscle-Map
 - Fonte: https://github.com/PerspicaciousGuy/Open-Muscle-Map (commit df85e6c), licenza MIT.
 - Pannelli SVG della mappa maschile convertiti in `src/data/mappa-corpo.json` da `scripts/importa-sagoma.mjs`, collegati ai muscoli del DB.

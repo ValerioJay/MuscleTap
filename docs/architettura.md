@@ -14,7 +14,7 @@ src/data/                database locale (muscoli, esercizi, anatomia, prescrizi
 src/lib/                 logica senza UI (rotte, ricerca, 1RM, impostazioni, archivio)
 src/i18n/                testi interfaccia IT/EN e contenuti in inglese
 scripts/                 import da fonti open (esercizi, sagoma)
-public/                  icone PWA
+public/                  icone PWA; public/video/ = video creati da noi
 .github/workflows/pages.yml  test + build + deploy su GitHub Pages
 ```
 
@@ -58,7 +58,7 @@ Navigazione con l'hash, così il tasto indietro del telefono funziona.
 | `SchedaMuscolo.jsx` | scheda muscolo: descrizione, anatomia, sotto-muscoli, scelta tipo, obiettivo forza/resistenza, filtro attrezzatura, lista esercizi |
 | `Esercizio.jsx` | card esercizio: negli elenchi solo nome, attrezzo e stella; al tocco si apre (video, istruzioni, livello, muscoli, `CalcoloCarico` se allenamento). Con `fissa` è sempre aperta |
 | `Passi.jsx` | istruzioni passo per passo degli esercizi MoveKit (caricate al tocco) |
-| `Video3D.jsx` | video 3D nella scheda o collegamento a MoveKit (vedi [video-3d.md](video-3d.md)) |
+| `Video3D.jsx` | video nella scheda (nostro o MoveKit) o collegamento a MoveKit (vedi [video-3d.md](video-3d.md)) |
 | `CalcoloCarico.jsx` | peso + ripetizioni → 1RM (Epley) → intervallo di carico; salva in `musclebignami:massimali` |
 | `Preferiti.jsx` | elenco muscoli ed esercizi preferiti |
 | `Impostazioni.jsx` | lingua, unità kg/lb, livello, tema, rivedi introduzione |
