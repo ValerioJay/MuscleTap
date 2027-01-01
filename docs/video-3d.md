@@ -8,6 +8,8 @@
 - Si attivano al build con `VITE_VIDEO_BASE` (cartella o CDN con `<slug>.mp4` e `<slug>.webp`)
   e `VITE_VIDEO_SLUGS` (slug separati da virgola, oppure `tutti`).
 
+Il workflow di pubblicazione non imposta queste variabili: sul sito c'è solo il collegamento.
+
 ## Licenza: cosa non fare
 
 - **Mai** mettere nel repository i file di MoveKit: è pubblico, e la licenza vieta di
