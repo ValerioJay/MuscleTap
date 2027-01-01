@@ -9,7 +9,7 @@ database locale.
 ```bash
 npm install
 npm run dev     # sviluppo
-npm test        # test della ricerca
+npm test        # test di dati, ricerca, 1RM, rotte, sagoma e traduzioni
 npm run build   # build PWA in dist/
 ```
 
@@ -22,7 +22,7 @@ Una volta sola: Settings → Pages → Source: **GitHub Actions**.
 
 - `src/data/muscoli.js` – 18 gruppi e 54 sotto-muscoli (`gruppoPadre`), con descrizione e sinonimi
 - `src/data/anatomia.js` – origine, inserzione e azione di ogni muscolo (OpenStax, CC BY 4.0)
-- `src/data/esercizi.js` – esercizi scritti a mano + `esercizi-importati.js` (free-exercise-db, tradotti), filtro per attrezzatura
+- `src/data/esercizi.js` – esercizi scritti a mano + `esercizi-importati.js` (free-exercise-db, tradotti) + `esercizi-movekit.js` (MoveKit), 970 in tutto, filtro per attrezzatura
 - `src/data/prescrizioni.js` – serie, ripetizioni, % 1RM e recupero per obiettivo
 - `src/data/sagoma.js` + `mappa-corpo.json` – sagoma fronte/retro con 112 pannelli (Open-Muscle-Map, MIT)
 - `src/components/Sagoma.jsx` – sagoma cliccabile: tocchi un muscolo, poi “Apri”

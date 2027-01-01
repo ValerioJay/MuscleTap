@@ -25,3 +25,7 @@ Dominio personalizzato: non ancora scelto.
 
 Branch di lavoro → PR → merge diretto su `main` (l'utente non vuole aspettare
 la review) → controllare che il workflow Pages sia verde.
+
+Per verificare che online ci sia l'ultima versione: `npm run build` su `main` e confronto
+del contenuto di `dist/assets/index-*.js` con quello del sito. Il nome del file può
+cambiare da una macchina all'altra anche a contenuto identico.
