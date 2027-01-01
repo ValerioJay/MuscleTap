@@ -28,7 +28,7 @@ Fonte: Open-Muscle-Map (MIT, © 2026 PerspicaciousGuy), convertita da
 
 ## `src/components/Sagoma.jsx`
 
-- `Sagoma`: tasti Davanti/Dietro, tocco su un pannello → muscolo scelto e acceso → pulsante "Apri" → `#/muscolo/<id>`. Pannelli accessibili da tastiera.
+- `Sagoma`: tasti Davanti/Dietro, tocco su un pannello → muscolo scelto e acceso → fumetto con nome e "Apri" attaccato al muscolo toccato (`ancora()`: sopra, o sotto se non c'è posto; se è fuori schermo la pagina scorre) → `#/muscolo/<id>`. Un tocco fuori dai muscoli lo chiude. Pannelli accessibili da tastiera.
 - `SagomaMini`: piccola sagoma statica con il muscolo acceso (home, preferiti, scheda, intro).
 - Classi CSS: `.silhouette`, `.pannello`, `.toccabile`, `.acceso`, `.neutro` (in `App.css`).
 
