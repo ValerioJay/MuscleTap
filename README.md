@@ -29,7 +29,7 @@ Una volta sola: Settings → Pages → Source: **GitHub Actions**.
 - `scripts/` – script per rigenerare esercizi importati e sagoma dalle fonti
 - `src/lib/rotta.js` – navigazione con l’hash dell’URL (funziona il tasto indietro)
 - `src/lib/archivio.js` – preferiti e muscoli recenti salvati sul telefono
-- `src/lib/ricerca.js` – ricerca per nome e sinonimi
+- `src/lib/ricerca.js` – ricerca di muscoli (nome e sinonimi) ed esercizi (nome)
 - `src/lib/massimale.js` – stima del massimale (Epley) e carico in kg
 - `src/lib/impostazioni.js` – tema (7 temi) e lingua salvati sul telefono
 - `src/i18n/` – testi dell’interfaccia (`testi.js`) e contenuti in inglese (`en/`)

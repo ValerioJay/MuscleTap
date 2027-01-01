@@ -60,3 +60,47 @@ export function cercaMuscoli(query, muscoli) {
     .sort((a, b) => b.punteggio - a.punteggio || a.muscolo.nome.localeCompare(b.muscolo.nome))
     .map(({ muscolo, corrispondenza }) => ({ muscolo, corrispondenza }))
 }
+
+const CONGIUNZIONI = new Set(['con', 'su', 'ai', 'agli', 'alle', 'allo', 'l', 'the', 'with', 'on', 'of'])
+const paroleEsercizio = (testo) => parole(testo).filter((p) => !CONGIUNZIONI.has(p))
+
+// Radice della parola: "trazione/trazioni", "stacco/stacchi" e "squat/squats" coincidono.
+const radice = (p) => (p.length < 5 ? p : p.replace(/(h?[aeiou]|s)$/, ''))
+
+// Prepara una voce cercabile: nomi (in più lingue) e parole di contorno
+// (muscoli, attrezzi), che restringono ma da sole non bastano.
+export function voceEsercizio(esercizio, nomi, contorno = []) {
+  return {
+    esercizio,
+    nomi: nomi.map((n) => ({ testo: normalizza(n), parole: paroleEsercizio(n) })),
+    contorno: contorno.flatMap(paroleEsercizio),
+  }
+}
+
+// Esercizi che corrispondono alla query, dal più pertinente. A parità di
+// punteggio resta l'ordine delle voci.
+export function cercaEsercizi(query, voci) {
+  const q = normalizza(query)
+  const cercate = paroleEsercizio(query)
+  if (q.length < 2 || cercate.length === 0) return []
+  const radici = cercate.map(radice)
+  const trova = (elenco, r) => elenco.some((p) => p.startsWith(r))
+
+  const risultati = []
+  for (const { esercizio, nomi, contorno } of voci) {
+    let migliore = 0
+    for (const [i, n] of nomi.entries()) {
+      let punteggio = 0
+      if (n.testo === q) punteggio = 100
+      else if (n.testo.startsWith(q)) punteggio = 80
+      else if (` ${n.testo}`.includes(` ${q}`)) punteggio = 70
+      else if (cercate.every((p) => trova(n.parole, p))) punteggio = 60
+      else if (radici.every((r) => trova(n.parole, r))) punteggio = 50
+      else if (radici.some((r) => trova(n.parole, r)) && radici.every((r) => trova(n.parole, r) || trova(contorno, r))) punteggio = 30
+      if (punteggio > 0 && i === 0) punteggio += 5 // preferisci la lingua scelta
+      migliore = Math.max(migliore, punteggio)
+    }
+    if (migliore > 0) risultati.push({ esercizio, punteggio: migliore })
+  }
+  return risultati.sort((a, b) => b.punteggio - a.punteggio).map((r) => r.esercizio)
+}

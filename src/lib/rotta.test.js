@@ -7,6 +7,8 @@ describe('analizza', () => {
     expect(analizza('cerca')).toEqual({ pagina: 'cerca' })
     expect(analizza('muscolo/bicipite')).toEqual({ pagina: 'muscolo', id: 'bicipite', tipo: null })
     expect(analizza('muscolo/bicipite/allenamento')).toEqual({ pagina: 'muscolo', id: 'bicipite', tipo: 'allenamento' })
+    expect(analizza('esercizio/squat-bilanciere')).toEqual({ pagina: 'esercizio', id: 'squat-bilanciere' })
+    expect(analizza('esercizio')).toEqual({ pagina: 'corpo' })
     expect(analizza('boh')).toEqual({ pagina: 'corpo' })
   })
 })

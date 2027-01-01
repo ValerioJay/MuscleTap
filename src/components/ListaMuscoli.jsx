@@ -1,12 +1,43 @@
 import { useMemo, useState } from 'react'
+import { esercizi } from '../data/esercizi.js'
 import { gruppi, muscoli, perId, sottoMuscoli } from '../data/muscoli.js'
-import { cercaMuscoli } from '../lib/ricerca.js'
+import { cercaEsercizi, cercaMuscoli, voceEsercizio } from '../lib/ricerca.js'
 import { useImpostazioni } from '../lib/impostazioni.js'
 import { vai } from '../lib/rotta.js'
 import { IconaFreccia } from './Icone.jsx'
-import { confrontaNomi, nomeMuscolo, sinonimiMuscolo, t } from '../i18n/index.js'
+import { attrezzaturaEsercizio, confrontaNomi, nomeEsercizio, nomeMuscolo, nomiEsercizio, sinonimiMuscolo, t } from '../i18n/index.js'
 
+// ricordati per ritrovare la stessa lista tornando indietro
 let querySalvata = ''
+let quantiSalvati = 0
+const PASSO = 20
+
+// Le voci si preparano una volta sola per lingua, alla prima ricerca.
+let indice = null
+function vociEsercizi(lingua) {
+  if (indice?.lingua !== lingua) {
+    const voci = esercizi.map((e) => {
+      const m = perId[e.muscoli[0]]
+      return voceEsercizio(e, nomiEsercizio(e), [nomeMuscolo(m), ...sinonimiMuscolo(m), attrezzaturaEsercizio(e)])
+    })
+    indice = { lingua, voci }
+  }
+  return indice.voci
+}
+
+function VoceEsercizio({ esercizio: e }) {
+  return (
+    <li>
+      <button type="button" className="voce" onClick={() => vai(`esercizio/${e.id}`)}>
+        <span className="voce-testo">
+          <strong>{nomeEsercizio(e)}</strong>
+          <small>{nomeMuscolo(perId[e.muscoli[0]])} · {t(`tipo.${e.tipo}`)}</small>
+        </span>
+        <IconaFreccia />
+      </button>
+    </li>
+  )
+}
 
 function Voce({ muscolo, nota }) {
   const padre = muscolo.gruppoPadre && perId[muscolo.gruppoPadre]
@@ -29,6 +60,7 @@ function Voce({ muscolo, nota }) {
 
 export default function ListaMuscoli() {
   const [query, setQuery] = useState(querySalvata)
+  const [quanti, setQuanti] = useState(quantiSalvati || PASSO)
   const lingua = useImpostazioni().lingua
   const risultati = useMemo(() => {
     if (!query.trim()) return null
@@ -36,10 +68,17 @@ export default function ListaMuscoli() {
     const tradotti = muscoli.map((m) => ({ id: m.id, nome: nomeMuscolo(m), sinonimi: sinonimiMuscolo(m) }))
     return cercaMuscoli(query, tradotti).map((r) => ({ ...r, muscolo: perId[r.muscolo.id] }))
   }, [query, lingua])
+  const trovati = useMemo(() => (query.trim() ? cercaEsercizi(query, vociEsercizi(lingua)) : []), [query, lingua])
+  const mostra = (n) => {
+    quantiSalvati = n
+    setQuanti(n)
+  }
   const cambia = (v) => {
     querySalvata = v
     setQuery(v)
+    mostra(PASSO)
   }
+  const restanti = trovati.length - quanti
 
   return (
     <>
@@ -71,14 +110,36 @@ export default function ListaMuscoli() {
             </section>
           ))}
         </>
-      ) : risultati.length === 0 ? (
+      ) : risultati.length + trovati.length === 0 ? (
         <p className="vuoto">{t('cerca.nessuno', { q: query })}</p>
       ) : (
-        <ul className="lista">
-          {risultati.map(({ muscolo, corrispondenza }) => (
-            <Voce key={muscolo.id} muscolo={muscolo} nota={corrispondenza} />
-          ))}
-        </ul>
+        <>
+          {risultati.length > 0 && (
+            <section>
+              <h2 className="etichetta">{t('cerca.muscoli')}</h2>
+              <ul className="lista">
+                {risultati.map(({ muscolo, corrispondenza }) => (
+                  <Voce key={muscolo.id} muscolo={muscolo} nota={corrispondenza} />
+                ))}
+              </ul>
+            </section>
+          )}
+          {trovati.length > 0 && (
+            <section>
+              <h2 className="etichetta">{t('cerca.esercizi', { n: trovati.length })}</h2>
+              <ul className="lista">
+                {trovati.slice(0, quanti).map((e) => (
+                  <VoceEsercizio key={e.id} esercizio={e} />
+                ))}
+              </ul>
+              {restanti > 0 && (
+                <button type="button" className="bottone secondario" onClick={() => mostra(quanti + PASSO)}>
+                  {t('lista.altri', { n: Math.min(PASSO, restanti) })}
+                </button>
+              )}
+            </section>
+          )}
+        </>
       )}
     </>
   )

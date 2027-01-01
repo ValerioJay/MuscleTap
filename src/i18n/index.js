@@ -23,6 +23,11 @@ export const anatomiaDi = (id) => (en() ? anatomiaEn[id] : anatomiaIt[id])
 
 const testoEsercizio = (e) => (en() ? e.en ?? eserciziEn[e.id] : null)
 export const nomeEsercizio = (e) => testoEsercizio(e)?.nome || e.nome
+// Nome nella lingua scelta, poi nell'altra: in palestra si dice anche "bench press".
+export const nomiEsercizio = (e) => {
+  const inglese = (e.en ?? eserciziEn[e.id])?.nome
+  return (en() ? [inglese, e.nome] : [e.nome, inglese]).filter(Boolean)
+}
 export const istruzioniEsercizio = (e) => testoEsercizio(e)?.istruzioni || e.istruzioni
 export const attrezzaturaEsercizio = (e) => testoEsercizio(e)?.attrezzatura || e.attrezzatura
 export const livelloEsercizio = (e) => e.livello && t(`livello.${e.livello}`)

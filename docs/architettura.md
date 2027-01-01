@@ -31,7 +31,8 @@ Navigazione con l'hash, così il tasto indietro del telefono funziona.
 | Hash | Pagina |
 | --- | --- |
 | `#/` (o sconosciuto) | `corpo` — home: saluto, preferiti, recenti, `Sagoma` |
-| `#/cerca` | `ListaMuscoli` — ricerca per nome/sinonimi |
+| `#/cerca` | `ListaMuscoli` — ricerca di muscoli (nome/sinonimi) ed esercizi (nome) |
+| `#/esercizio/<id>` | `SchedaEsercizio` — un solo esercizio, aperto dalla ricerca |
 | `#/preferiti` | `Preferiti` — muscoli ed esercizi salvati |
 | `#/impostazioni` | `Impostazioni` |
 | `#/muscolo/<id>[/<tipo>]` | `SchedaMuscolo`; `tipo` è uno dei 4 tipi di `prescrizioni.js` |
@@ -46,7 +47,9 @@ Navigazione con l'hash, così il tasto indietro del telefono funziona.
 | --- | --- |
 | `Introduzione.jsx` | primo avvio: lingua, livello (principiante/esperto); salva `introVista` |
 | `Sagoma.jsx` | sagoma cliccabile (`default`) e `SagomaMini` (anteprima statica con muscolo acceso) |
-| `ListaMuscoli.jsx` | campo di ricerca + elenco gruppi/sotto-muscoli |
+| `ListaMuscoli.jsx` | campo di ricerca + elenco gruppi/sotto-muscoli + esercizi trovati (20 alla volta) |
+| `SchedaEsercizio.jsx` | pagina di un esercizio, con obiettivo e dose |
+| `Obiettivo.jsx` | scelta forza/resistenza con serie, rip, carico, recupero; `useObiettivo()` ricorda la scelta |
 | `SchedaMuscolo.jsx` | scheda muscolo: descrizione, anatomia, sotto-muscoli, scelta tipo, obiettivo forza/resistenza, filtro attrezzatura, lista esercizi |
 | `Esercizio.jsx` | card esercizio (istruzioni, attrezzo, livello, stella preferito, `CalcoloCarico` se allenamento) |
 | `Passi.jsx` | istruzioni passo per passo degli esercizi MoveKit (caricate al tocco) |
@@ -59,7 +62,7 @@ Navigazione con l'hash, così il tasto indietro del telefono funziona.
 Stato globale: niente librerie. `lib/impostazioni.js` e `lib/archivio.js` sono
 piccoli store con `useSyncExternalStore`. Alcuni componenti tengono scelte in
 variabili di modulo (es. `vistaSalvata` in `Sagoma.jsx`, `obiettivoSalvato` in
-`SchedaMuscolo.jsx`) per ricordarle tornando indietro.
+`Obiettivo.jsx`) per ricordarle tornando indietro.
 
 ## Test
 

@@ -83,6 +83,10 @@ sinonimi: uguale 100, inizia con 80, contiene 60, tutte le parole come prefissi 
 +5 se è il nome. Restituisce `{ muscolo, corrispondenza }` (il sinonimo trovato).
 `ListaMuscoli` passa i sinonimi della lingua corrente (`sinonimiMuscolo`).
 
+`cercaEsercizi(query, voci)` cerca nei nomi IT ed EN (`nomiEsercizio`), tollera singolare/plurale
+e l'ordine delle parole. Muscolo principale e attrezzo restringono ("curl bicipite") ma da soli
+non danno esercizi. Le voci (`voceEsercizio`) si preparano alla prima ricerca, una volta per lingua.
+
 ## Massimale — `src/lib/massimale.js`
 
 - Epley: `1RM = peso × (1 + rip/30)`; con 1 rip = peso; input non valido → `null`.
