@@ -54,5 +54,6 @@ npm run build    # build in dist/
 | [docs/pwa-e-deploy.md](docs/pwa-e-deploy.md) | PWA, aggiornamento automatico, GitHub Pages |
 | [docs/risorse-design.md](docs/risorse-design.md) | ricerca su Unslop, Kokonut UI, Motion, Anime.js: licenze e regole di stile |
 | [docs/ricette.md](docs/ricette.md) | come aggiungere muscolo, esercizio, tema, testo, lingua |
+| [docs/da-fare.md](docs/da-fare.md) | cose da fare rimandate (video 3D di tutti gli esercizi): non iniziarle senza richiesta |
 
 Tieni questi documenti aggiornati quando cambi il codice che descrivono.
