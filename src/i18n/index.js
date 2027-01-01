@@ -30,6 +30,8 @@ export const nomiEsercizio = (e) => {
 }
 export const istruzioniEsercizio = (e) => testoEsercizio(e)?.istruzioni || e.istruzioni
 export const attrezzaturaEsercizio = (e) => testoEsercizio(e)?.attrezzatura || e.attrezzatura
+export const nomeAttrezzo = (a) => (en() ? a.en.nome : a.nome)
+export const sinonimiAttrezzo = (a) => (en() ? [...a.en.sinonimi, a.nome, ...a.sinonimi] : a.sinonimi)
 export const livelloEsercizio = (e) => e.livello && t(`livello.${e.livello}`)
 
 // Ordina per nome nella lingua corrente.

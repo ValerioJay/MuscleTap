@@ -1,15 +1,19 @@
 import { useEffect } from 'react'
-import { IconaCerca, IconaCorpo, IconaImpostazioni, IconaIndietro, IconaOrologio, IconaStella } from './components/Icone.jsx'
+import { IconaCerca, IconaCorpo, IconaFreccia, IconaImpostazioni, IconaIndietro, IconaOrologio, IconaStella } from './components/Icone.jsx'
+import Attrezzi from './components/Attrezzi.jsx'
+import DisegnoAttrezzo from './components/DisegnoAttrezzo.jsx'
 import Introduzione from './components/Introduzione.jsx'
 import Impostazioni from './components/Impostazioni.jsx'
 import ListaMuscoli from './components/ListaMuscoli.jsx'
 import Preferiti from './components/Preferiti.jsx'
 import Sagoma, { SagomaMini } from './components/Sagoma.jsx'
+import SchedaAttrezzo from './components/SchedaAttrezzo.jsx'
 import SchedaEsercizio from './components/SchedaEsercizio.jsx'
 import SchedaMuscolo from './components/SchedaMuscolo.jsx'
+import { attrezzoPerId } from './data/attrezzi.js'
 import { esercizioPerId } from './data/esercizi.js'
 import { perId } from './data/muscoli.js'
-import { nomeEsercizio, nomeMuscolo, t } from './i18n/index.js'
+import { nomeAttrezzo, nomeEsercizio, nomeMuscolo, t } from './i18n/index.js'
 import { segnaVisto, useArchivio } from './lib/archivio.js'
 import { useImpostazioni } from './lib/impostazioni.js'
 import { indietro, useRotta, vai } from './lib/rotta.js'
@@ -71,6 +75,14 @@ function Corpo() {
         <p className="benvenuto-saluto">{t(saluto())}</p>
         <h1 className="titolo">{t('corpo.titolo')}</h1>
       </section>
+      <button type="button" className="voce parti-attrezzo" onClick={() => vai('attrezzi')}>
+        <DisegnoAttrezzo id="bilanciere" />
+        <span className="voce-testo">
+          <strong>{t('attrezzi.parti')}</strong>
+          <small>{t('attrezzi.esempi')}</small>
+        </span>
+        <IconaFreccia />
+      </button>
       <Fila
         titolo={t('corpo.preferiti')}
         Icona={IconaStella}
@@ -112,12 +124,14 @@ export default function App() {
   const { introVista } = useImpostazioni()
   const muscolo = rotta.pagina === 'muscolo' ? perId[rotta.id] : null
   const esercizio = rotta.pagina === 'esercizio' ? esercizioPerId(rotta.id) : null
+  const attrezzo = rotta.pagina === 'attrezzo' ? attrezzoPerId[rotta.id] : null
 
   useEffect(() => {
     if (muscolo) segnaVisto(muscolo.id)
   }, [muscolo])
 
-  const titolo = muscolo ? nomeMuscolo(muscolo) : esercizio ? nomeEsercizio(esercizio) : null
+  const titolo = muscolo ? nomeMuscolo(muscolo) : esercizio ? nomeEsercizio(esercizio)
+    : attrezzo ? nomeAttrezzo(attrezzo) : rotta.pagina === 'attrezzi' ? t('attrezzi.titolo') : null
 
   if (!introVista) return <Introduzione />
 
@@ -147,6 +161,9 @@ export default function App() {
         {muscolo && <SchedaMuscolo key={muscolo.id} muscolo={muscolo} tipo={rotta.tipo} />}
         {rotta.pagina === 'esercizio' && !esercizio && <p className="vuoto">{t('esercizio.nonTrovato')}</p>}
         {esercizio && <SchedaEsercizio esercizio={esercizio} />}
+        {rotta.pagina === 'attrezzo' && !attrezzo && <p className="vuoto">{t('attrezzi.nonTrovato')}</p>}
+        {attrezzo && <SchedaAttrezzo attrezzo={attrezzo} gruppo={rotta.gruppo} />}
+        {rotta.pagina === 'attrezzi' && <Attrezzi />}
         {rotta.pagina === 'corpo' && <Corpo />}
         {rotta.pagina === 'cerca' && <ListaMuscoli />}
         {rotta.pagina === 'preferiti' && <Preferiti />}

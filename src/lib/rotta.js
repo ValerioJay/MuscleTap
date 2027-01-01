@@ -14,7 +14,8 @@ export function analizza(hash) {
   const [pagina = '', id, tipo] = hash.split('/').filter(Boolean).map(decodeURIComponent)
   if (pagina === 'muscolo' && id) return { pagina: 'muscolo', id, tipo: tipo || null }
   if (pagina === 'esercizio' && id) return { pagina: 'esercizio', id }
-  if (['cerca', 'preferiti', 'impostazioni'].includes(pagina)) return { pagina }
+  if (pagina === 'attrezzo' && id) return { pagina: 'attrezzo', id, gruppo: tipo || null }
+  if (['attrezzi', 'cerca', 'preferiti', 'impostazioni'].includes(pagina)) return { pagina }
   return { pagina: 'corpo' }
 }
 

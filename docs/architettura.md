@@ -31,8 +31,10 @@ Navigazione con l'hash, così il tasto indietro del telefono funziona.
 | Hash | Pagina |
 | --- | --- |
 | `#/` (o sconosciuto) | `corpo` — home: saluto, preferiti, recenti, `Sagoma` |
-| `#/cerca` | `ListaMuscoli` — ricerca di muscoli (nome/sinonimi) ed esercizi (nome) |
+| `#/cerca` | `ListaMuscoli` — ricerca di muscoli e attrezzi (nome/sinonimi) ed esercizi (nome) |
 | `#/esercizio/<id>` | `SchedaEsercizio` — un solo esercizio, aperto dalla ricerca |
+| `#/attrezzi` | `Attrezzi` — griglia di attrezzi disegnati da cui partire |
+| `#/attrezzo/<id>[/<gruppo>]` | `SchedaAttrezzo` — tutti gli esercizi dell'attrezzo, filtrabili per gruppo muscolare |
 | `#/preferiti` | `Preferiti` — muscoli ed esercizi salvati |
 | `#/impostazioni` | `Impostazioni` |
 | `#/muscolo/<id>[/<tipo>]` | `SchedaMuscolo`; `tipo` è uno dei 4 tipi di `prescrizioni.js` |
@@ -49,6 +51,9 @@ Navigazione con l'hash, così il tasto indietro del telefono funziona.
 | `Sagoma.jsx` | sagoma cliccabile (`default`) e `SagomaMini` (anteprima statica con muscolo acceso) |
 | `ListaMuscoli.jsx` | campo di ricerca + elenco gruppi/sotto-muscoli + esercizi trovati (20 alla volta) |
 | `SchedaEsercizio.jsx` | pagina di un esercizio, con obiettivo e dose |
+| `Attrezzi.jsx`, `SchedaAttrezzo.jsx` | scelta dell'attrezzo e pagina con i suoi esercizi |
+| `DisegnoAttrezzo.jsx` | disegni SVG originali degli attrezzi, colorati dal tema |
+| `VoceEsercizio.jsx` | riga che apre la pagina di un esercizio (ricerca e attrezzi) |
 | `Obiettivo.jsx` | scelta forza/resistenza con serie, rip, carico, recupero; `useObiettivo()` ricorda la scelta |
 | `SchedaMuscolo.jsx` | scheda muscolo: descrizione, anatomia, sotto-muscoli, scelta tipo, obiettivo forza/resistenza, filtro attrezzatura, lista esercizi |
 | `Esercizio.jsx` | card esercizio: negli elenchi solo nome, attrezzo e stella; al tocco si apre (video, istruzioni, livello, muscoli, `CalcoloCarico` se allenamento). Con `fissa` è sempre aperta |

@@ -62,6 +62,14 @@ In `scripts/movekit/`:
 - `doppioni.txt`: `slug = id nostro`, esercizi che avevamo già (danno il video al nostro).
 - `esclusi.txt`: test di valutazione, sedute di nuoto/corsa/bici, doppioni interni.
 
+## Attrezzi — `attrezzi.js`
+
+`attrezzi`: 26 attrezzi `{ id, prova, nome, sinonimi, en }`. `prova` è la regex applicata ad
+`attrezzatura`: un esercizio sta in **tutti** gli attrezzi che usa (diverso da `categoriaAttrezzo`,
+che guarda solo il primo). `PRECISA` corregge, solo per il raggruppamento, gli esercizi
+con attrezzatura imprecisa alla fonte (es. trazioni segnate "corpo libero"). Un test verifica
+che ogni esercizio sia raggiungibile da almeno un attrezzo.
+
 ## Anatomia — `anatomia.js`
 
 `anatomia[id] = { origine, inserzione, azione }` per ogni muscolo. Fonte

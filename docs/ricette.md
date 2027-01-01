@@ -20,6 +20,11 @@ Dopo ogni modifica: `npm test` (i test segnalano quasi tutto quello che manca).
 Riga in `scripts/fedb/traduzioni.txt`, poi rilancia `scripts/importa-esercizi.mjs`
 (comandi in testa allo script). Non modificare `esercizi-importati.js` a mano.
 
+## Un attrezzo
+
+Riga in `attrezzi` (`src/data/attrezzi.js`) e disegno con lo stesso id in
+`src/components/DisegnoAttrezzo.jsx` (viewBox 80×60, classi `n`, `g`, `a` e `ln`, `lg`, `la`).
+
 ## Un testo dell'interfaccia
 
 Chiave in `testi.it` **e** `testi.en` (`src/i18n/testi.js`), poi `t('chiave')`.
