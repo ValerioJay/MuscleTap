@@ -32,7 +32,8 @@ svg { flex: none; }
 .app {
   max-width: 34rem; margin: 0 auto;
   padding: 1.1rem 1rem calc(var(--barra-h) + 2.5rem + env(safe-area-inset-bottom));
-  animation: entra .35s var(--ease) both;
+  /* backwards e non both: un transform che resta sposterebbe gli elementi position: fixed */
+  animation: entra .35s var(--ease) backwards;
 }
 @keyframes entra { from { opacity: 0; transform: translateY(10px); } }
 .titolo { font-size: 1.8rem; line-height: 1.15; letter-spacing: -.03em; font-weight: 800; margin: .25rem 0 1.1rem; text-wrap: balance; }
@@ -95,23 +96,32 @@ svg { flex: none; }
 .pannello.acceso path, .pannello.acceso:hover path { fill: var(--accent); filter: drop-shadow(0 0 6px var(--accent)); }
 .pannello.toccabile:focus { outline: none; }
 .pannello.toccabile:focus-visible path { stroke: var(--text); stroke-width: 6; }
-.sagoma-scheda {
-  position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); width: min(calc(100% - 1.5rem), 30rem);
+.aiuto-sagoma {
+  position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); pointer-events: none; white-space: nowrap;
   bottom: calc(var(--barra-h) + env(safe-area-inset-bottom) + 1.3rem);
+  margin: 0; padding: .55rem 1rem; color: var(--muted); font-size: .9rem; border-radius: 999px; box-shadow: var(--shadow);
+  background: color-mix(in srgb, var(--card) 85%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
 }
-.sagoma-scheda:has(.aiuto-sagoma) { pointer-events: none; }
-.aiuto-sagoma { margin: 0 auto; width: fit-content; padding: .55rem 1rem; color: var(--muted); font-size: .9rem; background: color-mix(in srgb, var(--card) 85%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 999px; box-shadow: var(--shadow); }
+/* Fumetto "Apri" sul muscolo toccato: left, top e --freccia li mette Sagoma.jsx */
 .sagoma-apri {
-  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: .75rem;
-  font: inherit; color: #fff; text-align: left; border: 0; cursor: pointer;
-  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--t-stretching-statico))); border-radius: 22px;
-  padding: .7rem .8rem .7rem 1.1rem; box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 40%, transparent);
-  animation: sali .22s ease-out;
+  position: absolute; z-index: 5; width: max-content; max-width: calc(100% - 1rem); min-height: 52px;
+  display: flex; align-items: center; gap: .8rem; color: #fff; text-align: left; line-height: 1.2;
+  background: var(--accent); border: 2px solid #fff; border-radius: 20px; padding: .45rem .5rem .45rem .95rem;
+  box-shadow: 0 10px 28px -4px #00000059;
+  scroll-margin: calc(72px + env(safe-area-inset-top)) 0 calc(var(--barra-h) + 1.5rem + env(safe-area-inset-bottom));
+  transform-origin: var(--freccia) 100%; animation: sboccia .32s cubic-bezier(.34, 1.56, .64, 1) backwards;
 }
-.sagoma-apri small { display: block; opacity: .8; font-size: .78rem; }
-.sagoma-apri strong { font-size: 1.1rem; }
-.sagoma-vai { background: #ffffff2e; border-radius: 999px; padding: .45rem .9rem; font-weight: 600; white-space: nowrap; }
-@keyframes sali { from { transform: translateY(8px); opacity: 0; } }
+.sagoma-apri::after {
+  content: ''; position: absolute; left: clamp(20px, var(--freccia), calc(100% - 20px)); bottom: -8px; width: 12px; height: 12px;
+  background: var(--accent); border: solid #fff; border-width: 0 2px 2px 0; border-bottom-right-radius: 3px; transform: translateX(-50%) rotate(45deg);
+}
+.sagoma-apri.sotto-muscolo { transform-origin: var(--freccia) 0; }
+.sagoma-apri.sotto-muscolo::after { bottom: auto; top: -8px; transform: translateX(-50%) rotate(225deg); }
+.sagoma-apri small { display: block; opacity: .85; font-size: .75rem; }
+.sagoma-apri strong { font-size: 1.05rem; }
+.sagoma-vai { background: #fff; color: #14181f; border-radius: 14px; padding: .5rem .85rem; font-weight: 800; white-space: nowrap; }
+.sagoma-apri:active { filter: brightness(.92); }
+@keyframes sboccia { from { transform: scale(.6); opacity: 0; } }
 
 /* Ricerca e liste */
 .ricerca input {
