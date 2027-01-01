@@ -2,16 +2,15 @@ import { useState } from 'react'
 import { FONTE_ANATOMIA } from '../data/anatomia.js'
 import { ATTREZZATURE, categoriaAttrezzo, eserciziPer, eserciziSpecifici, ordinaPerLivello } from '../data/esercizi.js'
 import { perId, sottoMuscoli } from '../data/muscoli.js'
-import { formattaRecupero, prescrizioni, tipi } from '../data/prescrizioni.js'
+import { prescrizioni, tipi } from '../data/prescrizioni.js'
 import { alternaMuscolo, useArchivio } from '../lib/archivio.js'
 import { imposta, useImpostazioni } from '../lib/impostazioni.js'
 import { vai } from '../lib/rotta.js'
 import Esercizio from './Esercizio.jsx'
 import { IconaBilanciere, IconaCorpoLibero, IconaMacchine, IconaManubri, IconaStella, IconaTutti } from './Icone.jsx'
+import Obiettivo, { useObiettivo } from './Obiettivo.jsx'
 import { SagomaMini } from './Sagoma.jsx'
 import { anatomiaDi, descrizioneMuscolo, nomeMuscolo, t as tr } from '../i18n/index.js'
-
-const intervallo = ([a, b], piu = false) => `${a}-${b}${piu ? '+' : ''}`
 
 const ICONE = {
   riscaldamento: '🔥',
@@ -20,18 +19,6 @@ const ICONE = {
   'stretching-statico': '🧘',
 }
 
-function Prescrizione({ p }) {
-  return (
-    <dl className="prescrizione">
-      <div><dt>{tr('presc.serie')}</dt><dd>{intervallo(p.serie)}</dd></div>
-      <div><dt>{tr('presc.ripetizioni')}</dt><dd>{intervallo(p.ripetizioni, p.ripetizioniPiu)}</dd></div>
-      <div><dt>{tr('presc.carico')}</dt><dd>{intervallo(p.percentuale1RM)}% 1RM</dd></div>
-      <div><dt>{tr('presc.recupero')}</dt><dd>{formattaRecupero(p.recuperoSec)}</dd></div>
-    </dl>
-  )
-}
-
-let obiettivoSalvato = null
 const PRIMI = 6
 const ALTRI = 20 // quanti se ne aggiungono a ogni tocco: alcuni gruppi ne hanno più di 100
 
@@ -100,9 +87,7 @@ function ListaEsercizi({ elenco: base, prescrizione, daNascondere }) {
 const ICONE_ATTREZZO = { tutti: IconaTutti, corpo: IconaCorpoLibero, manubri: IconaManubri, bilanciere: IconaBilanciere, macchine: IconaMacchine }
 
 export default function SchedaMuscolo({ muscolo, tipo }) {
-  const { livello } = useImpostazioni()
-  // chi inizia parte da Resistenza (carichi più leggeri), l'esperto da Forza
-  const [obiettivo, setObiettivo] = useState(obiettivoSalvato ?? (livello === 'principiante' ? 'resistenza' : 'forza'))
+  const [obiettivo, scegliObiettivo] = useObiettivo()
   const { muscoli: preferiti } = useArchivio()
   const preferito = preferiti.includes(muscolo.id)
   const padre = muscolo.gruppoPadre && perId[muscolo.gruppoPadre]
@@ -118,10 +103,6 @@ export default function SchedaMuscolo({ muscolo, tipo }) {
     requestAnimationFrame(() =>
       document.getElementById('esercizi')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
     )
-  }
-  const scegliObiettivo = (id) => {
-    obiettivoSalvato = id
-    setObiettivo(id)
   }
 
   return (
@@ -194,19 +175,7 @@ export default function SchedaMuscolo({ muscolo, tipo }) {
             <span aria-hidden="true">{ICONE[t.id]}</span> {tr(`tipo.${t.id}`)}
           </h2>
           {prescrizione ? (
-            <>
-              <div className="segmenti" role="group" aria-label={tr('scheda.obiettivo')}>
-                {Object.keys(prescrizioni).map((id) => (
-                  <button key={id} type="button" aria-pressed={obiettivo === id} onClick={() => scegliObiettivo(id)}>
-                    {tr(`obiettivo.${id}`)}
-                  </button>
-                ))}
-              </div>
-              <Prescrizione p={prescrizione} />
-              <p className="consiglio">
-                <span aria-hidden="true">💡</span> {tr(`consiglio.${livello}.${obiettivo}`)}
-              </p>
-            </>
+            <Obiettivo obiettivo={obiettivo} onScegli={scegliObiettivo} />
           ) : (
             <p className="dose">{tr(`tipo.${t.id}.dose`)}</p>
           )}

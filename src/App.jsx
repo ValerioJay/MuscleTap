@@ -5,9 +5,11 @@ import Impostazioni from './components/Impostazioni.jsx'
 import ListaMuscoli from './components/ListaMuscoli.jsx'
 import Preferiti from './components/Preferiti.jsx'
 import Sagoma, { SagomaMini } from './components/Sagoma.jsx'
+import SchedaEsercizio from './components/SchedaEsercizio.jsx'
 import SchedaMuscolo from './components/SchedaMuscolo.jsx'
+import { esercizioPerId } from './data/esercizi.js'
 import { perId } from './data/muscoli.js'
-import { nomeMuscolo, t } from './i18n/index.js'
+import { nomeEsercizio, nomeMuscolo, t } from './i18n/index.js'
 import { segnaVisto, useArchivio } from './lib/archivio.js'
 import { useImpostazioni } from './lib/impostazioni.js'
 import { indietro, useRotta, vai } from './lib/rotta.js'
@@ -109,12 +111,13 @@ export default function App() {
   // ridisegna tutta l'app quando cambiano lingua o tema
   const { introVista } = useImpostazioni()
   const muscolo = rotta.pagina === 'muscolo' ? perId[rotta.id] : null
+  const esercizio = rotta.pagina === 'esercizio' ? esercizioPerId(rotta.id) : null
 
   useEffect(() => {
     if (muscolo) segnaVisto(muscolo.id)
   }, [muscolo])
 
-  const titolo = muscolo ? nomeMuscolo(muscolo) : null
+  const titolo = muscolo ? nomeMuscolo(muscolo) : esercizio ? nomeEsercizio(esercizio) : null
 
   if (!introVista) return <Introduzione />
 
@@ -122,7 +125,7 @@ export default function App() {
     <>
       <header className="testata">
         <div className="testata-dentro">
-          {muscolo ? (
+          {titolo ? (
             <>
               <button type="button" className="indietro" onClick={indietro} aria-label={t('indietro')}>
                 <IconaIndietro />
@@ -137,11 +140,13 @@ export default function App() {
         </div>
       </header>
 
-      <main className="app" key={rotta.pagina === 'muscolo' ? `m-${rotta.id}` : rotta.pagina}>
+      <main className="app" key={rotta.id ? `${rotta.pagina}-${rotta.id}` : rotta.pagina}>
         {rotta.pagina === 'muscolo' && !muscolo && (
           <p className="vuoto">{t('muscolo.nonTrovato')}</p>
         )}
         {muscolo && <SchedaMuscolo key={muscolo.id} muscolo={muscolo} tipo={rotta.tipo} />}
+        {rotta.pagina === 'esercizio' && !esercizio && <p className="vuoto">{t('esercizio.nonTrovato')}</p>}
+        {esercizio && <SchedaEsercizio esercizio={esercizio} />}
         {rotta.pagina === 'corpo' && <Corpo />}
         {rotta.pagina === 'cerca' && <ListaMuscoli />}
         {rotta.pagina === 'preferiti' && <Preferiti />}
