@@ -296,6 +296,37 @@ svg { flex: none; }
 .crediti a { color: inherit; }
 .sezione { scroll-margin-top: calc(64px + env(safe-area-inset-top)); }
 
+/* Attrezzi */
+.lista-attrezzi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lista-attrezzi li { display: grid; }
+.parti-attrezzo { margin: 0 0 1rem; }
+.voce .disegno { width: 56px; height: 42px; }
+.voce-attrezzo { flex-direction: column; text-align: center; padding: 1rem .5rem .8rem; }
+.voce-attrezzo .disegno { width: 96px; height: 72px; }
+.voce-attrezzo strong { line-height: 1.2; }
+.voce-attrezzo .voce-testo { justify-content: center; }
+.eroe-attrezzo {
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; padding: 1rem; border-radius: var(--radius); box-shadow: var(--shadow);
+  background: var(--card) linear-gradient(135deg, var(--accent-soft), transparent 70%); border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+.eroe-attrezzo .disegno { width: 120px; height: 90px; }
+.eroe-attrezzo .titolo { margin: 0 0 .2rem; font-size: 1.5rem; }
+.eroe-attrezzo p { margin: 0; color: var(--muted); }
+/* Colori dei disegni (DisegnoAttrezzo.jsx) */
+.disegno { --scuro: color-mix(in srgb, var(--text) 82%, var(--accent)); --metallo: color-mix(in srgb, var(--muted) 62%, var(--card)); }
+.disegno .n { fill: var(--scuro); }
+.disegno .g { fill: var(--metallo); }
+.disegno .a { fill: var(--accent); }
+.disegno .buco { fill: var(--card); }
+.disegno :is(.ln, .lg, .la, .riflesso) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.disegno .ln { stroke: var(--scuro); }
+.disegno .lg { stroke: var(--metallo); }
+.disegno .la { stroke: var(--accent); }
+.disegno .riflesso { stroke: var(--card); opacity: .55; stroke-width: 2; }
+.disegno { stroke-width: 4; }
+.filtro-testo { padding-left: .9rem; }
+.lista-altri { margin-top: .75rem; }
+
 /* Impostazioni */
 .impostazione { margin-bottom: 1.4rem; }
 .temi { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: .6rem; }

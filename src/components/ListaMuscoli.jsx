@@ -1,11 +1,14 @@
 import { useMemo, useState } from 'react'
+import { attrezzi, attrezzoPerId } from '../data/attrezzi.js'
 import { esercizi } from '../data/esercizi.js'
 import { gruppi, muscoli, perId, sottoMuscoli } from '../data/muscoli.js'
 import { cercaEsercizi, cercaMuscoli, voceEsercizio } from '../lib/ricerca.js'
 import { useImpostazioni } from '../lib/impostazioni.js'
 import { vai } from '../lib/rotta.js'
+import { VoceAttrezzo } from './Attrezzi.jsx'
 import { IconaFreccia } from './Icone.jsx'
-import { attrezzaturaEsercizio, confrontaNomi, nomeEsercizio, nomeMuscolo, nomiEsercizio, sinonimiMuscolo, t } from '../i18n/index.js'
+import VoceEsercizio from './VoceEsercizio.jsx'
+import { attrezzaturaEsercizio, confrontaNomi, nomeAttrezzo, nomeMuscolo, nomiEsercizio, sinonimiAttrezzo, sinonimiMuscolo, t } from '../i18n/index.js'
 
 // ricordati per ritrovare la stessa lista tornando indietro
 let querySalvata = ''
@@ -23,20 +26,6 @@ function vociEsercizi(lingua) {
     indice = { lingua, voci }
   }
   return indice.voci
-}
-
-function VoceEsercizio({ esercizio: e }) {
-  return (
-    <li>
-      <button type="button" className="voce" onClick={() => vai(`esercizio/${e.id}`)}>
-        <span className="voce-testo">
-          <strong>{nomeEsercizio(e)}</strong>
-          <small>{nomeMuscolo(perId[e.muscoli[0]])} · {t(`tipo.${e.tipo}`)}</small>
-        </span>
-        <IconaFreccia />
-      </button>
-    </li>
-  )
 }
 
 function Voce({ muscolo, nota }) {
@@ -67,6 +56,12 @@ export default function ListaMuscoli() {
     // cerca sui nomi e sinonimi nella lingua scelta, poi torna ai muscoli originali
     const tradotti = muscoli.map((m) => ({ id: m.id, nome: nomeMuscolo(m), sinonimi: sinonimiMuscolo(m) }))
     return cercaMuscoli(query, tradotti).map((r) => ({ ...r, muscolo: perId[r.muscolo.id] }))
+  }, [query, lingua])
+  const attrezziTrovati = useMemo(() => {
+    if (query.trim().length < 2) return []
+    // stessa ricerca dei muscoli: nome e sinonimi
+    const voci = attrezzi.map((a) => ({ id: a.id, nome: nomeAttrezzo(a), sinonimi: sinonimiAttrezzo(a) }))
+    return cercaMuscoli(query, voci).map((r) => attrezzoPerId[r.muscolo.id])
   }, [query, lingua])
   const trovati = useMemo(() => (query.trim() ? cercaEsercizi(query, vociEsercizi(lingua)) : []), [query, lingua])
   const mostra = (n) => {
@@ -110,7 +105,7 @@ export default function ListaMuscoli() {
             </section>
           ))}
         </>
-      ) : risultati.length + trovati.length === 0 ? (
+      ) : risultati.length + attrezziTrovati.length + trovati.length === 0 ? (
         <p className="vuoto">{t('cerca.nessuno', { q: query })}</p>
       ) : (
         <>
@@ -121,6 +116,14 @@ export default function ListaMuscoli() {
                 {risultati.map(({ muscolo, corrispondenza }) => (
                   <Voce key={muscolo.id} muscolo={muscolo} nota={corrispondenza} />
                 ))}
+              </ul>
+            </section>
+          )}
+          {attrezziTrovati.length > 0 && (
+            <section>
+              <h2 className="etichetta">{t('cerca.attrezzi')}</h2>
+              <ul className="lista lista-attrezzi">
+                {attrezziTrovati.map((a) => <VoceAttrezzo key={a.id} attrezzo={a} />)}
               </ul>
             </section>
           )}
