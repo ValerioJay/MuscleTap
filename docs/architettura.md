@@ -51,7 +51,7 @@ Navigazione con l'hash, così il tasto indietro del telefono funziona.
 | `SchedaEsercizio.jsx` | pagina di un esercizio, con obiettivo e dose |
 | `Obiettivo.jsx` | scelta forza/resistenza con serie, rip, carico, recupero; `useObiettivo()` ricorda la scelta |
 | `SchedaMuscolo.jsx` | scheda muscolo: descrizione, anatomia, sotto-muscoli, scelta tipo, obiettivo forza/resistenza, filtro attrezzatura, lista esercizi |
-| `Esercizio.jsx` | card esercizio (istruzioni, attrezzo, livello, stella preferito, `CalcoloCarico` se allenamento) |
+| `Esercizio.jsx` | card esercizio: negli elenchi solo nome, attrezzo e stella; al tocco si apre (video, istruzioni, livello, muscoli, `CalcoloCarico` se allenamento). Con `fissa` è sempre aperta |
 | `Passi.jsx` | istruzioni passo per passo degli esercizi MoveKit (caricate al tocco) |
 | `Video3D.jsx` | video 3D nella scheda o collegamento a MoveKit (vedi [video-3d.md](video-3d.md)) |
 | `CalcoloCarico.jsx` | peso + ripetizioni → 1RM (Epley) → intervallo di carico; salva in `musclebignami:massimali` |

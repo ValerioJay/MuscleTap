@@ -16,7 +16,7 @@ export default function SchedaEsercizio({ esercizio: e }) {
         <p className="dose">{t(`tipo.${e.tipo}.dose`)}</p>
       )}
       <ul className="esercizi">
-        <Esercizio esercizio={e} prescrizione={allenamento ? prescrizioni[obiettivo] : null} />
+        <Esercizio fissa esercizio={e} prescrizione={allenamento ? prescrizioni[obiettivo] : null} />
       </ul>
     </section>
   )

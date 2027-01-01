@@ -216,15 +216,25 @@ svg { flex: none; }
 .esercizi { list-style: none; padding: 0; margin: 0; display: grid; gap: .65rem; }
 .esercizio {
   background: var(--card); border-radius: 20px; box-shadow: var(--shadow); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-  padding: .9rem 1rem 1rem; animation: entra .3s var(--ease) both;
+  padding: .35rem 1rem; animation: entra .3s var(--ease) both;
 }
-.esercizio-testa { display: flex; align-items: center; gap: .6rem; margin: 0 -.5rem .3rem 0; }
+.esercizio-testa { display: flex; align-items: center; gap: .25rem; margin: 0 -.5rem 0 0; }
 .numero {
   flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
   background: color-mix(in srgb, var(--tc) 16%, transparent); color: var(--tc); font-size: .85rem; font-weight: 800;
 }
-.esercizio h3 { flex: 1; font-size: 1.05rem; letter-spacing: -.01em; margin: 0; }
-.esercizio > p { color: color-mix(in srgb, var(--text) 82%, var(--muted)); }
+.esercizio h3 { flex: 1; min-width: 0; font-size: 1.05rem; line-height: 1.25; letter-spacing: -.01em; margin: 0; }
+.esercizio-apri {
+  width: 100%; min-height: 56px; padding: .4rem 0; border: 0; background: none; font-weight: inherit; letter-spacing: inherit;
+  text-align: left; display: flex; align-items: center; gap: .6rem;
+}
+.esercizio-apri svg { width: 20px; height: 20px; color: var(--muted); transform: rotate(90deg); transition: transform .2s var(--ease); }
+.esercizio-apri[aria-expanded='true'] svg { transform: rotate(-90deg); }
+.esercizio-nome { flex: 1; min-width: 0; }
+.esercizio h3 > .esercizio-nome { display: block; padding: .55rem 0 .2rem; }
+.esercizio-nome small { display: block; margin-top: .1rem; font-size: .85rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.esercizio-corpo { padding: .35rem 0 .65rem; animation: entra .25s var(--ease) backwards; }
+.esercizio-corpo > p { color: color-mix(in srgb, var(--text) 82%, var(--muted)); }
 .esercizio p { margin: 0 0 .6rem; }
 .pillola { display: inline-flex; align-items: center; gap: .3rem; font-size: .8rem; font-weight: 600; color: var(--muted); background: color-mix(in srgb, var(--body) 70%, transparent); border-radius: 999px; padding: .25rem .7rem; }
 .lavora-anche { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .55rem; }
@@ -281,7 +291,6 @@ svg { flex: none; }
 .filtro[aria-pressed='true'] svg { color: inherit; }
 .filtro[aria-pressed='true'] .filtro-conta { color: inherit; background: #ffffff33; }
 .bottone.secondario { width: 100%; background: var(--card); color: var(--accent-text); border: 1px solid var(--line); box-shadow: none; margin: .25rem 0 .75rem; }
-.esercizio-info { display: flex; flex-wrap: wrap; gap: .35rem; }
 .sagoma { padding-bottom: 4.5rem; }
 .crediti { font-size: .75rem; color: var(--muted); text-align: center; margin: 1.5rem 0 0; }
 .crediti a { color: inherit; }
