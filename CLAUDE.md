@@ -39,7 +39,7 @@ npm run build    # build in dist/
 - Zoom bloccato apposta (`index.html` + `src/main.jsx`); gli input hanno
   font 16px per non far zoomare iOS.
 - Fonti e licenze dei dati: `CREDITI.md`. Le foto di free-exercise-db non si usano.
-- Video e immagini MoveKit **mai nel repository** (licenza): vedi `docs/video-3d.md`.
+- Video e immagini MoveKit **mai nel repository** (licenza); quelli creati da noi stanno in `public/video/`: vedi `docs/video-3d.md`.
 
 ## Mappa dei documenti
 
